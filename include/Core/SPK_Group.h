@@ -378,6 +378,15 @@ namespace SPK
 
 		virtual Ref<SPKObject> findByName(const std::string& name);
 	
+		void moveAllExistingParticle(Vector3D Displacement)
+		{
+			for (int i = 0; i < this->getNbParticles(); i++)
+			{
+				particleData.oldPositions[i] += Displacement;
+				particleData.positions[i] += Displacement;
+
+			}
+		}
 	protected :
 
 		virtual void innerImport(const IO::Descriptor& descriptor);
@@ -568,7 +577,7 @@ namespace SPK
 
 		bool updateParticles(float deltaTime);
 		void renderParticles();
-
+		
 		bool initParticle(size_t index,size_t& emitterIndex,size_t& nbManualBorn);
 		void swapParticles(size_t index0,size_t index1);
 

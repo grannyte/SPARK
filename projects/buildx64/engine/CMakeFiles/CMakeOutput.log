@@ -1,0 +1,427 @@
+The system is: Windows - 6.1 - x86
+Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+Compiler:  
+Build flags: 
+Id flags: 
+
+The output was:
+0
+
+Microsoft (R) Visual Studio Version 10.0.30319.1.
+Copyright (C) Microsoft Corp. All rights reserved.
+1>------ Build started: Project: CompilerIdC, Configuration: Debug x64 ------
+1>Build started 4/28/2013 1:46:41 PM.
+1>InitializeBuildStatus:
+1>  Creating "Debug\CompilerIdC.unsuccessfulbuild" because "AlwaysCreate" was specified.
+1>ClCompile:
+1>  CMakeCCompilerId.c
+1>Link:
+1>  CompilerIdC.vcxproj -> E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\2.8.10\CompilerIdC\.\CompilerIdC.exe
+1>PostBuildEvent:
+1>  CMAKE_C_COMPILER=C:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\x86_amd64\cl.exe
+1>FinalizeBuildStatus:
+1>  Deleting file "Debug\CompilerIdC.unsuccessfulbuild".
+1>  Touching "Debug\CompilerIdC.lastbuildstate".
+1>
+1>Build succeeded.
+1>
+1>Time Elapsed 00:00:00.17
+========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+
+
+Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.exe"
+
+Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.vcxproj"
+
+Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.vcxproj.user"
+
+The C compiler identification is MSVC, found in "E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/2.8.10/CompilerIdC/CompilerIdC.exe"
+
+Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+Compiler:  
+Build flags: 
+Id flags: 
+
+The output was:
+0
+
+Microsoft (R) Visual Studio Version 10.0.30319.1.
+Copyright (C) Microsoft Corp. All rights reserved.
+1>------ Build started: Project: CompilerIdCXX, Configuration: Debug x64 ------
+1>Build started 4/28/2013 1:46:43 PM.
+1>InitializeBuildStatus:
+1>  Creating "Debug\CompilerIdCXX.unsuccessfulbuild" because "AlwaysCreate" was specified.
+1>ClCompile:
+1>  CMakeCXXCompilerId.cpp
+1>Link:
+1>  CompilerIdCXX.vcxproj -> E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\2.8.10\CompilerIdCXX\.\CompilerIdCXX.exe
+1>PostBuildEvent:
+1>  CMAKE_CXX_COMPILER=C:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\x86_amd64\cl.exe
+1>FinalizeBuildStatus:
+1>  Deleting file "Debug\CompilerIdCXX.unsuccessfulbuild".
+1>  Touching "Debug\CompilerIdCXX.lastbuildstate".
+1>
+1>Build succeeded.
+1>
+1>Time Elapsed 00:00:00.25
+========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+
+
+Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.exe"
+
+Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.vcxproj"
+
+Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.vcxproj.user"
+
+The CXX compiler identification is MSVC, found in "E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/2.8.10/CompilerIdCXX/CompilerIdCXX.exe"
+
+Determining if the C compiler works passed with the following output:
+Change Dir: E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/CMakeTmp
+
+Run Build Command:C:\PROGRA~2\MICROS~2.0\Common7\IDE\devenv.com CMAKE_TRY_COMPILE.sln /build Debug /project cmTryCompileExec188515803
+
+Microsoft (R) Visual Studio Version 10.0.30319.1.
+Copyright (C) Microsoft Corp. All rights reserved.
+1>------ Build started: Project: cmTryCompileExec188515803, Configuration: Debug x64 ------
+1>Build started 4/28/2013 1:46:44 PM.
+1>PrepareForBuild:
+1>  Creating directory "E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\".
+1>InitializeBuildStatus:
+1>  Creating "cmTryCompileExec188515803.dir\Debug\cmTryCompileExec188515803.unsuccessfulbuild" because "AlwaysCreate" was specified.
+1>ClCompile:
+1>  Microsoft (R) C/C++ Optimizing Compiler Version 16.00.30319.01 for x64
+1>  Copyright (C) Microsoft Corporation.  All rights reserved.
+1>  
+1>  cl /c /Zi /W3 /WX- /Od /Ob0 /D WIN32 /D _WINDOWS /D _DEBUG /D "CMAKE_INTDIR=\"Debug\"" /D _MBCS /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Fo"cmTryCompileExec188515803.dir\Debug\\" /Fd"E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/CMakeTmp/Debug/cmTryCompileExec188515803.pdb" /Gd /TC /errorReport:prompt testCCompiler.c  /Zm1000 
+1>  
+1>  testCCompiler.c
+1>Link:
+1>  cmTryCompileExec188515803.vcxproj -> E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\cmTryCompileExec188515803.exe
+1>LinkEmbedManifest:
+1>  cmTryCompileExec188515803.vcxproj -> E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\cmTryCompileExec188515803.exe
+1>FinalizeBuildStatus:
+1>  Deleting file "cmTryCompileExec188515803.dir\Debug\cmTryCompileExec188515803.unsuccessfulbuild".
+1>  Touching "cmTryCompileExec188515803.dir\Debug\cmTryCompileExec188515803.lastbuildstate".
+1>
+1>Build succeeded.
+1>
+1>Time Elapsed 00:00:00.48
+========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+
+
+Detecting C compiler ABI info compiled with the following output:
+Change Dir: E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/CMakeTmp
+
+Run Build Command:C:\PROGRA~2\MICROS~2.0\Common7\IDE\devenv.com CMAKE_TRY_COMPILE.sln /build Debug /project cmTryCompileExec1079950521
+
+Microsoft (R) Visual Studio Version 10.0.30319.1.
+Copyright (C) Microsoft Corp. All rights reserved.
+1>------ Build started: Project: cmTryCompileExec1079950521, Configuration: Debug x64 ------
+1>Build started 4/28/2013 1:46:46 PM.
+1>PrepareForBuild:
+1>  Creating directory "E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\".
+1>InitializeBuildStatus:
+1>  Creating "cmTryCompileExec1079950521.dir\Debug\cmTryCompileExec1079950521.unsuccessfulbuild" because "AlwaysCreate" was specified.
+1>ClCompile:
+1>  Microsoft (R) C/C++ Optimizing Compiler Version 16.00.30319.01 for x64
+1>  Copyright (C) Microsoft Corporation.  All rights reserved.
+1>  
+1>  cl /c /Zi /W3 /WX- /Od /Ob0 /D WIN32 /D _WINDOWS /D _DEBUG /D "CMAKE_INTDIR=\"Debug\"" /D _MBCS /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Fo"cmTryCompileExec1079950521.dir\Debug\\" /Fd"E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/CMakeTmp/Debug/cmTryCompileExec1079950521.pdb" /Gd /TC /errorReport:prompt "C:\Program Files (x86)\CMake 2.8\share\cmake-2.8\Modules\CMakeCCompilerABI.c"  /Zm1000 
+1>  
+1>  CMakeCCompilerABI.c
+1>Link:
+1>  cmTryCompileExec1079950521.vcxproj -> E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\cmTryCompileExec1079950521.exe
+1>LinkEmbedManifest:
+1>  cmTryCompileExec1079950521.vcxproj -> E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\cmTryCompileExec1079950521.exe
+1>FinalizeBuildStatus:
+1>  Deleting file "cmTryCompileExec1079950521.dir\Debug\cmTryCompileExec1079950521.unsuccessfulbuild".
+1>  Touching "cmTryCompileExec1079950521.dir\Debug\cmTryCompileExec1079950521.lastbuildstate".
+1>
+1>Build succeeded.
+1>
+1>Time Elapsed 00:00:00.43
+========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+
+
+Determining if the CXX compiler works passed with the following output:
+Change Dir: E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/CMakeTmp
+
+Run Build Command:C:\PROGRA~2\MICROS~2.0\Common7\IDE\devenv.com CMAKE_TRY_COMPILE.sln /build Debug /project cmTryCompileExec4038972341
+
+Microsoft (R) Visual Studio Version 10.0.30319.1.
+Copyright (C) Microsoft Corp. All rights reserved.
+1>------ Build started: Project: cmTryCompileExec4038972341, Configuration: Debug x64 ------
+1>Build started 4/28/2013 1:46:47 PM.
+1>PrepareForBuild:
+1>  Creating directory "E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\".
+1>InitializeBuildStatus:
+1>  Creating "cmTryCompileExec4038972341.dir\Debug\cmTryCompileExec4038972341.unsuccessfulbuild" because "AlwaysCreate" was specified.
+1>ClCompile:
+1>  Microsoft (R) C/C++ Optimizing Compiler Version 16.00.30319.01 for x64
+1>  Copyright (C) Microsoft Corporation.  All rights reserved.
+1>  
+1>  cl /c /Zi /W3 /WX- /Od /Ob0 /D WIN32 /D _WINDOWS /D _DEBUG /D "CMAKE_INTDIR=\"Debug\"" /D _MBCS /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /GR /Fo"cmTryCompileExec4038972341.dir\Debug\\" /Fd"E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/CMakeTmp/Debug/cmTryCompileExec4038972341.pdb" /Gd /TP /errorReport:prompt testCXXCompiler.cxx  /Zm1000 
+1>  
+1>  testCXXCompiler.cxx
+1>Link:
+1>  cmTryCompileExec4038972341.vcxproj -> E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\cmTryCompileExec4038972341.exe
+1>LinkEmbedManifest:
+1>  cmTryCompileExec4038972341.vcxproj -> E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\cmTryCompileExec4038972341.exe
+1>FinalizeBuildStatus:
+1>  Deleting file "cmTryCompileExec4038972341.dir\Debug\cmTryCompileExec4038972341.unsuccessfulbuild".
+1>  Touching "cmTryCompileExec4038972341.dir\Debug\cmTryCompileExec4038972341.lastbuildstate".
+1>
+1>Build succeeded.
+1>
+1>Time Elapsed 00:00:00.46
+========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+
+
+Detecting CXX compiler ABI info compiled with the following output:
+Change Dir: E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/CMakeTmp
+
+Run Build Command:C:\PROGRA~2\MICROS~2.0\Common7\IDE\devenv.com CMAKE_TRY_COMPILE.sln /build Debug /project cmTryCompileExec1192978554
+
+Microsoft (R) Visual Studio Version 10.0.30319.1.
+Copyright (C) Microsoft Corp. All rights reserved.
+1>------ Build started: Project: cmTryCompileExec1192978554, Configuration: Debug x64 ------
+1>Build started 4/28/2013 1:46:49 PM.
+1>PrepareForBuild:
+1>  Creating directory "E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\".
+1>InitializeBuildStatus:
+1>  Creating "cmTryCompileExec1192978554.dir\Debug\cmTryCompileExec1192978554.unsuccessfulbuild" because "AlwaysCreate" was specified.
+1>ClCompile:
+1>  Microsoft (R) C/C++ Optimizing Compiler Version 16.00.30319.01 for x64
+1>  Copyright (C) Microsoft Corporation.  All rights reserved.
+1>  
+1>  cl /c /Zi /W3 /WX- /Od /Ob0 /D WIN32 /D _WINDOWS /D _DEBUG /D "CMAKE_INTDIR=\"Debug\"" /D _MBCS /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /GR /Fo"cmTryCompileExec1192978554.dir\Debug\\" /Fd"E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/CMakeTmp/Debug/cmTryCompileExec1192978554.pdb" /Gd /TP /errorReport:prompt "C:\Program Files (x86)\CMake 2.8\share\cmake-2.8\Modules\CMakeCXXCompilerABI.cpp"  /Zm1000 
+1>  
+1>  CMakeCXXCompilerABI.cpp
+1>Link:
+1>  cmTryCompileExec1192978554.vcxproj -> E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\cmTryCompileExec1192978554.exe
+1>LinkEmbedManifest:
+1>  cmTryCompileExec1192978554.vcxproj -> E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\cmTryCompileExec1192978554.exe
+1>FinalizeBuildStatus:
+1>  Deleting file "cmTryCompileExec1192978554.dir\Debug\cmTryCompileExec1192978554.unsuccessfulbuild".
+1>  Touching "cmTryCompileExec1192978554.dir\Debug\cmTryCompileExec1192978554.lastbuildstate".
+1>
+1>Build succeeded.
+1>
+1>Time Elapsed 00:00:00.52
+========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+
+
+The system is: Windows - 6.2 - AMD64
+Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+Compiler:  
+Build flags: ;/DWIN32;/D_WINDOWS;/W3;/Zm1000
+Id flags: 
+
+The output was:
+0
+
+Microsoft (R) Visual Studio Version 10.0.30319.1.
+Copyright (C) Microsoft Corp. All rights reserved.
+1>------ Build started: Project: CompilerIdC, Configuration: Debug x64 ------
+1>Build started 2013-12-21 1:34:18 AM.
+1>InitializeBuildStatus:
+1>  Creating "Debug\CompilerIdC.unsuccessfulbuild" because "AlwaysCreate" was specified.
+1>ClCompile:
+1>  CMakeCCompilerId.c
+1>Link:
+1>  CompilerIdC.vcxproj -> E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\2.8.11.1\CompilerIdC\.\CompilerIdC.exe
+1>PostBuildEvent:
+1>  CMAKE_C_COMPILER=C:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\x86_amd64\cl.exe
+1>FinalizeBuildStatus:
+1>  Deleting file "Debug\CompilerIdC.unsuccessfulbuild".
+1>  Touching "Debug\CompilerIdC.lastbuildstate".
+1>
+1>Build succeeded.
+1>
+1>Time Elapsed 00:00:00.39
+========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+
+
+Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.exe"
+
+Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.vcxproj"
+
+Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.vcxproj.user"
+
+The C compiler identification is MSVC, found in "E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/2.8.11.1/CompilerIdC/CompilerIdC.exe"
+
+Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+Compiler:  
+Build flags: ;/DWIN32;/D_WINDOWS;/W3;/Zm1000;/GR;/EHsc
+Id flags: 
+
+The output was:
+0
+
+Microsoft (R) Visual Studio Version 10.0.30319.1.
+Copyright (C) Microsoft Corp. All rights reserved.
+1>------ Build started: Project: CompilerIdCXX, Configuration: Debug x64 ------
+1>Build started 2013-12-21 1:34:19 AM.
+1>InitializeBuildStatus:
+1>  Creating "Debug\CompilerIdCXX.unsuccessfulbuild" because "AlwaysCreate" was specified.
+1>ClCompile:
+1>  CMakeCXXCompilerId.cpp
+1>Link:
+1>  CompilerIdCXX.vcxproj -> E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\2.8.11.1\CompilerIdCXX\.\CompilerIdCXX.exe
+1>PostBuildEvent:
+1>  CMAKE_CXX_COMPILER=C:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\x86_amd64\cl.exe
+1>FinalizeBuildStatus:
+1>  Deleting file "Debug\CompilerIdCXX.unsuccessfulbuild".
+1>  Touching "Debug\CompilerIdCXX.lastbuildstate".
+1>
+1>Build succeeded.
+1>
+1>Time Elapsed 00:00:00.31
+========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+
+
+Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.exe"
+
+Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.vcxproj"
+
+Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.vcxproj.user"
+
+The CXX compiler identification is MSVC, found in "E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/2.8.11.1/CompilerIdCXX/CompilerIdCXX.exe"
+
+Determining if the C compiler works passed with the following output:
+Change Dir: E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/CMakeTmp
+
+Run Build Command:C:\PROGRA~2\MICROS~2.0\Common7\IDE\devenv.com CMAKE_TRY_COMPILE.sln /build Debug /project cmTryCompileExec2004349130
+
+Microsoft (R) Visual Studio Version 10.0.30319.1.
+Copyright (C) Microsoft Corp. All rights reserved.
+1>------ Build started: Project: cmTryCompileExec2004349130, Configuration: Debug x64 ------
+1>Build started 2013-12-21 1:34:21 AM.
+1>PrepareForBuild:
+1>  Creating directory "E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\".
+1>InitializeBuildStatus:
+1>  Creating "cmTryCompileExec2004349130.dir\Debug\cmTryCompileExec2004349130.unsuccessfulbuild" because "AlwaysCreate" was specified.
+1>ClCompile:
+1>  Microsoft (R) C/C++ Optimizing Compiler Version 16.00.30319.01 for x64
+1>  Copyright (C) Microsoft Corporation.  All rights reserved.
+1>  
+1>  cl /c /Zi /W3 /WX- /Od /Ob0 /D WIN32 /D _WINDOWS /D _DEBUG /D "CMAKE_INTDIR=\"Debug\"" /D _MBCS /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Fo"cmTryCompileExec2004349130.dir\Debug\\" /Fd"E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/CMakeTmp/Debug/cmTryCompileExec2004349130.pdb" /Gd /TC /errorReport:prompt testCCompiler.c  /Zm1000 
+1>  
+1>  testCCompiler.c
+1>Link:
+1>  cmTryCompileExec2004349130.vcxproj -> E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\cmTryCompileExec2004349130.exe
+1>LinkEmbedManifest:
+1>  cmTryCompileExec2004349130.vcxproj -> E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\cmTryCompileExec2004349130.exe
+1>FinalizeBuildStatus:
+1>  Deleting file "cmTryCompileExec2004349130.dir\Debug\cmTryCompileExec2004349130.unsuccessfulbuild".
+1>  Touching "cmTryCompileExec2004349130.dir\Debug\cmTryCompileExec2004349130.lastbuildstate".
+1>
+1>Build succeeded.
+1>
+1>Time Elapsed 00:00:01.03
+========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+
+
+Detecting C compiler ABI info compiled with the following output:
+Change Dir: E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/CMakeTmp
+
+Run Build Command:C:\PROGRA~2\MICROS~2.0\Common7\IDE\devenv.com CMAKE_TRY_COMPILE.sln /build Debug /project cmTryCompileExec4172787674
+
+Microsoft (R) Visual Studio Version 10.0.30319.1.
+Copyright (C) Microsoft Corp. All rights reserved.
+1>------ Build started: Project: cmTryCompileExec4172787674, Configuration: Debug x64 ------
+1>Build started 2013-12-21 1:34:23 AM.
+1>PrepareForBuild:
+1>  Creating directory "E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\".
+1>InitializeBuildStatus:
+1>  Creating "cmTryCompileExec4172787674.dir\Debug\cmTryCompileExec4172787674.unsuccessfulbuild" because "AlwaysCreate" was specified.
+1>ClCompile:
+1>  Microsoft (R) C/C++ Optimizing Compiler Version 16.00.30319.01 for x64
+1>  Copyright (C) Microsoft Corporation.  All rights reserved.
+1>  
+1>  cl /c /Zi /W3 /WX- /Od /Ob0 /D WIN32 /D _WINDOWS /D _DEBUG /D "CMAKE_INTDIR=\"Debug\"" /D _MBCS /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Fo"cmTryCompileExec4172787674.dir\Debug\\" /Fd"E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/CMakeTmp/Debug/cmTryCompileExec4172787674.pdb" /Gd /TC /errorReport:prompt "C:\Program Files (x86)\CMake 2.8\share\cmake-2.8\Modules\CMakeCCompilerABI.c"  /Zm1000 
+1>  
+1>  CMakeCCompilerABI.c
+1>Link:
+1>  cmTryCompileExec4172787674.vcxproj -> E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\cmTryCompileExec4172787674.exe
+1>LinkEmbedManifest:
+1>  cmTryCompileExec4172787674.vcxproj -> E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\cmTryCompileExec4172787674.exe
+1>FinalizeBuildStatus:
+1>  Deleting file "cmTryCompileExec4172787674.dir\Debug\cmTryCompileExec4172787674.unsuccessfulbuild".
+1>  Touching "cmTryCompileExec4172787674.dir\Debug\cmTryCompileExec4172787674.lastbuildstate".
+1>
+1>Build succeeded.
+1>
+1>Time Elapsed 00:00:00.67
+========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+
+
+Determining if the CXX compiler works passed with the following output:
+Change Dir: E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/CMakeTmp
+
+Run Build Command:C:\PROGRA~2\MICROS~2.0\Common7\IDE\devenv.com CMAKE_TRY_COMPILE.sln /build Debug /project cmTryCompileExec3382113069
+
+Microsoft (R) Visual Studio Version 10.0.30319.1.
+Copyright (C) Microsoft Corp. All rights reserved.
+1>------ Build started: Project: cmTryCompileExec3382113069, Configuration: Debug x64 ------
+1>Build started 2013-12-21 1:34:25 AM.
+1>PrepareForBuild:
+1>  Creating directory "E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\".
+1>InitializeBuildStatus:
+1>  Creating "cmTryCompileExec3382113069.dir\Debug\cmTryCompileExec3382113069.unsuccessfulbuild" because "AlwaysCreate" was specified.
+1>ClCompile:
+1>  Microsoft (R) C/C++ Optimizing Compiler Version 16.00.30319.01 for x64
+1>  Copyright (C) Microsoft Corporation.  All rights reserved.
+1>  
+1>  cl /c /Zi /W3 /WX- /Od /Ob0 /D WIN32 /D _WINDOWS /D _DEBUG /D "CMAKE_INTDIR=\"Debug\"" /D _MBCS /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /GR /Fo"cmTryCompileExec3382113069.dir\Debug\\" /Fd"E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/CMakeTmp/Debug/cmTryCompileExec3382113069.pdb" /Gd /TP /errorReport:prompt testCXXCompiler.cxx  /Zm1000 
+1>  
+1>  testCXXCompiler.cxx
+1>Link:
+1>  cmTryCompileExec3382113069.vcxproj -> E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\cmTryCompileExec3382113069.exe
+1>LinkEmbedManifest:
+1>  cmTryCompileExec3382113069.vcxproj -> E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\cmTryCompileExec3382113069.exe
+1>FinalizeBuildStatus:
+1>  Deleting file "cmTryCompileExec3382113069.dir\Debug\cmTryCompileExec3382113069.unsuccessfulbuild".
+1>  Touching "cmTryCompileExec3382113069.dir\Debug\cmTryCompileExec3382113069.lastbuildstate".
+1>
+1>Build succeeded.
+1>
+1>Time Elapsed 00:00:00.69
+========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+
+
+Detecting CXX compiler ABI info compiled with the following output:
+Change Dir: E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/CMakeTmp
+
+Run Build Command:C:\PROGRA~2\MICROS~2.0\Common7\IDE\devenv.com CMAKE_TRY_COMPILE.sln /build Debug /project cmTryCompileExec1967977704
+
+Microsoft (R) Visual Studio Version 10.0.30319.1.
+Copyright (C) Microsoft Corp. All rights reserved.
+1>------ Build started: Project: cmTryCompileExec1967977704, Configuration: Debug x64 ------
+1>Build started 2013-12-21 1:34:27 AM.
+1>PrepareForBuild:
+1>  Creating directory "E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\".
+1>InitializeBuildStatus:
+1>  Creating "cmTryCompileExec1967977704.dir\Debug\cmTryCompileExec1967977704.unsuccessfulbuild" because "AlwaysCreate" was specified.
+1>ClCompile:
+1>  Microsoft (R) C/C++ Optimizing Compiler Version 16.00.30319.01 for x64
+1>  Copyright (C) Microsoft Corporation.  All rights reserved.
+1>  
+1>  cl /c /Zi /W3 /WX- /Od /Ob0 /D WIN32 /D _WINDOWS /D _DEBUG /D "CMAKE_INTDIR=\"Debug\"" /D _MBCS /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /GR /Fo"cmTryCompileExec1967977704.dir\Debug\\" /Fd"E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/CMakeTmp/Debug/cmTryCompileExec1967977704.pdb" /Gd /TP /errorReport:prompt "C:\Program Files (x86)\CMake 2.8\share\cmake-2.8\Modules\CMakeCXXCompilerABI.cpp"  /Zm1000 
+1>  
+1>  CMakeCXXCompilerABI.cpp
+1>Link:
+1>  cmTryCompileExec1967977704.vcxproj -> E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\cmTryCompileExec1967977704.exe
+1>LinkEmbedManifest:
+1>  cmTryCompileExec1967977704.vcxproj -> E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\CMakeTmp\Debug\cmTryCompileExec1967977704.exe
+1>FinalizeBuildStatus:
+1>  Deleting file "cmTryCompileExec1967977704.dir\Debug\cmTryCompileExec1967977704.unsuccessfulbuild".
+1>  Touching "cmTryCompileExec1967977704.dir\Debug\cmTryCompileExec1967977704.lastbuildstate".
+1>
+1>Build succeeded.
+1>
+1>Time Elapsed 00:00:00.66
+========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+
+
+The system is: Windows - 6.2 - AMD64

@@ -26,11 +26,26 @@
 
 #include "Rendering/Irrlicht/SPK_IRR_DEF.h"
 #include "Rendering/Irrlicht/SPK_IRR_Buffer.h"
+#include <atomic>
 
 namespace SPK
 {
 namespace IRR
 {
+
+
+
+	struct ShaderCB : public irr::video::IShaderConstantSetCallBack
+	{
+		irr::scene::ISceneManager* currsmgr;
+		ShaderCB(irr::video::E_DRIVER_TYPE currentdriver, irr::scene::ISceneManager* smgr);
+		void OnSetConstants(irr::video::IMaterialRendererServices* services,
+			irr::s32 userData);
+		irr::video::E_DRIVER_TYPE Currentdriver;
+		irr::core::vector3df pos;
+	};
+
+	
 	/**
 	* @brief The base renderer for all Irrlicht renderers
 	* 
@@ -113,10 +128,12 @@ namespace IRR
 
 		virtual bool isRenderingOptionEnabled(RenderingOption renderingHint) const;
 
+		mutable irr::video::SMaterial material;	// the material
+		static std::atomic< unsigned int> ShaderMaterialType;
+		static ShaderCB* callback;
 	protected :
 
 		irr::IrrlichtDevice* device;	// the device
-		mutable irr::video::SMaterial material;	// the material
 
 		IRRRenderer(irr::IrrlichtDevice* device = NULL,bool NEEDS_DATASET = false);
 
@@ -125,7 +142,6 @@ namespace IRR
 		irr::video::E_BLEND_FACTOR blendSrcFunc;
 		irr::video::E_BLEND_FACTOR blendDestFunc;
 		unsigned int alphaSource;
-
 		void updateMaterialBlendingMode();
 	};
 	
@@ -170,7 +186,9 @@ namespace IRR
 			blendDestFunc,
 			irr::video::EMFN_MODULATE_1X,
 			alphaSource);
+
 	}
+
 }}
 
 #endif

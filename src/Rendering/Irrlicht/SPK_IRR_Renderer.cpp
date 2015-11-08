@@ -24,10 +24,46 @@
 #include <SPARK_Core.h>
 #include "Rendering/Irrlicht/SPK_IRR_Renderer.h"
 
+
+std::atomic< unsigned int> SPK::IRR::IRRRenderer::ShaderMaterialType = 0;
+
+SPK::IRR::ShaderCB* SPK::IRR::IRRRenderer::callback = NULL;
 namespace SPK
 {
 namespace IRR
 {
+
+	void ShaderCB::OnSetConstants(irr::video::IMaterialRendererServices* services,
+		irr::s32 userData)
+	{
+
+		irr::core::matrix4 world = services->getVideoDriver()->getTransform(irr::video::ETS_WORLD);
+		irr::core::matrix4 view = services->getVideoDriver()->getTransform(irr::video::ETS_VIEW);
+		irr::core::matrix4 Projection = services->getVideoDriver()->getTransform(irr::video::ETS_PROJECTION);
+
+
+
+		services->setVertexShaderConstant("world", world.pointer(), 16);
+		services->setVertexShaderConstant("view", view.pointer(), 16);
+		services->setVertexShaderConstant("Projection", Projection.pointer(), 16);
+
+		irr::core::vector3df camvec = currsmgr->getActiveCamera()->getAbsolutePosition() - pos;
+		services->setVertexShaderConstant("camvect", (irr::f32*)&camvec, 3);
+		irr::core::vector3df upvector(0, 1, 0);
+
+		services->setVertexShaderConstant("upVector", (irr::f32*)&upvector, 3);
+
+
+		//setPixelShaderConstant
+
+	}
+	ShaderCB::ShaderCB(irr::video::E_DRIVER_TYPE currentdriver, irr::scene::ISceneManager* smgr) :pos(0,0,0)
+	{
+		Currentdriver = currentdriver;
+		currsmgr = smgr;
+
+	}
+
 	IRRRenderer::IRRRenderer(irr::IrrlichtDevice* device,bool NEEDS_DATASET) :
 		Renderer(NEEDS_DATASET),
 		device(device)
@@ -35,8 +71,22 @@ namespace IRR
 		material.GouraudShading = true;									// fix for ATI cards
 		material.Lighting = false;										// No lights per default
 		material.BackfaceCulling = false;								// Deactivates backface culling
-		material.MaterialType = irr::video::EMT_ONETEXTURE_BLEND;		// To allow complex blending functions
+		if (ShaderMaterialType == NULL)
+		{
+			callback = new ShaderCB(device->getSceneManager()->getVideoDriver()->getDriverType(), device->getSceneManager());
+			ShaderMaterialType = (irr::video::E_MATERIAL_TYPE)device->getSceneManager()->getVideoDriver()->getGPUProgrammingServices()->addHighLevelShaderMaterialFromFiles("InstancingFVF.hlsl", "vsmain", irr::video::EVST_VS_3_0,
+				"InstancingFVF.hlsl", "psmain", irr::video::EPST_PS_3_0, callback, irr::video::EMT_ONETEXTURE_BLEND);									// BlendMode is disabled per default
+
+			material.MaterialType = (irr::video::E_MATERIAL_TYPE)ShaderMaterialType._My_val;
+		}
+		else
+		{
+			material.MaterialType = (irr::video::E_MATERIAL_TYPE)ShaderMaterialType._My_val;
+		}
+		
 		setBlendMode(BLEND_MODE_NONE);										// BlendMode is disabled per default
+		//register pointclouds vertex
+		
 	}
 
 	void IRRRenderer::setBlendMode(irr::video::E_BLEND_FACTOR srcFunc,irr::video::E_BLEND_FACTOR destFunc,unsigned int alphaSrc)

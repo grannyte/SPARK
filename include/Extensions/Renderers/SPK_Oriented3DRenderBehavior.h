@@ -192,7 +192,6 @@ namespace SPK
 		/** @brief Constructor of Oriented3DRenderBehavior */
 		Oriented3DRenderBehavior();
 
-	private :
 
 		// Used to store modelview information
 		mutable Vector3D mVLook;
@@ -203,13 +202,15 @@ namespace SPK
 		mutable Vector3D globalLook;
 		mutable Vector3D globalUp;
 
+	
+		// Is using rotation
+		mutable int quadRotated;
+
+		protected :
 		// Used to store the orientation of quads before scaling
 		mutable Vector3D up;
 		mutable Vector3D side;
 		mutable Vector3D look;
-
-		// Is using rotation
-		mutable int quadRotated;
 
 		// This is where are stored quad orientation info after computation
 		mutable Vector3D sideQuad;

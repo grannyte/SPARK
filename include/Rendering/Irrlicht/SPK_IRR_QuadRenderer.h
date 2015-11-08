@@ -121,17 +121,19 @@ namespace IRR
 		virtual RenderBuffer* attachRenderBuffer(const Group& group) const;
 
 		virtual void render(const Group& group,const DataSet* dataSet,RenderBuffer* renderBuffer) const;
+		virtual void update(Group& group, DataSet* dataSet) const;
 		virtual void computeAABB(Vector3D& AABBMin,Vector3D& AABBMax,const Group& group,const DataSet* dataSet) const;
 
 		void FillBufferColorAndVertex(const Particle& particle,IRRBuffer& renderBuffer) const;	// Fills Irrlicht buffer with color and position
+		void FillBufferColorAndVertex(const Particle& particle, IRRBuffer& renderBuffer, int position, bool rotateandscale,bool computeorientation) const;
 		void FillBufferTextureAtlas(const Particle& particle,IRRBuffer& renderBuffer) const;		// Fills Irrlicht buffer with atlas texture coordinates
+		void FillBufferTextureAtlas(const Particle& particle, IRRBuffer& renderBuffer, int position) const;
+		mutable void (IRRQuadRenderer::*renderParticle)(const Particle&, IRRBuffer& renderBuffer, int it, bool computeorientation) const;	// pointer to the right render method
 
-		mutable void (IRRQuadRenderer::*renderParticle)(const Particle&,IRRBuffer& renderBuffer) const;	// pointer to the right render method
-
-		void renderBasic(const Particle& particle,IRRBuffer& renderBuffer) const;		// Rendering for particles with texture or no texture
-		void renderRot(const Particle& particle,IRRBuffer& renderBuffer) const;			// Rendering for particles with texture or no texture and rotation
-		void renderAtlas(const Particle& particle,IRRBuffer& renderBuffer) const;		// Rendering for particles with texture atlas
-		void renderAtlasRot(const Particle& particle,IRRBuffer& renderBuffer) const;	// Rendering for particles with texture atlas and rotation
+		void renderBasic(const Particle& particle, IRRBuffer& renderBuffer, int it,bool computeorientation) const;		// Rendering for particles with texture or no texture
+		void renderRot(const Particle& particle, IRRBuffer& renderBuffer, int it, bool computeorientation) const;			// Rendering for particles with texture or no texture and rotation
+		void renderAtlas(const Particle& particle, IRRBuffer& renderBuffer, int it, bool computeorientation) const;		// Rendering for particles with texture atlas
+		void renderAtlasRot(const Particle& particle, IRRBuffer& renderBuffer, int it, bool computeorientation) const;	// Rendering for particles with texture atlas and rotation
 	};
 
 
@@ -174,26 +176,44 @@ namespace IRR
 	{
 		// According to Irrlicht coordinates system, quads are drawn in clockwise order
 		// Note that the quad side points towards the left as it is a left handed system
-		renderBuffer.setNextVertex(particle.position() + quadSide() + quadUp()); // top left vertex
-		renderBuffer.setNextVertex(particle.position() - quadSide() + quadUp()); // top right vertex
-		renderBuffer.setNextVertex(particle.position() - quadSide() - quadUp()); // bottom right vertex
-		renderBuffer.setNextVertex(particle.position() + quadSide() - quadUp()); // bottom left vertex
-
-		const Color& color = particle.getColor();
-		renderBuffer.setNextColor(color);
-		renderBuffer.setNextColor(color);
-		renderBuffer.setNextColor(color);
-		renderBuffer.setNextColor(color);
+		renderBuffer.setNextVertex(particle.position());
+		renderBuffer.setNextScale(scaleX, scaleY);
+		renderBuffer.setNextColor(particle.getColor());
 	}
+	inline void IRRQuadRenderer::FillBufferColorAndVertex(const Particle& particle, IRRBuffer& renderBuffer, int position, bool rotateandscale, bool computeorientation) const
+	{
 
+		
+
+		
+
+
+		renderBuffer.setScale(scaleX, scaleY,position);
+
+		renderBuffer.setVertex(particle.position(), position);
+
+		renderBuffer.setColor(particle.getColor(), position);
+	}
 	inline void IRRQuadRenderer::FillBufferTextureAtlas(const Particle& particle,IRRBuffer& renderBuffer) const
 	{
 		computeAtlasCoordinates(particle);
 
 		renderBuffer.setNextTexCoords(textureAtlasU0(),textureAtlasV0());
-		renderBuffer.setNextTexCoords(textureAtlasU1(),textureAtlasV0());
-		renderBuffer.setNextTexCoords(textureAtlasU1(),textureAtlasV1());
-		renderBuffer.setNextTexCoords(textureAtlasU0(),textureAtlasV1());
+	}
+	inline void IRRQuadRenderer::FillBufferTextureAtlas(const Particle& particle, IRRBuffer& renderBuffer, int position) const
+	{
+
+		int ltextureIndex = static_cast<int>(particle.getParamNC(PARAM_TEXTURE_INDEX));
+		float latlasU1;
+		float latlasV0;
+		float latlasV1;
+		float latlasU0;
+		latlasU0 = latlasU1 = static_cast<float>(ltextureIndex % textureAtlasNbX) / textureAtlasNbX;
+		latlasV0 = latlasV1 = static_cast<float>( ltextureIndex / textureAtlasNbX) / textureAtlasNbY;
+		latlasU1 += textureAtlasW;
+		latlasV1 += textureAtlasH;
+
+		renderBuffer.setTexCoords(latlasU0, latlasV0, position);
 	}
 }}
 

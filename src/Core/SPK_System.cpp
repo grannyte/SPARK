@@ -23,6 +23,7 @@
 #include <limits> // for max float value
 
 #include <SPARK_Core.h>
+#include <ppl.h>
 
 namespace SPK
 {
@@ -41,8 +42,7 @@ namespace SPK
 		AABBComputationEnabled(false),
 		AABBMin(),
 		AABBMax(),
-		initialized(initialize),
-		active(true)
+		initialized(initialize)
 	{}
 
 	System::System(const System& system) :
@@ -51,8 +51,7 @@ namespace SPK
 		AABBComputationEnabled(system.AABBComputationEnabled),
 		AABBMin(system.AABBMin),
 		AABBMax(system.AABBMax),
-		initialized(system.initialized),
-		active(system.active)
+		initialized(system.initialized)
 	{
 		for (std::vector<Ref<Group> >::const_iterator it = system.groups.begin(); it != system.groups.end(); ++it)
 		{
@@ -139,7 +138,7 @@ namespace SPK
 
 		bool alive = true;
 
-		if ((clampStepEnabled)&&(deltaTime > clampStep))
+		if ((clampStepEnabled) && (deltaTime > clampStep))
 			deltaTime = clampStep;
 
 		if (stepMode != STEP_MODE_REAL)
@@ -159,9 +158,9 @@ namespace SPK
 			else
 				updateStep = constantStep;
 
-			while(deltaTime >= updateStep)
+			while (deltaTime >= updateStep)
 			{
-				if (alive && !innerUpdate(updateStep))
+				if ((alive) && (!innerUpdate(updateStep)))
 					alive = false;
 				deltaTime -= updateStep;
 			}
@@ -169,22 +168,39 @@ namespace SPK
 		}
 		else
 			alive = innerUpdate(deltaTime);
-
-		for (std::vector<Ref<Group> >::const_iterator it = groups.begin(); it != groups.end(); ++it)
-			(*it)->sortParticles();
-
+		if (groups.size()<3)
+		{
+			for (auto it : groups)
+				it->sortParticles();
+		}
+		else
+		{
+			concurrency::parallel_for(0, (int)groups.size(), [&](int it){
+				groups[it]->sortParticles(); });
+		}
 		if (isAABBComputationEnabled())
 		{
 			const float maxFloat = std::numeric_limits<float>::max();
-			AABBMin.set(maxFloat,maxFloat,maxFloat);
-			AABBMax.set(-maxFloat,-maxFloat,-maxFloat);
-
-			for (std::vector<Ref<Group> >::const_iterator it = groups.begin(); it != groups.end(); ++it)
+			AABBMin.set(maxFloat, maxFloat, maxFloat);
+			AABBMax.set(-maxFloat, -maxFloat, -maxFloat);
+			if (groups.size()<3)
 			{
-				(*it)->computeAABB();
 
-				AABBMin.setMin((*it)->getAABBMin());
-				AABBMax.setMax((*it)->getAABBMax());
+				for (auto it : groups)
+				{
+					it->computeAABB();
+
+					AABBMin.setMin(it->getAABBMin());
+					AABBMax.setMax(it->getAABBMax());
+				}
+			}
+			else
+			{
+				concurrency::parallel_for(0, (int)groups.size(), [&](int it){
+					groups[it]->computeAABB();
+
+					AABBMin.setMin(groups[it]->getAABBMin());
+					AABBMax.setMax(groups[it]->getAABBMax()); });
 			}
 		}
 		else
@@ -193,8 +209,7 @@ namespace SPK
 			AABBMin = AABBMax = pos;
 		}
 
-		active = alive;
-		return active;
+		return alive;
 	}
 
 	void System::renderParticles() const
@@ -238,8 +253,11 @@ namespace SPK
 		updateTransform();
 
 		bool alive = false;
-		for (std::vector<Ref<Group> >::const_iterator it = groups.begin(); it != groups.end(); ++it)
-			alive |= (*it)->updateParticles(deltaTime);
+		if (groups.size()<3)
+			for (std::vector<Ref<Group> >::const_iterator it = groups.begin(); it != groups.end(); ++it)
+				alive |= (*it)->updateParticles(deltaTime);
+		else
+			concurrency::parallel_for(0, (int)groups.size(), [&](int i){alive|= groups[i]->updateParticles(deltaTime); });
 		return alive;
 	}
 

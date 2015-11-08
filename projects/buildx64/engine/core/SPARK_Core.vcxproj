@@ -1,0 +1,436 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGUID>{7A301D7E-64F1-464D-BE88-6147C0645332}</ProjectGUID>
+    <Keyword>Win32Proj</Keyword>
+    <Platform>x64</Platform>
+    <ProjectName>SPARK_Core</ProjectName>
+    <WindowsTargetPlatformVersion>8.1</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseOfMfc>false</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v140</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseOfMfc>false</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <PlatformToolset>v140</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseOfMfc>false</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v140</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseOfMfc>false</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v140</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(SolutionDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">SPARK_Core.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">SPARK_debug</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.dll</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(SolutionDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">SPARK_Core.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">SPARK</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.dll</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">$(SolutionDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">SPARK_Core.dir\MinSizeRel\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">SPARK</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">.dll</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">$(SolutionDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">SPARK_Core.dir\RelWithDebInfo\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">SPARK</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">.dll</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</GenerateManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalOptions> /Zm1000 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <CompileAs>CompileAsCpp</CompileAs>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel>Strict</FloatingPointModel>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;SPK_CORE_EXPORT;CMAKE_INTDIR="Debug";SPARK_Core_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AssemblerListingLocation>Debug</AssemblerListingLocation>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ProgramDataBaseFileName>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_debug.pdb</ProgramDataBaseFileName>
+      <IntrinsicFunctions>false</IntrinsicFunctions>
+      <EnableEnhancedInstructionSet>NotSet</EnableEnhancedInstructionSet>
+      <FloatingPointExceptions>true</FloatingPointExceptions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <MinimalRebuild />
+      <OmitFramePointers>false</OmitFramePointers>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;SPK_CORE_EXPORT;CMAKE_INTDIR=\"Debug\";SPARK_Core_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalOptions> /machinD:x64 /debug %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;pugixml_d.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/pugixml;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/pugixml/$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ImportLibrary>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_debug.lib</ImportLibrary>
+      <ProgramDataBaseFile>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_debug.pdb</ProgramDataBaseFile>
+      <StackReserveSize>10000000</StackReserveSize>
+      <SubSystem>Console</SubSystem>
+      <Version>
+      </Version>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalOptions> /Zm1000  /Qvec-report:2 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ExceptionHandling>false</ExceptionHandling>
+      <FloatingPointModel>Precise</FloatingPointModel>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_CORE_EXPORT;CMAKE_INTDIR="Release";SPARK_Core_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AssemblerListingLocation>Release</AssemblerListingLocation>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ProgramDataBaseFileName>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK.pdb</ProgramDataBaseFileName>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <EnableEnhancedInstructionSet>StreamingSIMDExtensions2</EnableEnhancedInstructionSet>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <FunctionLevelLinking>false</FunctionLevelLinking>
+      <WholeProgramOptimization>true</WholeProgramOptimization>
+      <EnableFiberSafeOptimizations>false</EnableFiberSafeOptimizations>
+      <BrowseInformation>false</BrowseInformation>
+      <OpenMPSupport>false</OpenMPSupport>
+      <AssemblerOutput>NoListing</AssemblerOutput>
+      <OmitFramePointers>false</OmitFramePointers>
+      <LoopUnrolling>5</LoopUnrolling>
+      <DisableIntelLangExtensions>true</DisableIntelLangExtensions>
+      <OpenMP>GenerateParallelCode</OpenMP>
+      <C99Support>true</C99Support>
+      <Cpp0xSupport>true</Cpp0xSupport>
+      <Optimization>MaxSpeed</Optimization>
+      <FloatingPointExceptions>true</FloatingPointExceptions>
+      <SDLCheck>false</SDLCheck>
+      <StringPooling>false</StringPooling>
+      <MinimalRebuild>true</MinimalRebuild>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_CORE_EXPORT;CMAKE_INTDIR=\"Release\";SPARK_Core_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalOptions> /machine:x64 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;pugixml.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/pugixml;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/pugixml/$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>Debug</GenerateDebugInformation>
+      <ImportLibrary>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK.lib</ImportLibrary>
+      <ProgramDataBaseFile>$(OutDir)$(TargetName).pdb</ProgramDataBaseFile>
+      <StackReserveSize>10000000</StackReserveSize>
+      <SubSystem>Console</SubSystem>
+      <Version>
+      </Version>
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>false</OptimizeReferences>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Bscmake>
+      <PreserveSbr>true</PreserveSbr>
+    </Bscmake>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <ClCompile>
+      <AdditionalOptions> /Zm1000 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <CompileAs>CompileAsCpp</CompileAs>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <Optimization>MinSpace</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_CORE_EXPORT;CMAKE_INTDIR="MinSizeRel";SPARK_Core_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AssemblerListingLocation>MinSizeRel</AssemblerListingLocation>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ProgramDataBaseFileName>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/MinSizeRel/SPARK.pdb</ProgramDataBaseFileName>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_CORE_EXPORT;CMAKE_INTDIR=\"MinSizeRel\";SPARK_Core_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalOptions> /machinD:x64 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;pugixml.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/pugixml;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/pugixml/$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <ImportLibrary>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/MinSizeRel/SPARK.lib</ImportLibrary>
+      <ProgramDataBaseFile>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/MinSizeRel/SPARK.pdb</ProgramDataBaseFile>
+      <StackReserveSize>10000000</StackReserveSize>
+      <SubSystem>Console</SubSystem>
+      <Version>
+      </Version>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <ClCompile>
+      <AdditionalOptions> /Zm1000 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <CompileAs>CompileAsCpp</CompileAs>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_CORE_EXPORT;CMAKE_INTDIR="RelWithDebInfo";SPARK_Core_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AssemblerListingLocation>RelWithDebInfo</AssemblerListingLocation>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ProgramDataBaseFileName>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/RelWithDebInfo/SPARK.pdb</ProgramDataBaseFileName>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_CORE_EXPORT;CMAKE_INTDIR=\"RelWithDebInfo\";SPARK_Core_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalOptions> /machinD:x64 /debug %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;pugixml.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/pugixml;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/pugixml/$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ImportLibrary>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/RelWithDebInfo/SPARK.lib</ImportLibrary>
+      <ProgramDataBaseFile>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/RelWithDebInfo/SPARK.pdb</ProgramDataBaseFile>
+      <StackReserveSize>10000000</StackReserveSize>
+      <SubSystem>Console</SubSystem>
+      <Version>
+      </Version>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\..\include\SPARK.h" />
+    <ClInclude Include="..\..\..\..\include\SPARK_Core.h" />
+    <ClInclude Include="..\..\..\..\include\Core\IO\SPK_IO_Attribute.h" />
+    <ClInclude Include="..\..\..\..\include\Core\IO\SPK_IO_Buffer.h" />
+    <ClInclude Include="..\..\..\..\include\Core\IO\SPK_IO_Descriptor.h" />
+    <ClInclude Include="..\..\..\..\include\Core\IO\SPK_IO_Loader.h" />
+    <ClInclude Include="..\..\..\..\include\Core\IO\SPK_IO_Manager.h" />
+    <ClInclude Include="..\..\..\..\include\Core\IO\SPK_IO_Saver.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Action.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_ArrayData.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Color.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_DataHandler.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_DataSet.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_DEF.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Emitter.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Enum.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Group.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Interpolator.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Iterator.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Logger.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_MemoryTracer.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Modifier.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Object.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Octree.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Particle.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Reference.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_RenderBuffer.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Renderer.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_System.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Transform.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Transformable.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Vector3D.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Zone.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_ZonedModifier.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Actions\SPK_ActionSet.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Actions\SPK_SpawnParticlesAction.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Emitters\SPK_NormalEmitter.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Emitters\SPK_RandomEmitter.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Emitters\SPK_SphericEmitter.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Emitters\SPK_StaticEmitter.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Emitters\SPK_StraightEmitter.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Interpolators\SPK_DefaultInitializer.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Interpolators\SPK_GraphInterpolator.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Interpolators\SPK_RandomInitializer.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Interpolators\SPK_RandomInterpolator.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Interpolators\SPK_SimpleInterpolator.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\IOConverters\SPK_IO_SPKLoader.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\IOConverters\SPK_IO_SPKSaver.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\IOConverters\SPK_IO_XMLLoader.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\IOConverters\SPK_IO_XMLSaver.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_BasicModifiers.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_Collider.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_Destroyer.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_EmitterAttacher.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_LinearForce.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_Obstacle.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_PointMass.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_RandomForce.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_Rotator.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_Vortex.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Renderers\SPK_LineRenderBehavior.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Renderers\SPK_Oriented3DRenderBehavior.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Renderers\SPK_PointRenderBehavior.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Renderers\SPK_QuadRenderBehavior.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Zones\SPK_Box.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Zones\SPK_Cylinder.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Zones\SPK_Plane.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Zones\SPK_Point.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Zones\SPK_Ring.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Zones\SPK_Sphere.h" />
+    <ClCompile Include="..\..\..\..\src\Core\IO\SPK_IO_Buffer.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\IO\SPK_IO_Descriptor.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\IO\SPK_IO_Loader.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\IO\SPK_IO_Manager.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\IO\SPK_IO_Saver.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_DataSet.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_DEF.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Emitter.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Group.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Logger.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Object.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Octree.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Renderer.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_System.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Transform.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Transformable.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Zone.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_ZonedModifier.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Actions\SPK_ActionSet.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Actions\SPK_SpawnParticlesAction.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Emitters\SPK_NormalEmitter.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Emitters\SPK_RandomEmitter.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Emitters\SPK_SphericEmitter.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Emitters\SPK_StraightEmitter.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\IOConverters\SPK_IO_SPKLoader.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\IOConverters\SPK_IO_SPKSaver.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\IOConverters\SPK_IO_XMLLoader.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\IOConverters\SPK_IO_XMLSaver.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_BasicModifiers.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_Collider.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_EmitterAttacher.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_LinearForce.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_Obstacle.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_PointMass.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_RandomForce.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_Rotator.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_Vortex.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Renderers\SPK_Oriented3DRenderBehavior.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Renderers\SPK_QuadRenderBehavior.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Zones\SPK_Box.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Zones\SPK_Cylinder.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Zones\SPK_Plane.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Zones\SPK_Ring.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Zones\SPK_Sphere.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/external/pugixml/PugiXML.vcxproj">
+      <Project>8DAB9B12-030A-4FCE-A2E2-25B93B32C2E7</Project>
+    </ProjectReference>
+    <ProjectReference Include="D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/ZERO_CHECK.vcxproj">
+      <Project>2ABE9F5B-4A73-4841-A7F6-49E5CDEB2CE7</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

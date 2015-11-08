@@ -1,0 +1,202 @@
+﻿  CSPKParticleSystemNode.cpp
+  SPK_IRR_Buffer.cpp
+  SPK_IRR_LineRenderer.cpp
+  SPK_IRR_PointRenderer.cpp
+  SPK_IRR_QuadRenderer.cpp
+  SPK_IRR_Renderer.cpp
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(342): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(358): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(342): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(358): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(342): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(358): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(342): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(358): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(342): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(342): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(358): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(358): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(81): warning C4312: 'reinterpret_cast': conversion from 'SPK::int32' to 'char *' of greater size (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(89): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(81): warning C4312: 'reinterpret_cast': conversion from 'SPK::int32' to 'char *' of greater size (compiling source file ..\..\..\..\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(81): warning C4312: 'reinterpret_cast': conversion from 'SPK::int32' to 'char *' of greater size (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(89): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(89): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(81): warning C4312: 'reinterpret_cast': conversion from 'SPK::int32' to 'char *' of greater size (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(89): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(81): warning C4312: 'reinterpret_cast': conversion from 'SPK::int32' to 'char *' of greater size (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(81): warning C4312: 'reinterpret_cast': conversion from 'SPK::int32' to 'char *' of greater size (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(89): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(89): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_DEF.h(66): warning C4244: 'argument': conversion from 'const double' to 'irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_DEF.h(66): warning C4244: 'argument': conversion from 'const double' to 'irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_DEF.h(66): warning C4244: 'argument': conversion from 'const double' to 'irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_DEF.h(66): warning C4244: 'argument': conversion from 'const double' to 'irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_DEF.h(66): warning C4244: 'argument': conversion from 'const double' to 'irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(157): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(169): warning C4244: 'argument': conversion from 'double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(187): warning C4244: 'argument': conversion from 'double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(228): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(235): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp)
+..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp(90): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data
+..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp(92): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data
+..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp(94): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(157): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(169): warning C4244: 'argument': conversion from 'double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(187): warning C4244: 'argument': conversion from 'double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(228): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(157): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(157): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(235): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(169): warning C4244: 'argument': conversion from 'double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(169): warning C4244: 'argument': conversion from 'double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(157): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(187): warning C4244: 'argument': conversion from 'double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(187): warning C4244: 'argument': conversion from 'double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(169): warning C4244: 'argument': conversion from 'double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(228): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(228): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(187): warning C4244: 'argument': conversion from 'double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(235): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(235): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(228): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(235): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_DEF.h(66): warning C4244: 'argument': conversion from 'const double' to 'irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp)
+..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp(52): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data
+..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp(74): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(157): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(169): warning C4244: 'argument': conversion from 'double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(187): warning C4244: 'argument': conversion from 'double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(228): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(235): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp)
+D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_QuadRenderer.h(162): warning C4267: 'argument': conversion from 'size_t' to 'const irr::u32', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(457): warning C4244: 'return': conversion from 'double' to 'float', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(456): note: while compiling class template member function 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const' (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(313): note: see reference to function template instantiation 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const' being compiled (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(483): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const'
+          with
+          [
+              T=SPK::Color
+          ] (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(500): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const' being compiled
+          with
+          [
+              T=SPK::Color
+          ] (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(345): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)' (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(625): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)' being compiled (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(294): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::fillAttributeList(std::vector<SPK::IO::Attribute,std::allocator<_Ty>> &) const'
+          with
+          [
+              _Ty=SPK::IO::Attribute
+          ] (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(291): note: see reference to class template instantiation 'SPK::GraphInterpolator<SPK::Color>' being compiled (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(457): warning C4244: 'return': conversion from 'double' to 'float', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(456): note: while compiling class template member function 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const' (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(313): note: see reference to function template instantiation 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const' being compiled (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(457): warning C4244: 'return': conversion from 'double' to 'float', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(456): note: while compiling class template member function 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const' (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(483): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const'
+          with
+          [
+              T=SPK::Color
+          ] (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(313): note: see reference to function template instantiation 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const' being compiled (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(500): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const' being compiled
+          with
+          [
+              T=SPK::Color
+          ] (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(483): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const'
+          with
+          [
+              T=SPK::Color
+          ] (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(345): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)' (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(500): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const' being compiled
+          with
+          [
+              T=SPK::Color
+          ] (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(625): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)' being compiled (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(345): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)' (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(294): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::fillAttributeList(std::vector<SPK::IO::Attribute,std::allocator<_Ty>> &) const'
+          with
+          [
+              _Ty=SPK::IO::Attribute
+          ] (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(625): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)' being compiled (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(291): note: see reference to class template instantiation 'SPK::GraphInterpolator<SPK::Color>' being compiled (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(294): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::fillAttributeList(std::vector<SPK::IO::Attribute,std::allocator<_Ty>> &) const'
+          with
+          [
+              _Ty=SPK::IO::Attribute
+          ] (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(291): note: see reference to class template instantiation 'SPK::GraphInterpolator<SPK::Color>' being compiled (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(457): warning C4244: 'return': conversion from 'double' to 'float', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(456): note: while compiling class template member function 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const' (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(313): note: see reference to function template instantiation 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const' being compiled (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(483): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const'
+          with
+          [
+              T=SPK::Color
+          ] (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(500): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const' being compiled
+          with
+          [
+              T=SPK::Color
+          ] (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(345): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)' (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(625): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)' being compiled (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(294): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::fillAttributeList(std::vector<SPK::IO::Attribute,std::allocator<_Ty>> &) const'
+          with
+          [
+              _Ty=SPK::IO::Attribute
+          ] (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(291): note: see reference to class template instantiation 'SPK::GraphInterpolator<SPK::Color>' being compiled (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(457): warning C4244: 'return': conversion from 'double' to 'float', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(456): note: while compiling class template member function 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const' (compiling source file ..\..\..\..\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(313): note: see reference to function template instantiation 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const' being compiled (compiling source file ..\..\..\..\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(483): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const'
+          with
+          [
+              T=SPK::Color
+          ] (compiling source file ..\..\..\..\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(500): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const' being compiled
+          with
+          [
+              T=SPK::Color
+          ] (compiling source file ..\..\..\..\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(345): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)' (compiling source file ..\..\..\..\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(625): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)' being compiled (compiling source file ..\..\..\..\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(294): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::fillAttributeList(std::vector<SPK::IO::Attribute,std::allocator<_Ty>> &) const'
+          with
+          [
+              _Ty=SPK::IO::Attribute
+          ] (compiling source file ..\..\..\..\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(291): note: see reference to class template instantiation 'SPK::GraphInterpolator<SPK::Color>' being compiled (compiling source file ..\..\..\..\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp)
+d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(457): warning C4244: 'return': conversion from 'double' to 'float', possible loss of data (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(456): note: while compiling class template member function 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const' (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(313): note: see reference to function template instantiation 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const' being compiled (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(483): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const'
+          with
+          [
+              T=SPK::Color
+          ] (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(500): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const' being compiled
+          with
+          [
+              T=SPK::Color
+          ] (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(345): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)' (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(625): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)' being compiled (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(294): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::fillAttributeList(std::vector<SPK::IO::Attribute,std::allocator<_Ty>> &) const'
+          with
+          [
+              _Ty=SPK::IO::Attribute
+          ] (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp)
+  d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(291): note: see reference to class template instantiation 'SPK::GraphInterpolator<SPK::Color>' being compiled (compiling source file ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp)
+LINK : warning LNK4044: unrecognized option '/machinD:x64'; ignored
+LINK : warning LNK4044: unrecognized option '/machinD:x64'; ignored
+     Creating library D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_IRR_debug.lib and object D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_IRR_debug.exp
+  SPARK_Irrlicht.vcxproj -> D:\Users\David\Documents\Visual Studio 2010\Projects\OuterSpace\x64\Debug\SPARK_IRR_debug.dll

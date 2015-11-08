@@ -1,0 +1,8 @@
+D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/ogl/CMakeFiles/ALL_BUILD.dir
+D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/external/glew/CMakeFiles/GLEW.dir
+D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/external/pugixml/CMakeFiles/PugiXML.dir
+D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/core/CMakeFiles/SPARK_Core.dir
+D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/dx9/CMakeFiles/SPARK_DirectX9.dir
+D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/irr/CMakeFiles/SPARK_Irrlicht.dir
+D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/ogl/CMakeFiles/SPARK_OpenGL.dir
+D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/ZERO_CHECK.dir

@@ -22,7 +22,7 @@
 #ifndef H_SPK_MEMORYTRACER
 #define H_SPK_MEMORYTRACER
 
-#ifdef _DEBUG
+#ifdef ___DEBUG
 #define SPK_TRACE_MEMORY
 #endif
 

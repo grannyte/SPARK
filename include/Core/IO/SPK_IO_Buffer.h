@@ -86,6 +86,7 @@ namespace IO
 		////////////////////////////
 
 		void put(float f)			{ put32(*reinterpret_cast<int32*>(&f)); }
+		void put(double f)			{ float lf32 = f; put32(*reinterpret_cast<int32*>(&lf32)); }
 		void put(uint32 i)			{ put32(*reinterpret_cast<int32*>(&i)); }
 		void put(int32 i)			{ put32(i); }
 		void put(std::string s)		{ put(s.data(),s.size()); put('\0'); }

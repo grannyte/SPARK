@@ -23,7 +23,8 @@
 #include <limits> // for max float value
 
 #include <SPARK_Core.h>
-
+#include <ppl.h>
+#include <amp.h>
 namespace SPK
 {
 	const float Group::DEFAULT_VALUES[NB_PARAMETERS] =
@@ -164,7 +165,7 @@ namespace SPK
 				int nb = (*it)->updateTankFromTime(deltaTime);
 				if (nb > 0)
 				{
-					activeEmitters.push_back(WeakEmitterPair(*it,nb));
+					activeEmitters.push_back(WeakEmitterPair(*it, nb));
 					nbAutoBorn += nb;
 				}
 
@@ -174,88 +175,155 @@ namespace SPK
 		size_t emitterIndex = 0;
 		size_t nbBorn = nbAutoBorn + nbManualBorn;
 
-		// Updates the age of the particles function of the delta time
-		for (size_t i = 0; i < particleData.nbParticles; ++i)
-			particleData.ages[i] += deltaTime;
-
-		// Computes the energy of the particles (if they are not immortal)
-		if (!immortal)
-			for (size_t i = 0; i < particleData.nbParticles; ++i)
-				particleData.energies[i] = 1.0f - particleData.ages[i] / particleData.lifeTimes[i];
-
 		// Updates the position of particles function of their velocity
-		if (!still)
-			for (size_t i = 0; i < particleData.nbParticles; ++i)
+		if (nbAutoBorn + nbManualBorn > 0 || !still)
+		{
+
+
+
+			if (getNbParticles() > 100000)
 			{
-				particleData.oldPositions[i] = particleData.positions[i];
-				particleData.positions[i] += particleData.velocities[i] * deltaTime;
+
+				// Create C++ AMP objects.
+				concurrency::array_view<float, 1> age(particleData.nbParticles, particleData.ages);
+				concurrency::array_view<SPK::Vector3D, 1> oldPositions(particleData.nbParticles, particleData.oldPositions);
+				concurrency::array_view<SPK::Vector3D, 1> positions(particleData.nbParticles, particleData.positions);
+				concurrency::array_view<SPK::Vector3D, 1> velocities(particleData.nbParticles, particleData.velocities);
+				concurrency::array_view<float, 1> energies(particleData.nbParticles, particleData.energies);
+				concurrency::array_view<float, 1> lifeTimes(particleData.nbParticles, particleData.lifeTimes);
+				double ddeltatime = deltaTime;
+				bool imo = immortal;
+				float fdeltatime = deltaTime;
+				parallel_for_each(
+					// Define the compute domain, which is the set of threads that are created.
+					age.extent,
+					// Define the code to run on each thread on the accelerator.
+					[=](concurrency::index<1> idx) restrict(amp)
+				{
+					// Updates the age of the particles function of the delta time
+					age[idx] += fdeltatime;
+					oldPositions[idx] = positions[idx];
+					positions[idx].x += velocities[idx].x * ddeltatime;
+					positions[idx].y += velocities[idx].y * ddeltatime;
+					positions[idx].z += velocities[idx].z * ddeltatime;
+					// Computes the energy of the particles (if they are not immortal)
+					if (!imo)
+						energies[idx] = 1.0f - age[idx] / lifeTimes[idx];
+				});
+			}
+			if (getNbParticles() > 10000)
+			{
+				Concurrency::parallel_for(0, (int)particleData.nbParticles, [&](int i){
+					// Updates the age of the particles function of the delta time
+					particleData.ages[i] += deltaTime;
+					particleData.oldPositions[i] = particleData.positions[i];
+					particleData.positions[i] += particleData.velocities[i] * deltaTime;
+
+					// Computes the energy of the particles (if they are not immortal)
+					if (!immortal)
+						particleData.energies[i] = 1.0f - particleData.ages[i] / particleData.lifeTimes[i];
+				});
+			}
+			else if (getNbParticles() > 1000)
+			{
+#pragma omp parallel for 
+				for (int i = 0; i < particleData.nbParticles; ++i)
+				{
+					// Updates the age of the particles function of the delta time
+					particleData.ages[i] += deltaTime;
+					particleData.oldPositions[i] = particleData.positions[i];
+					particleData.positions[i] += particleData.velocities[i] * deltaTime;
+					// Computes the energy of the particles (if they are not immortal)
+					if (!immortal)
+						particleData.energies[i] = 1.0f - particleData.ages[i] / particleData.lifeTimes[i];
+				}
+			}
+			else
+			{
+
+				for (int i = 0; i < particleData.nbParticles; ++i)
+				{
+					// Updates the age of the particles function of the delta time
+					particleData.ages[i] += deltaTime;
+					particleData.oldPositions[i] = particleData.positions[i];
+					particleData.positions[i] += particleData.velocities[i] * deltaTime;
+					// Computes the energy of the particles (if they are not immortal)
+					if (!immortal)
+						particleData.energies[i] = 1.0f - particleData.ages[i] / particleData.lifeTimes[i];
+				}
 			}
 
-		// Interpolates the parameters
-		if (colorInterpolator.obj)
-			colorInterpolator.obj->interpolate(particleData.colors,*this,colorInterpolator.dataSet);
-		for (size_t i = 0; i < nbEnabledParameters; ++i)
-		{
-			FloatInterpolatorDef& interpolator = paramInterpolators[enabledParamIndices[i]];
-			interpolator.obj->interpolate(particleData.parameters[enabledParamIndices[i]],*this,interpolator.dataSet);
-		}
-
-		// Updates the octree if one
-		if (octree != NULL)
-			octree->update();
-
-		// Modifies the particles with specific active modifiers behavior
-		for (std::vector<WeakModifierDef>::const_iterator it = activeModifiers.begin(); it != activeModifiers.end(); ++it)
-			it->obj->modify(*this,it->dataSet,deltaTime);
-
-		// Updates the renderer data
-		if (renderer.obj)
-			renderer.obj->update(*this,renderer.dataSet);
-
-		// Checks dead particles and reinits or swaps
-		for (size_t i = 0; i < particleData.nbParticles; ++i)
-			if (particleData.energies[i] <= 0.0f)
+			// Interpolates the parameters
+			if (colorInterpolator.obj)
+				colorInterpolator.obj->interpolate(particleData.colors, *this, colorInterpolator.dataSet);
+			for (size_t i = 0; i < nbEnabledParameters; ++i)
 			{
-				// Death action
-				if (deathAction && deathAction->isActive())
+				FloatInterpolatorDef& interpolator = paramInterpolators[enabledParamIndices[i]];
+				interpolator.obj->interpolate(particleData.parameters[enabledParamIndices[i]], *this, interpolator.dataSet);
+			}
+
+			// Updates the octree if one
+			if (octree != NULL)
+				octree->update();
+
+			// Modifies the particles with specific active modifiers behavior
+			for (std::vector<WeakModifierDef>::const_iterator it = activeModifiers.begin(); it != activeModifiers.end(); ++it)
+				it->obj->modify(*this, it->dataSet, deltaTime);
+
+
+
+			// Checks dead particles and reinits or swaps
+			for (size_t i = 0; i < particleData.nbParticles; ++i)
+				if (particleData.energies[i] <= 0.0f)
 				{
-				    Particle particle = getParticle(i); // fix for gcc
-					deathAction->apply(particle);
+					// Death action
+					if (deathAction && deathAction->isActive())
+					{
+						Particle particle = getParticle(i); // fix for gcc
+						deathAction->apply(particle);
+					}
+
+					bool replaceDeadParticle = false;
+					while (!replaceDeadParticle && nbBorn > 0)
+					{
+						if (initParticle(i, emitterIndex, nbManualBorn))
+							replaceDeadParticle = true;
+						--nbBorn;
+					}
+
+					if (!replaceDeadParticle)
+					{
+						swapParticles(i, particleData.nbParticles - 1);
+						--particleData.nbParticles;
+						--i; // As we need to test the swapped particle
+					}
 				}
 
-				bool replaceDeadParticle = false;
-				while (!replaceDeadParticle && nbBorn > 0)
-				{
-					if (initParticle(i,emitterIndex,nbManualBorn))
-						replaceDeadParticle = true;
-					--nbBorn;
-				}
-
-				if (!replaceDeadParticle)
-				{
-					swapParticles(i,particleData.nbParticles - 1);
+			// Emits new particles if some left
+			while (nbBorn > 0 && particleData.maxParticles - particleData.nbParticles > 0)
+			{
+				if (!initParticle(particleData.nbParticles++, emitterIndex, nbManualBorn))
 					--particleData.nbParticles;
-					--i; // As we need to test the swapped particle
-				}
+				--nbBorn;
 			}
 
-		// Emits new particles if some left
-		while (nbBorn > 0 && particleData.maxParticles - particleData.nbParticles > 0)
-		{
-			if (!initParticle(particleData.nbParticles++,emitterIndex,nbManualBorn))
-				--particleData.nbParticles;
-			--nbBorn;
+			// Computes the distance of particles from the camera
+			if (distanceComputationEnabled)
+			{
+				for (size_t i = 0; i < particleData.nbParticles; ++i)
+					particleData.sqrDists[i] = getSqrDist(particleData.positions[i], system->getCameraPosition());
+			}
+
+			emptyBufferedParticles();
+
+
+
+			if (renderer.renderBuffer == NULL)
+				renderer.renderBuffer = renderer.obj->attachRenderBuffer(*this);
+			// Updates the renderer data
+			if (renderer.obj)
+				renderer.obj->update(*this, renderer.dataSet);
 		}
-
-		// Computes the distance of particles from the camera
-		if (distanceComputationEnabled)
-		{
-			for (size_t i = 0; i < particleData.nbParticles; ++i)
-				particleData.sqrDists[i] = getSqrDist(particleData.positions[i],system->getCameraPosition());
-		}
-
-		emptyBufferedParticles();
-
 		return hasAliveEmitters || particleData.nbParticles > 0;
 	}
 
@@ -581,7 +649,7 @@ namespace SPK
 	void Group::destroyAllAdditionnalData()
 	{
 		destroyRenderBuffer();
-
+		if (dataSets.size() > 0)
 		for (std::list<DataSet>::iterator it = dataSets.begin(); it != dataSets.end(); ++it)
 			it->destroyAllData();
 	}
@@ -615,7 +683,7 @@ namespace SPK
 
 	void Group::computeAABB()
 	{
-		const float maxFloat = std::numeric_limits<float>::max();
+		const float maxFloat = FLT_MAX;
 		AABBMin.set(maxFloat,maxFloat,maxFloat);
 		AABBMax.set(-maxFloat,-maxFloat,-maxFloat);
 
@@ -658,13 +726,13 @@ namespace SPK
 
 	void Group::propagateUpdateTransform()
 	{
-		for (std::vector<Ref<Emitter> >::const_iterator it = emitters.begin(); it != emitters.end(); ++it)
-			if (!(*it)->isShared())
-				(*it)->updateTransform(this);
+		for(auto it : emitters)
+			if (!it->isShared())
+				it->updateTransform(this);
 
-		for (std::vector<ModifierDef>::const_iterator it = modifiers.begin(); it != modifiers.end(); ++it)
-			if (!it->obj->isShared() && it->obj->isLocalToSystem())
-				it->obj->updateTransform(this);
+		for(auto it : modifiers)
+			if (!it.obj->isShared() && it.obj->isLocalToSystem())
+				it.obj->updateTransform(this);
 	}
 
 	void Group::addParticles(unsigned int nb,const Ref<Zone>& zone,const Ref<Emitter>& emitter,bool full)

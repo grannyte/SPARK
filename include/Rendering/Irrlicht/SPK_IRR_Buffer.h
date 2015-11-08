@@ -23,13 +23,61 @@
 
 #ifndef H_SPK_IRRBUFFER
 #define H_SPK_IRRBUFFER
-
+#include <SPARK.h>
 #include "Rendering/Irrlicht/SPK_IRR_DEF.h"
-
+#include"IMeshBuffer.h"
 namespace SPK
 {
 namespace IRR
 {
+
+	struct QuadVertice
+	{
+		//! Position
+		irr::core::vector3df Pos;
+
+		//! Normal vector
+		irr::core::vector3df Normal;
+
+		//! Texture coordinates
+		irr::core::vector2d<irr::f32> TCoords;
+
+		bool operator==(const QuadVertice &other) const
+		{
+			if ((this->Pos == other.Pos) && (this->Normal == other.Normal) && (this->TCoords == other.TCoords))
+				return true;
+
+
+			return false;
+		}
+	};
+
+
+	struct PartiCleVertice
+	{
+		//! Position
+		irr::core::vector3df Center;
+
+		//! Normal vector
+		irr::core::vector2df Scale;
+
+
+		//! Color
+		irr::video::SColor Color;
+
+		//! Texture coordinates
+		irr::core::vector2d<irr::f32> TCoords;
+
+		bool operator==(const PartiCleVertice &other) const
+		{
+			if ((this->Center == other.Center) && (this->Scale == other.Scale) && (this->Color == other.Color) && (this->TCoords == other.TCoords))
+				return true;
+
+
+			return false;
+		}
+	};
+
 	class SPK_IRR_PREFIX IRRBuffer : public RenderBuffer
 	{
 	public :
@@ -41,23 +89,37 @@ namespace IRR
 
 		void positionAtStart();
 
-		void setNextIndex(int index);
+		void setNextIndex(irr::u32 index);
 		void setNextVertex(const Vector3D& vertex);
-
+		void setVertex(const Vector3D& vertex, irr::u32 Pos);
 		void setNextColor(const Color& color);
+		void setColor(const Color& color, irr::u32 Pos);
 		void skipNextColors(size_t nb);
 
-		void setNextTexCoords(float u,float v);
+		void setScale(float u, float v, irr::u32 Pos);
+		void setNextScale(float u, float v);
+
+		void setNextBaseTexCoords(float u, float v);
+		void setBaseTexCoords(float u, float v, irr::u32 Pos);
+		void setNextBasePosition(const Vector3D& vertex);
+		void setBasePosition(const Vector3D& vertex, irr::u32 Pos);
+
+
+
+		void setNextTexCoords(float u, float v);
+		void setTexCoords(float u, float v, irr::u32 Pos);
 		void skipNextTexCoords(size_t nb);
 
-		irr::scene::IDynamicMeshBuffer& getMeshBuffer();
-		const irr::scene::IDynamicMeshBuffer& getMeshBuffer() const;
+		irr::scene::CMeshBuffer<QuadVertice>& getMeshBuffer();
+		const irr::scene::CMeshBuffer<QuadVertice>& getMeshBuffer() const;
 
 		void setUsed(size_t nb);
 
 	private :
 
-		irr::scene::CDynamicMeshBuffer* meshBuffer;
+		irr::scene::CMeshBuffer<QuadVertice>* meshBuffer;
+		irr::scene::CVertexBuffer<QuadVertice>* vertexBuffer;
+		irr::scene::CVertexBuffer<PartiCleVertice>* ParticleBuffer;
 		irr::IrrlichtDevice* device;
 
 		size_t nbParticles;
@@ -68,6 +130,10 @@ namespace IRR
 		size_t currentVertexIndex;
 		size_t currentColorIndex;
 		size_t currentTexCoordIndex;
+		size_t currentScaleIndex;
+
+		size_t currentBasePositionIndex;
+		size_t currentBaseTexCoordIndex;
 	};
 
 	inline irr::video::E_INDEX_TYPE IRRBuffer::getIndiceType() const
@@ -81,24 +147,72 @@ namespace IRR
 		currentVertexIndex = 0;
 		currentColorIndex = 0;
 		currentTexCoordIndex = 0;
+		currentScaleIndex = 0;
+		currentBasePositionIndex = 0;
+		currentBaseTexCoordIndex = 0;
 	}
 
-	inline void IRRBuffer::setNextIndex(int index)
+	inline void IRRBuffer::setNextIndex(irr::u32 index)
 	{
-		meshBuffer->getIndexBuffer().setValue(currentIndexIndex++,index);
+		meshBuffer->getIndexBuffer()->setIndex(currentIndexIndex++,index);
 	}
 
 	inline void IRRBuffer::setNextVertex(const Vector3D& vertex)
 	{
-		meshBuffer->getVertexBuffer()[currentVertexIndex++].Pos.set(
+#ifndef NDEBUG
+		Vector3D lvertex(vertex);
+		if (vertex.getMax() > sqrt(FLT_MAX))
+			lvertex.set(sqrt(FLT_MAX));
+		((PartiCleVertice*)ParticleBuffer->getVertices())[currentVertexIndex++].Center.set(
+			lvertex.x,
+			lvertex.y,
+			lvertex.z);
+#else
+		((PartiCleVertice*)ParticleBuffer->getVertices())[currentVertexIndex++].Center.set(
 			vertex.x,
 			vertex.y,
 			vertex.z);
+#endif
+	}
+	inline void IRRBuffer::setVertex(const Vector3D& vertex, irr::u32 Pos)
+	{
+
+#ifndef NDEBUG
+		Vector3D lvertex(vertex);
+		if (vertex.getMax() > sqrt(FLT_MAX))
+			lvertex.set(sqrt(FLT_MAX));
+		((PartiCleVertice*)ParticleBuffer->getVertices())[Pos].Center.set(
+			lvertex.x,
+			lvertex.y,
+			lvertex.z);
+#else
+		((PartiCleVertice*)ParticleBuffer->getVertices())[Pos].Center.set(
+			vertex.x,
+			vertex.y,
+			vertex.z);
+#endif
 	}
 
+	inline void IRRBuffer::setScale(float u, float v, irr::u32 Pos)
+	{
+		((PartiCleVertice*)ParticleBuffer->getVertices())[Pos].Scale.set(
+			u,
+			v);
+	}
+	inline void IRRBuffer::setNextScale(float u, float v)
+	{
+		((PartiCleVertice*)ParticleBuffer->getVertices())[currentScaleIndex++].Scale.set(
+			u,
+			v);
+	}
 	inline void IRRBuffer::setNextColor(const Color& color)
 	{
-		meshBuffer->getVertexBuffer()[currentColorIndex++].Color.set(color.getARGB());
+		((PartiCleVertice*)ParticleBuffer->getVertices())[currentColorIndex++].Color.set(color.getARGB());
+	}
+
+	inline void IRRBuffer::setColor(const Color& color, irr::u32 Pos)
+	{
+		((PartiCleVertice*)ParticleBuffer->getVertices())[Pos].Color.set(color.getARGB());
 	}
 
 	inline void IRRBuffer::skipNextColors(size_t nb)
@@ -106,9 +220,37 @@ namespace IRR
 		currentColorIndex += nb;
 	}
 
+	inline void IRRBuffer::setNextBasePosition(const Vector3D& vertex)
+	{
+		((QuadVertice*)vertexBuffer->getVertices())[currentBasePositionIndex++].Pos.set(
+			vertex.x,
+			vertex.y,
+			vertex.z);
+	}
+	inline void IRRBuffer::setBasePosition(const Vector3D& vertex, irr::u32 Pos)
+	{
+		((QuadVertice*)vertexBuffer->getVertices())[Pos].Pos.set(
+			vertex.x,
+			vertex.y,
+			vertex.z);
+	}
+
+	inline void IRRBuffer::setNextBaseTexCoords(float u, float v)
+	{
+		((QuadVertice*)vertexBuffer->getVertices())[currentBaseTexCoordIndex++].TCoords.set(u, v);
+	}
+	inline void IRRBuffer::setBaseTexCoords(float u, float v, irr::u32 Pos)
+	{
+		((QuadVertice*)vertexBuffer->getVertices())[Pos].TCoords.set(u, v);
+	}
+
 	inline void IRRBuffer::setNextTexCoords(float u,float v)
 	{
-		meshBuffer->getVertexBuffer()[currentTexCoordIndex++].TCoords.set(u,v);
+		((PartiCleVertice*)ParticleBuffer->getVertices())[currentTexCoordIndex++].TCoords.set(u, v);
+	}
+	inline void IRRBuffer::setTexCoords(float u, float v, irr::u32 Pos)
+	{
+		((PartiCleVertice*)ParticleBuffer->getVertices())[Pos].TCoords.set(u, v);
 	}
 
 	inline void IRRBuffer::skipNextTexCoords(size_t nb)
@@ -116,12 +258,12 @@ namespace IRR
 		currentTexCoordIndex += nb;
 	}
 
-	inline irr::scene::IDynamicMeshBuffer& IRRBuffer::getMeshBuffer()
+	inline irr::scene::CMeshBuffer<QuadVertice>& IRRBuffer::getMeshBuffer()
 	{
 		return *meshBuffer;
 	}
 
-	inline const irr::scene::IDynamicMeshBuffer& IRRBuffer::getMeshBuffer() const
+	inline const irr::scene::CMeshBuffer<QuadVertice>& IRRBuffer::getMeshBuffer() const
 	{
 		return *meshBuffer;
 	}

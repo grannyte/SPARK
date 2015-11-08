@@ -1,0 +1,22 @@
+﻿Build started 5/9/2013 6:05:17 AM.
+     1>Project "E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\ZERO_CHECK.vcxproj" on node 2 (build target(s)).
+     1>InitializeBuildStatus:
+         Creating "x64\Debug\ZERO_CHECK\ZERO_CHECK.unsuccessfulbuild" because "AlwaysCreate" was specified.
+       CustomBuild:
+         Checking Build System
+         CMake does not need to re-run because E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/CMakeFiles/generate.stamp is up-to-date.
+         CMake does not need to re-run because E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/core/CMakeFiles/generate.stamp is up-to-date.
+         CMake does not need to re-run because E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/irr/CMakeFiles/generate.stamp is up-to-date.
+         CMake does not need to re-run because E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/ogl/CMakeFiles/generate.stamp is up-to-date.
+         CMake does not need to re-run because E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/dx9/CMakeFiles/generate.stamp is up-to-date.
+         CMake does not need to re-run because E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/external/CMakeFiles/generate.stamp is up-to-date.
+         CMake does not need to re-run because E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/external/pugixml/CMakeFiles/generate.stamp is up-to-date.
+         CMake does not need to re-run because E:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/external/glew/CMakeFiles/generate.stamp is up-to-date.
+       FinalizeBuildStatus:
+         Deleting file "x64\Debug\ZERO_CHECK\ZERO_CHECK.unsuccessfulbuild".
+         Touching "x64\Debug\ZERO_CHECK\ZERO_CHECK.lastbuildstate".
+     1>Done Building Project "E:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\ZERO_CHECK.vcxproj" (build target(s)).
+
+Build succeeded.
+
+Time Elapsed 00:00:00.53

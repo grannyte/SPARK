@@ -47,6 +47,7 @@ namespace IRR
 		case POINT_TYPE_SQUARE :
 		case POINT_TYPE_SPRITE :
 			this->type = type;
+
 			return true;
 
 		default :
@@ -69,7 +70,7 @@ namespace IRR
 	
 		// Initializes the index array
 		buffer->positionAtStart();
-		for (size_t i = 0; i < group.getCapacity(); ++i)
+		for (size_t i = 0; i < NB_INDICES_PER_PARTICLE; ++i)
 			buffer->setNextIndex(i);
 		buffer->getMeshBuffer().setDirty(irr::scene::EBT_INDEX);
 
@@ -89,16 +90,10 @@ namespace IRR
 		}
 		buffer.getMeshBuffer().setDirty(irr::scene::EBT_VERTEX);
 
+		buffer.getMeshBuffer().setPrimitiveType(POINT_TYPE_SPRITE ? irr::scene::EPT_POINT_SPRITES : irr::scene::EPT_POINTS);
 		irr::video::IVideoDriver* driver = device->getVideoDriver();
         driver->setMaterial(material);
-        driver->drawVertexPrimitiveList(
-			buffer.getMeshBuffer().getVertexBuffer().pointer(),
-			group.getNbParticles(),
-			buffer.getMeshBuffer().getIndexBuffer().pointer(),
-			group.getNbParticles(),
-			irr::video::EVT_STANDARD,
-			type == POINT_TYPE_SPRITE ? irr::scene::EPT_POINT_SPRITES : irr::scene::EPT_POINTS,
-			buffer.getMeshBuffer().getIndexBuffer().getType());
+        driver->drawMeshBuffer(&buffer.getMeshBuffer());
 	}
 
 	void IRRPointRenderer::computeAABB(Vector3D& AABBMin,Vector3D& AABBMax,const Group& group,const DataSet* dataSet) const

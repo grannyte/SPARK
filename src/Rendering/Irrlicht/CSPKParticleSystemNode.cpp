@@ -23,6 +23,7 @@
 
 #include <SPARK_Core.h>
 #include "Rendering/Irrlicht/CSPKParticleSystemNode.h"
+#include "Rendering\Irrlicht\SPK_IRR_Renderer.h"
 
 namespace irr
 {
@@ -40,7 +41,8 @@ namespace scene
 			onlyWhenVisible(false),
 			alive(true),
 			lastUpdatedTime(0)
-    {
+	{
+		gated = true;
 		SPKSystem->enableAABBComputation(true); // as culling is enabled by default in Irrlicht
 
 		if (parent != NULL && !SPKSystem->isInitialized())
@@ -59,7 +61,8 @@ namespace scene
 			onlyWhenVisible(false),
 			alive(true),
 			lastUpdatedTime(0)
-    {
+	{
+		gated = true;
 		if (SPKSystem == NULL)
 		{
 			SPK_LOG_ERROR("CSPKParticleSystemNode(const Ref<System>&,ISceneNode*,ISceneManager*,bool,s32) - The underlying system must not be NULL");
@@ -112,7 +115,10 @@ namespace scene
 
 	void CSPKParticleSystemNode::render()
 	{
-        SceneManager->getVideoDriver()->setTransform(video::ETS_WORLD,AbsoluteTransformation);
+		const SPK::Ref<SPK::Renderer>* renderer = &SPKSystem->getGroup(0)->getRenderer();
+		((const SPK::Ref<SPK::IRR::IRRRenderer>*)(renderer))->operator->()->callback->pos = getAbsolutePosition();
+		SceneManager->getVideoDriver()->setTransform(video::ETS_WORLD, AbsoluteTransformation);
+		while (gated == true);
         SPKSystem->renderParticles();
 	}
 
@@ -126,23 +132,24 @@ namespace scene
 
 	void CSPKParticleSystemNode::OnAnimate(u32 timeMs)
 	{
+		gated = true;
 		ISceneNode::OnAnimate(timeMs);
 
 		if (lastUpdatedTime == 0)
-			lastUpdatedTime = timeMs;
-
+			lastUpdatedTime = timeMs-10;
+		if (worldTransformed)
+		updateAbsolutePosition();
         if (!onlyWhenVisible || IsVisible)
 		{
 			updateCameraPosition();
-
 			if (!SPKSystem->isAABBComputationEnabled() && AutomaticCullingState != EAC_OFF)
 			{
 				SPK_LOG_INFO("CSPKParticleSystemNode::OnAnimate(u32) - The culling is activated for the system but not the bounding box computation - BB computation is enabled");
 				SPKSystem->enableAABBComputation(true);
 			}
-
 			alive = SPKSystem->updateParticles((timeMs - lastUpdatedTime) * 0.001f);
 		}
+		gated = false;
 
         lastUpdatedTime = timeMs;
 	}

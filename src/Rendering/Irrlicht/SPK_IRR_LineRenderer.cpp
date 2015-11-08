@@ -48,7 +48,7 @@ namespace IRR
 		buffer->positionAtStart();
 
 		// Initializes the index array
-		for (size_t i = 0; i < group.getCapacity() * NB_INDICES_PER_PARTICLE; ++i)
+		for (size_t i = 0; i <  NB_INDICES_PER_PARTICLE; ++i)
 			buffer->setNextIndex(i);
 
 		buffer->getMeshBuffer().setDirty(irr::scene::EBT_INDEX);
@@ -75,14 +75,8 @@ namespace IRR
 
 		irr::video::IVideoDriver* driver = device->getVideoDriver();
 		driver->setMaterial(material);
-		driver->drawVertexPrimitiveList(
-			buffer.getMeshBuffer().getVertexBuffer().pointer(),
-			group.getNbParticles() * NB_VERTICES_PER_PARTICLE,
-			buffer.getMeshBuffer().getIndexBuffer().pointer(),
-			group.getNbParticles(),
-			irr::video::EVT_STANDARD,
-			irr::scene::EPT_LINES,
-			buffer.getMeshBuffer().getIndexBuffer().getType());
+		buffer.getMeshBuffer().setPrimitiveType(irr::scene::EPT_LINES);
+		driver->drawMeshBuffer(&buffer.getMeshBuffer());
 	}
 
 	void IRRLineRenderer::computeAABB(Vector3D& AABBMin,Vector3D& AABBMax,const Group& group,const DataSet* dataSet) const

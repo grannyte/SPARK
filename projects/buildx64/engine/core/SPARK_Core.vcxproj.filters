@@ -1,0 +1,417 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="..\..\..\..\src\Core\IO\SPK_IO_Buffer.cpp">
+      <Filter>Sources\Core\IO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\IO\SPK_IO_Descriptor.cpp">
+      <Filter>Sources\Core\IO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\IO\SPK_IO_Loader.cpp">
+      <Filter>Sources\Core\IO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\IO\SPK_IO_Manager.cpp">
+      <Filter>Sources\Core\IO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\IO\SPK_IO_Saver.cpp">
+      <Filter>Sources\Core\IO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\SPK_DataSet.cpp">
+      <Filter>Sources\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\SPK_DEF.cpp">
+      <Filter>Sources\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Emitter.cpp">
+      <Filter>Sources\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Group.cpp">
+      <Filter>Sources\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Logger.cpp">
+      <Filter>Sources\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Object.cpp">
+      <Filter>Sources\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Octree.cpp">
+      <Filter>Sources\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Renderer.cpp">
+      <Filter>Sources\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\SPK_System.cpp">
+      <Filter>Sources\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Transform.cpp">
+      <Filter>Sources\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Transformable.cpp">
+      <Filter>Sources\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Zone.cpp">
+      <Filter>Sources\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\SPK_ZonedModifier.cpp">
+      <Filter>Sources\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Actions\SPK_ActionSet.cpp">
+      <Filter>Sources\Extensions\Actions</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Actions\SPK_SpawnParticlesAction.cpp">
+      <Filter>Sources\Extensions\Actions</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Emitters\SPK_NormalEmitter.cpp">
+      <Filter>Sources\Extensions\Emitters</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Emitters\SPK_RandomEmitter.cpp">
+      <Filter>Sources\Extensions\Emitters</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Emitters\SPK_SphericEmitter.cpp">
+      <Filter>Sources\Extensions\Emitters</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Emitters\SPK_StraightEmitter.cpp">
+      <Filter>Sources\Extensions\Emitters</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\IOConverters\SPK_IO_SPKLoader.cpp">
+      <Filter>Sources\Extensions\IOConverters</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\IOConverters\SPK_IO_SPKSaver.cpp">
+      <Filter>Sources\Extensions\IOConverters</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\IOConverters\SPK_IO_XMLLoader.cpp">
+      <Filter>Sources\Extensions\IOConverters</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\IOConverters\SPK_IO_XMLSaver.cpp">
+      <Filter>Sources\Extensions\IOConverters</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_BasicModifiers.cpp">
+      <Filter>Sources\Extensions\Modifiers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_Collider.cpp">
+      <Filter>Sources\Extensions\Modifiers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_EmitterAttacher.cpp">
+      <Filter>Sources\Extensions\Modifiers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_LinearForce.cpp">
+      <Filter>Sources\Extensions\Modifiers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_Obstacle.cpp">
+      <Filter>Sources\Extensions\Modifiers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_PointMass.cpp">
+      <Filter>Sources\Extensions\Modifiers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_RandomForce.cpp">
+      <Filter>Sources\Extensions\Modifiers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_Rotator.cpp">
+      <Filter>Sources\Extensions\Modifiers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_Vortex.cpp">
+      <Filter>Sources\Extensions\Modifiers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Renderers\SPK_Oriented3DRenderBehavior.cpp">
+      <Filter>Sources\Extensions\Renderers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Renderers\SPK_QuadRenderBehavior.cpp">
+      <Filter>Sources\Extensions\Renderers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Zones\SPK_Box.cpp">
+      <Filter>Sources\Extensions\Zones</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Zones\SPK_Cylinder.cpp">
+      <Filter>Sources\Extensions\Zones</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Zones\SPK_Plane.cpp">
+      <Filter>Sources\Extensions\Zones</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Zones\SPK_Ring.cpp">
+      <Filter>Sources\Extensions\Zones</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Zones\SPK_Sphere.cpp">
+      <Filter>Sources\Extensions\Zones</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\..\include\SPARK.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\SPARK_Core.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\IO\SPK_IO_Attribute.h">
+      <Filter>Headers\Core\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\IO\SPK_IO_Buffer.h">
+      <Filter>Headers\Core\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\IO\SPK_IO_Descriptor.h">
+      <Filter>Headers\Core\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\IO\SPK_IO_Loader.h">
+      <Filter>Headers\Core\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\IO\SPK_IO_Manager.h">
+      <Filter>Headers\Core\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\IO\SPK_IO_Saver.h">
+      <Filter>Headers\Core\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Action.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_ArrayData.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Color.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_DataHandler.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_DataSet.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_DEF.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Emitter.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Enum.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Group.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Interpolator.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Iterator.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Logger.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_MemoryTracer.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Modifier.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Object.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Octree.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Particle.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Reference.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_RenderBuffer.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Renderer.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_System.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Transform.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Transformable.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Vector3D.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_Zone.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_ZonedModifier.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Actions\SPK_ActionSet.h">
+      <Filter>Headers\Extensions\Actions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Actions\SPK_SpawnParticlesAction.h">
+      <Filter>Headers\Extensions\Actions</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Emitters\SPK_NormalEmitter.h">
+      <Filter>Headers\Extensions\Emitters</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Emitters\SPK_RandomEmitter.h">
+      <Filter>Headers\Extensions\Emitters</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Emitters\SPK_SphericEmitter.h">
+      <Filter>Headers\Extensions\Emitters</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Emitters\SPK_StaticEmitter.h">
+      <Filter>Headers\Extensions\Emitters</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Emitters\SPK_StraightEmitter.h">
+      <Filter>Headers\Extensions\Emitters</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Interpolators\SPK_DefaultInitializer.h">
+      <Filter>Headers\Extensions\Interpolators</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Interpolators\SPK_GraphInterpolator.h">
+      <Filter>Headers\Extensions\Interpolators</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Interpolators\SPK_RandomInitializer.h">
+      <Filter>Headers\Extensions\Interpolators</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Interpolators\SPK_RandomInterpolator.h">
+      <Filter>Headers\Extensions\Interpolators</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Interpolators\SPK_SimpleInterpolator.h">
+      <Filter>Headers\Extensions\Interpolators</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\IOConverters\SPK_IO_SPKLoader.h">
+      <Filter>Headers\Extensions\IOConverters</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\IOConverters\SPK_IO_SPKSaver.h">
+      <Filter>Headers\Extensions\IOConverters</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\IOConverters\SPK_IO_XMLLoader.h">
+      <Filter>Headers\Extensions\IOConverters</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\IOConverters\SPK_IO_XMLSaver.h">
+      <Filter>Headers\Extensions\IOConverters</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_BasicModifiers.h">
+      <Filter>Headers\Extensions\Modifiers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_Collider.h">
+      <Filter>Headers\Extensions\Modifiers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_Destroyer.h">
+      <Filter>Headers\Extensions\Modifiers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_EmitterAttacher.h">
+      <Filter>Headers\Extensions\Modifiers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_LinearForce.h">
+      <Filter>Headers\Extensions\Modifiers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_Obstacle.h">
+      <Filter>Headers\Extensions\Modifiers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_PointMass.h">
+      <Filter>Headers\Extensions\Modifiers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_RandomForce.h">
+      <Filter>Headers\Extensions\Modifiers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_Rotator.h">
+      <Filter>Headers\Extensions\Modifiers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_Vortex.h">
+      <Filter>Headers\Extensions\Modifiers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Renderers\SPK_LineRenderBehavior.h">
+      <Filter>Headers\Extensions\Renderers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Renderers\SPK_Oriented3DRenderBehavior.h">
+      <Filter>Headers\Extensions\Renderers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Renderers\SPK_PointRenderBehavior.h">
+      <Filter>Headers\Extensions\Renderers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Renderers\SPK_QuadRenderBehavior.h">
+      <Filter>Headers\Extensions\Renderers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Zones\SPK_Box.h">
+      <Filter>Headers\Extensions\Zones</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Zones\SPK_Cylinder.h">
+      <Filter>Headers\Extensions\Zones</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Zones\SPK_Plane.h">
+      <Filter>Headers\Extensions\Zones</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Zones\SPK_Point.h">
+      <Filter>Headers\Extensions\Zones</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Zones\SPK_Ring.h">
+      <Filter>Headers\Extensions\Zones</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Zones\SPK_Sphere.h">
+      <Filter>Headers\Extensions\Zones</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="..\..\..\engine\core\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Sources\Core">
+      <UniqueIdentifier>{3D46B735-82D3-4465-9130-F175A0098CC4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Extensions">
+      <UniqueIdentifier>{88A090D2-A0D2-43D9-96DF-45855C4D6335}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Headers\Core">
+      <UniqueIdentifier>{E9DFA28D-739E-4269-9670-99082D434C35}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Headers\Extensions">
+      <UniqueIdentifier>{E94ED6F0-52CB-4244-BEAA-4BD65C695722}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Headers\Core\IO">
+      <UniqueIdentifier>{1DD12B6C-49A1-43B0-9E71-0A644FFD26AC}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Core\IO">
+      <UniqueIdentifier>{0542C6C8-64A6-43CE-AEB1-90E6DB479E25}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Headers">
+      <UniqueIdentifier>{94D06F1F-D0B5-4698-A52E-E8A08A0085BD}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources">
+      <UniqueIdentifier>{4885F464-B405-4E82-92EB-2AA96B2349F7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Headers\Extensions\Actions">
+      <UniqueIdentifier>{E506A446-88A2-4CE7-B590-8990A8DDD481}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Headers\Extensions\Emitters">
+      <UniqueIdentifier>{48014FD1-75B2-447A-898C-33127A11A920}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Headers\Extensions\Interpolators">
+      <UniqueIdentifier>{5066918F-03AE-4C97-BD15-BB931004FA2E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Headers\Extensions\IOConverters">
+      <UniqueIdentifier>{93121FD7-5F87-457B-AF16-0A51ED990D2A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Headers\Extensions\Modifiers">
+      <UniqueIdentifier>{434BB565-2513-44B9-AD2B-D0BADC72D3D3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Headers\Extensions\Renderers">
+      <UniqueIdentifier>{1AEE7646-CFAA-44D5-8573-4B914B18CE03}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Headers\Extensions\Zones">
+      <UniqueIdentifier>{4F230412-B718-48C8-A7B5-1E3414E034EF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Extensions\Actions">
+      <UniqueIdentifier>{5ACB9C34-FCC3-4351-AB90-01B9B7093A54}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Extensions\Emitters">
+      <UniqueIdentifier>{F54EBE50-B948-4A05-AB18-B5BAAC859E95}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Extensions\IOConverters">
+      <UniqueIdentifier>{B03A255A-A786-4C46-A900-2840E8A8F6FA}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Extensions\Modifiers">
+      <UniqueIdentifier>{7BBFF3CA-08E8-4FA1-B36C-BDD04328F78D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Extensions\Renderers">
+      <UniqueIdentifier>{7F471D62-71D4-4327-9156-6385F1711620}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Extensions\Zones">
+      <UniqueIdentifier>{646E6159-B4B6-4F6D-B336-23EAF4FD755D}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

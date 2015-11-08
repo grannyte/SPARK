@@ -45,9 +45,9 @@ namespace SPK
 		// Parameters //
 		////////////////
 
-		float x; /**< @brief x coordinate of the vector */
-		float y; /**< @brief y coordinate of the vector */
-		float z; /**< @brief z coordinate of the vector */
+		double x; /**< @brief x coordinate of the vector */
+		double y; /**< @brief y coordinate of the vector */
+		double z; /**< @brief z coordinate of the vector */
 
 		/////////////////
 		// Constructor //
@@ -57,7 +57,7 @@ namespace SPK
 		* @brief Constructor for the Vector3D
 		* @param f : the value used to set x,y and z coordinates
 		*/
-		Vector3D(float f = 0.0f);
+		Vector3D(double f = 0.0f);
 
 		/**
 		* @brief Constructor for the Vector3D
@@ -65,7 +65,7 @@ namespace SPK
 		* @param y : y coordinate
 		* @param z : z coordinate
 		*/
-		Vector3D(float x,float y,float z = 0.0f);
+		Vector3D(double x,double y,double z = 0.0f);
 
 		///////////////
 		// Operators //
@@ -124,7 +124,7 @@ namespace SPK
 		Vector3D& operator/=(const Vector3D& v);
 
 		/**
-		* @brief Adds a floating number
+		* @brief Adds a doubleing number
 		*
 		* This method performs these operations :<br><i>
 		* x += f<br>
@@ -134,10 +134,10 @@ namespace SPK
 		* @param f : the number to add
 		* @return the result Vector3D
 		*/
-		Vector3D& operator+=(float f);
+		Vector3D& operator+=(double f);
 
 		/**
-		* @brief Substracts a floating number
+		* @brief Substracts a doubleing number
 		*
 		* This method performs these operations :<br><i>
 		* x -= f<br>
@@ -147,10 +147,10 @@ namespace SPK
 		* @param f : the number to substract
 		* @return the result Vector3D
 		*/
-		Vector3D& operator-=(float f);
+		Vector3D& operator-=(double f);
 
 		/**
-		* @brief Multiplies by a floating number
+		* @brief Multiplies by a doubleing number
 		*
 		* This method performs these operations :<br><i>
 		* x *= f<br>
@@ -160,10 +160,10 @@ namespace SPK
 		* @param f : the number to multiply the Vector3D by
 		* @return the result Vector3D
 		*/
-		Vector3D& operator*=(float f);
+		Vector3D& operator*=(double f);
 
 		/**
-		* @brief Divides by a floating number
+		* @brief Divides by a doubleing number
 		*
 		* This method performs these operations :<br><i>
 		* x /= f<br>
@@ -173,7 +173,7 @@ namespace SPK
 		* @param f : the number to divide the Vector3D by
 		* @return the result Vector3D
 		*/
-		Vector3D& operator/=(float f);
+		Vector3D& operator/=(double f);
 
 		/**
 		* @brief Unary - operator of Vector3D
@@ -198,7 +198,7 @@ namespace SPK
 		* @param index : the index of the coordinate to get (from 0 to 2)
 		* @return : the coordinate value at index
 		*/
-		float& operator[](size_t index);
+		double& operator[](size_t index);
 
 		/**
 		* @brief Accesses the Vector3D coordinates in an container like fashion
@@ -208,7 +208,7 @@ namespace SPK
 		* @param index : the index of the coordinate to get (from 0 to 2)
 		* @return : the coordinate value at index
 		*/
-		const float& operator[](size_t index) const;
+		const double& operator[](size_t index) const;
 
 		/////////////
 		// Setters //
@@ -220,13 +220,13 @@ namespace SPK
 		* @param y : y coordinate
 		* @param z : z coordinate
 		*/
-		void set(float x,float y,float z = 0.0f);
+		void set(double x,double y,double z = 0.0f);
 
 		/**
 		* @brief Sets the Vector3D with a unique value
 		* @param f : the value used to set the x,y and z coordinates
 		*/
-		void set(float f);
+		void set(double f);
 
 		///////////////
 		// Interface //
@@ -240,7 +240,7 @@ namespace SPK
 		*
 		* @return the square norm of the Vector3D
 		*/
-		float getSqrNorm() const;
+		double getSqrNorm() const;
 
 		/**
 		* @brief Gets the norm of the Vector3D
@@ -249,7 +249,7 @@ namespace SPK
 		*
 		* @return the norm of the Vector3D
 		*/
-		float getNorm() const;
+		double getNorm() const;
 
 		/**
 		* @brief Normalizes the Vector3D
@@ -314,13 +314,13 @@ namespace SPK
 		* @brief Returns the maximum coordinate of this vector
 		* @return the maximum coordinate (either x,y or z)
 		*/
-		float getMax() const;
+		double getMax() const;
 
 		/** 
 		* @brief Returns the minimum coordinate of this vector
 		* @return the minimum coordinate (either x,y or z)
 		*/
-		float getMin() const;
+		double getMin() const;
 
 		/**
 		* @brief Tells if this vector is (0,0,0)
@@ -390,7 +390,7 @@ namespace SPK
 	Vector3D operator/(const Vector3D& v0,const Vector3D& v1);
 
 	/**
-	* @brief Adds a Vector3D and a float
+	* @brief Adds a Vector3D and a double
 	*
 	* This function performs these operations :<br><i>
 	* result.x = v.x + f<br>
@@ -398,27 +398,27 @@ namespace SPK
 	* result.z = v.z + f</i>
 	*
 	* @param v : the vector3D
-	* @param f : the floating number
+	* @param f : the doubleing number
 	* @return the result vector3D
 	*/
-	Vector3D operator+(const Vector3D& v,float f);
+	Vector3D operator+(const Vector3D& v,double f);
 
 	/**
-	* @brief Adds a float and a Vector3D
+	* @brief Adds a double and a Vector3D
 	*
 	* This function performs these operations :<br><i>
 	* result.x = f + v.x<br>
 	* result.y = f + v.y<br>
 	* result.z = f + v.z</i>
 	*
-	* @param f : the floating number
+	* @param f : the doubleing number
 	* @param v : the vector3D
 	* @return the result vector3D
 	*/
-	Vector3D operator+(float f,const Vector3D& v);
+	Vector3D operator+(double f,const Vector3D& v);
 
 	/**
-	* @brief Substracts a float to a Vector3D
+	* @brief Substracts a double to a Vector3D
 	*
 	* This function performs these operations :<br><i>
 	* result.x = v.x - f<br>
@@ -426,27 +426,27 @@ namespace SPK
 	* result.z = v.z - f</i>
 	*
 	* @param v : the vector3D
-	* @param f : the floating number
+	* @param f : the doubleing number
 	* @return the result vector3D
 	*/
-	Vector3D operator-(const Vector3D& v,float f);
+	Vector3D operator-(const Vector3D& v,double f);
 
 	/**
-	* @brief Substracts a Vector3D to a float
+	* @brief Substracts a Vector3D to a double
 	*
 	* This function performs these operations :<br><i>
 	* result.x = f - v.x<br>
 	* result.y = f - v.y<br>
 	* result.z = f - v.z</i>
 	*
-	* @param f : the floating number
+	* @param f : the doubleing number
 	* @param v : the vector3D
 	* @return the result vector3D
 	*/
-	Vector3D operator-(float f,const Vector3D& v);
+	Vector3D operator-(double f,const Vector3D& v);
 
 	/**
-	* @brief Multiplies a Vector3D by a float
+	* @brief Multiplies a Vector3D by a double
 	*
 	* This function performs these operations :<br><i>
 	* result.x = v.x * f<br>
@@ -454,27 +454,27 @@ namespace SPK
 	* result.z = v.z * f</i>
 	*
 	* @param v : the vector3D
-	* @param f : the floating number
+	* @param f : the doubleing number
 	* @return the result vector3D
 	*/
-	Vector3D operator*(const Vector3D& v,float f);
+	Vector3D operator*(const Vector3D& v,double f);
 
 	/**
-	* @brief Multiplies a float by a Vector3D
+	* @brief Multiplies a double by a Vector3D
 	*
 	* This function performs these operations :<br><i>
 	* result.x = f * v.x<br>
 	* result.y = f * v.y<br>
 	* result.z = f * v.z</i>
 	*
-	* @param f : the floating number
+	* @param f : the doubleing number
 	* @param v : the vector3D
 	* @return the result vector3D
 	*/
-	Vector3D operator*(float f,const Vector3D& v);
+	Vector3D operator*(double f,const Vector3D& v);
 
 	/**
-	* @brief Divides a Vector3D by a float
+	* @brief Divides a Vector3D by a double
 	*
 	* This function performs these operations :<br><i>
 	* result.x = v.x / f<br>
@@ -482,24 +482,24 @@ namespace SPK
 	* result.z = v.z / f</i>
 	*
 	* @param v : the vector3D
-	* @param f : the floating number
+	* @param f : the doubleing number
 	* @return the result vector3D
 	*/
-	Vector3D operator/(const Vector3D& v,float f);
+	Vector3D operator/(const Vector3D& v,double f);
 
 	/**
-	* @brief Divides a float by a Vector3D
+	* @brief Divides a double by a Vector3D
 	*
 	* This function performs these operations :<br><i>
 	* result.x = f / v.x<br>
 	* result.y = f / v.y<br>
 	* result.z = f / v.z</i>
 	*
-	* @param f : the floating number
+	* @param f : the doubleing number
 	* @param v : the vector3D
 	* @return the result vector3D
 	*/
-	Vector3D operator/(float f,const Vector3D& v);
+	Vector3D operator/(double f,const Vector3D& v);
 
 	/**
 	* @brief Tests whether 2 Vector3D are equal
@@ -552,7 +552,7 @@ namespace SPK
 	* @param v1 : the second Vector3D
 	* @return the square distance between the two Vector3D
 	*/
-	float getSqrDist(const Vector3D& v0,const Vector3D& v1);
+	double getSqrDist(const Vector3D& v0,const Vector3D& v1);
 
 	/**
 	* @brief Returns the distance between two Vector3D
@@ -560,7 +560,7 @@ namespace SPK
 	* @param v1 : the second Vector3D
 	* @return the distance between the two Vector3D
 	*/
-	float getDist(const Vector3D& v0,const Vector3D& v1);
+	double getDist(const Vector3D& v0,const Vector3D& v1);
 
 	/**
 	* @brief Returns the dot product between two Vector3D
@@ -568,7 +568,7 @@ namespace SPK
 	* @param v1 : the second Vector3D
 	* @return the dot product (v0 . v1)
 	*/
-	float dotProduct(const Vector3D& v0,const Vector3D& v1);
+	double dotProduct(const Vector3D& v0,const Vector3D& v1);
 
 	/**
 	* @brief Returns the cross product between two Vector3D
@@ -590,12 +590,12 @@ namespace SPK
 	// Definitions //
 	/////////////////
 
-	inline Vector3D::Vector3D(float f) :
+	inline Vector3D::Vector3D(double f) :
 		x(f),
 		y(f),
 		z(f) {}
 
-	inline Vector3D::Vector3D(float x,float y,float z) :
+	inline Vector3D::Vector3D(double x,double y,double z) :
 		x(x),
 		y(y),
 		z(z) {}
@@ -632,7 +632,7 @@ namespace SPK
 		return *this;
 	}
 
-	inline Vector3D& Vector3D::operator+=(float f)
+	inline Vector3D& Vector3D::operator+=(double f)
 	{
 		x += f;
 		y += f;
@@ -640,7 +640,7 @@ namespace SPK
 		return *this;
 	}
 
-	inline Vector3D& Vector3D::operator-=(float f)
+	inline Vector3D& Vector3D::operator-=(double f)
 	{
 		x -= f;
 		y -= f;
@@ -648,7 +648,7 @@ namespace SPK
 		return *this;
 	}
 
-	inline Vector3D& Vector3D::operator*=(float f)
+	inline Vector3D& Vector3D::operator*=(double f)
 	{
 		x *= f;
 		y *= f;
@@ -656,7 +656,7 @@ namespace SPK
 		return *this;
 	}
 
-	inline Vector3D& Vector3D::operator/=(float f)
+	inline Vector3D& Vector3D::operator/=(double f)
 	{
 		f = 1.0f / f;
 		x *= f;
@@ -665,7 +665,7 @@ namespace SPK
 		return *this;
 	}
 
-	inline float& Vector3D::operator[](size_t index)
+	inline double& Vector3D::operator[](size_t index)
 	{
 		switch(index)
 		{
@@ -675,7 +675,7 @@ namespace SPK
 		}
 	}
 
-	inline const float& Vector3D::operator[](size_t index) const
+	inline const double& Vector3D::operator[](size_t index) const
 	{
 		switch(index)
 		{
@@ -685,33 +685,33 @@ namespace SPK
 		}
 	}
 
-	inline void Vector3D::set(float x,float y,float z)
+	inline void Vector3D::set(double x,double y,double z)
 	{
 		this->x = x;
 		this->y = y;
 		this->z = z;
 	}
 
-	inline void Vector3D::set(float f)
+	inline void Vector3D::set(double f)
 	{
 		this->x = f;
 		this->y = f;
 		this->z = f;
 	}
 
-	inline float Vector3D::getSqrNorm() const
+	inline double Vector3D::getSqrNorm() const
 	{
 		return x * x + y * y + z * z;
 	}
 
-	inline float Vector3D::getNorm() const
+	inline double Vector3D::getNorm() const
 	{
 		return std::sqrt(getSqrNorm());
 	}
 
 	inline bool Vector3D::normalize()
 	{
-		float norm = getNorm();
+		double norm = getNorm();
 		if (norm != 0.0f)
 		{
 			x /= norm;
@@ -767,17 +767,17 @@ namespace SPK
 			z = v.z;
 	}
 
-	inline float Vector3D::getMax() const
+	inline double Vector3D::getMax() const
 	{
-		float maxCoord = x;
+		double maxCoord = x;
 		if (y > maxCoord) maxCoord = y;
 		if (z > maxCoord) maxCoord = z;
 		return maxCoord;
 	}
 
-	inline float Vector3D::getMin() const
+	inline double Vector3D::getMin() const
 	{
-		float minCoord = x;
+		double minCoord = x;
 		if (y < minCoord) minCoord = y;
 		if (z < minCoord) minCoord = z;
 		return minCoord;
@@ -813,43 +813,43 @@ namespace SPK
 		return Vector3D(v0.x / v1.x,v0.y / v1.y,v0.z / v1.z);
 	}
 
-	inline Vector3D operator+(const Vector3D& v,float f)
+	inline Vector3D operator+(const Vector3D& v,double f)
 	{
 		return Vector3D(v.x + f,v.y + f,v.z + f);
 	}
 
-	inline Vector3D operator+(float f,const Vector3D& v)
+	inline Vector3D operator+(double f,const Vector3D& v)
 	{
 		return Vector3D(v.x + f,v.y + f,v.z + f);
 	}
 
-	inline Vector3D operator-(const Vector3D& v,float f)
+	inline Vector3D operator-(const Vector3D& v,double f)
 	{
 		return Vector3D(v.x - f,v.y - f,v.z - f);
 	}
 
-	inline Vector3D operator-(float f,const Vector3D& v)
+	inline Vector3D operator-(double f,const Vector3D& v)
 	{
 		return Vector3D(v.x - f,v.y - f,v.z - f);
 	}
 
-	inline Vector3D operator*(const Vector3D& v,float f)
+	inline Vector3D operator*(const Vector3D& v,double f)
 	{
 		return Vector3D(v.x * f,v.y * f,v.z * f);
 	}
 
-	inline Vector3D operator*(float f,const Vector3D& v)
+	inline Vector3D operator*(double f,const Vector3D& v)
 	{
 		return Vector3D(v.x * f,v.y * f,v.z * f);
 	}
 
-	inline Vector3D operator/(const Vector3D& v,float f)
+	inline Vector3D operator/(const Vector3D& v,double f)
 	{
-		float mul = 1.0f / f;
+		double mul = 1.0f / f;
 		return Vector3D(v.x * mul,v.y * mul,v.z * mul);
 	}
 
-	inline Vector3D operator/(float f,const Vector3D& v)
+	inline Vector3D operator/(double f,const Vector3D& v)
 	{
 		return Vector3D(f / v.x,f / v.y,f / v.z);
 	}
@@ -890,21 +890,21 @@ namespace SPK
 		return s;
 	}
 
-	inline float dotProduct(const Vector3D& v0,const Vector3D& v1)
+	inline double dotProduct(const Vector3D& v0,const Vector3D& v1)
 	{
 		return v0.x * v1.x + v0.y * v1.y + v0.z * v1.z;
 	}
 
-	inline float getSqrDist(const Vector3D& v0,const Vector3D& v1)
+	inline double getSqrDist(const Vector3D& v0,const Vector3D& v1)
 	{
-		float dx = v0.x - v1.x;
-		float dy = v0.y - v1.y;
-		float dz = v0.z - v1.z;
+		double dx = v0.x - v1.x;
+		double dy = v0.y - v1.y;
+		double dz = v0.z - v1.z;
 
 		return dx * dx + dy * dy + dz * dz;
 	}
 
-	inline float getDist(const Vector3D& v0,const Vector3D& v1)
+	inline double getDist(const Vector3D& v0,const Vector3D& v1)
 	{
 		return std::sqrt(getSqrDist(v0,v1));
 	}

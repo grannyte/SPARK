@@ -22,6 +22,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 #include <SPARK_Core.h>
+#include <ppl.h>
 #include "Rendering/Irrlicht/SPK_IRR_QuadRenderer.h"
 
 namespace SPK
@@ -32,7 +33,10 @@ namespace IRR
 		IRRRenderer(d),
 		QuadRenderBehavior(scaleX,scaleY),
 		Oriented3DRenderBehavior()
-	{}
+	{
+
+		
+	}
 
 	IRRQuadRenderer::IRRQuadRenderer(const IRRQuadRenderer& renderer) :
 		IRRRenderer(renderer),
@@ -60,33 +64,39 @@ namespace IRR
 		buffer->positionAtStart();
 
 		// Initializes the index array
-		for (size_t i = 0; i < group.getCapacity(); ++i)
-		{
-			buffer->setNextIndex(NB_VERTICES_PER_PARTICLE * i + 0);
-            buffer->setNextIndex(NB_VERTICES_PER_PARTICLE * i + 1);
-            buffer->setNextIndex(NB_VERTICES_PER_PARTICLE * i + 2);
-            buffer->setNextIndex(NB_VERTICES_PER_PARTICLE * i + 0);
-            buffer->setNextIndex(NB_VERTICES_PER_PARTICLE * i + 2);
-            buffer->setNextIndex(NB_VERTICES_PER_PARTICLE * i + 3);
-		}
+	
+			buffer->setNextIndex(0);
+            buffer->setNextIndex(1);
+            buffer->setNextIndex(2);
+            buffer->setNextIndex(0);
+            buffer->setNextIndex(2);
+            buffer->setNextIndex(3);
+	
 
 		// Initializes the texture array
-		for (size_t i = 0; i < group.getCapacity(); ++i)
-		{
-			buffer->setNextTexCoords(0.0f,0.0f);
-			buffer->setNextTexCoords(1.0f,0.0f);
-			buffer->setNextTexCoords(1.0f,1.0f);
-			buffer->setNextTexCoords(0.0f,1.0f);
-		}
+	
+			buffer->setNextBasePosition(Vector3D(-1, -1, 0));
+			buffer->setNextBasePosition(Vector3D(1, -1, 0));
+			buffer->setNextBasePosition(Vector3D(1, 1, 0));
+			buffer->setNextBasePosition(Vector3D(-1, 1, 0));
 
-		buffer->getMeshBuffer().setDirty(irr::scene::EBT_VERTEX_AND_INDEX);
+			buffer->setNextBaseTexCoords(0.0f, 0.0f);
+			buffer->setNextBaseTexCoords(textureAtlasW, 0.0f);
+			buffer->setNextBaseTexCoords(textureAtlasW, textureAtlasH);
+			buffer->setNextBaseTexCoords(0.0f, textureAtlasH);
+
+			buffer->getMeshBuffer().setDirty(irr::scene::EBT_VERTEX_AND_INDEX);
+			buffer->getMeshBuffer().setDirty(irr::scene::EBT_VERTEX_AND_INDEX,1);
+
 
 		return buffer;
 	}
 
-	void IRRQuadRenderer::render(const Group& group,const DataSet* dataSet,RenderBuffer* renderBuffer) const
+	void IRRQuadRenderer::update(Group& group, DataSet* dataSet) const
 	{
-		SPK_ASSERT(renderBuffer != NULL,"IRRQuadRenderer::render(const Group&,const DataSet*,RenderBuffer*) - renderBuffer must not be NULL");
+		auto renderBuffer = group.getRenderBuffer();
+
+		SPK_ASSERT(renderBuffer != NULL, "IRRQuadRenderer::render(const Group&,const DataSet*,RenderBuffer*) - renderBuffer must not be NULL");
 		IRRBuffer& buffer = static_cast<IRRBuffer&>(*renderBuffer);
 		buffer.positionAtStart(); // Repositions all the buffers at the start
 
@@ -105,7 +115,7 @@ namespace IRR
 		if (texturingMode == TEXTURE_MODE_NONE)
 			material.TextureLayer[0].Texture = NULL;
 
-		if ((texturingMode == TEXTURE_MODE_2D)&&(group.isEnabled(PARAM_TEXTURE_INDEX)))
+		if ((texturingMode == TEXTURE_MODE_2D) && (group.isEnabled(PARAM_TEXTURE_INDEX)))
 		{
 			if (group.isEnabled(PARAM_ANGLE))
 				renderParticle = &IRRQuadRenderer::renderAtlasRot;
@@ -124,27 +134,111 @@ namespace IRR
 
 		bool globalOrientation = precomputeOrientation3D(
 			group,
-			Vector3D(invModelView[8],invModelView[9],invModelView[10]),
-			Vector3D(invModelView[4],invModelView[5],invModelView[6]),
-			Vector3D(invModelView[12],invModelView[13],invModelView[14]));
-
+			Vector3D(invModelView[8], invModelView[9], invModelView[10]),
+			Vector3D(invModelView[4], invModelView[5], invModelView[6]),
+			Vector3D(invModelView[12], invModelView[13], invModelView[14]));
+		int it = 0;
 		if (globalOrientation)
 		{
 			computeGlobalOrientation3D(group);
+			if (group.getNbParticles() > 10000)
+			{
+				Concurrency::parallel_for(0, (int)group.getNbParticles(), [&](int i)
+				{
 
-			for (ConstGroupIterator particleIt(group); !particleIt.end(); ++particleIt)
-				(this->*renderParticle)(*particleIt,buffer);
+					SPK::Particle lpart = group.getParticle(i);
+
+
+					if ((texturingMode == TEXTURE_MODE_2D) && (group.isEnabled(PARAM_TEXTURE_INDEX)))
+					{
+
+						SPK::Particle lpart = group.getParticle(i);
+						(this->*renderParticle)(lpart, buffer, i, 1);
+					}
+				});
+			}
+			else if (group.getNbParticles() > 1000)
+			{
+
+#pragma omp parallel for 
+				for (int i = 0; i < (int)group.getNbParticles(); i++)
+				{
+
+					SPK::Particle lpart = group.getParticle(i);
+					(this->*renderParticle)(lpart, buffer, i, 0);
+				}
+			}
+			else
+			{
+				for (ConstGroupIterator particleIt(group); !particleIt.end(); ++particleIt)
+				{
+					(this->*renderParticle)(*particleIt, buffer, -1, 0);
+
+
+				}
+			}
 		}
 		else
 		{
-			for (ConstGroupIterator particleIt(group); !particleIt.end(); ++particleIt)
+			if (group.getNbParticles() > 10000)
 			{
-				computeSingleOrientation3D(*particleIt);
-				(this->*renderParticle)(*particleIt,buffer);
+
+				Concurrency::parallel_for(0, (int)group.getNbParticles(), [&](int i)
+				{
+
+
+					SPK::Particle lpart = group.getParticle(i);
+					(this->*renderParticle)(lpart, buffer, i, 1);
+				});
+
+
+
+			}
+			else if (group.getNbParticles() > 1000)
+			{
+#pragma omp parallel for 
+				for (int i = 0; i < (int)group.getNbParticles(); i++)
+				{
+
+					SPK::Particle lpart = group.getParticle(i);
+					(this->*renderParticle)(lpart, buffer, i, 1);
+				}
+			}
+			else
+			{
+				for (ConstGroupIterator particleIt(group); !particleIt.end(); ++particleIt)
+				{
+
+
+					(this->*renderParticle)(*particleIt, buffer, -1, 0);
+				}
 			}
 		}
-		buffer.getMeshBuffer().setDirty(irr::scene::EBT_VERTEX);
 
+		irr::scene::IMeshBuffer* mb = &buffer.getMeshBuffer();
+		mb->getVertexBuffer(1)->setDirty();
+		irr::video::IHardwareBuffer* hwBuff = (mb->getVertexBuffer(1)->getHardwareBuffer());
+
+		if (!hwBuff && mb->getVertexBuffer(1)->getVertexCount() > 0)
+		{
+			irr::video::IHardwareBuffer* hw = driver->createHardwareBuffer(mb->getVertexBuffer(1));
+			hw->drop();
+		}
+		else if (hwBuff)
+		{
+			if (hwBuff->isRequiredUpdate())
+				hwBuff->update(mb->getVertexBuffer(1)->getHardwareMappingHint(), mb->getVertexBuffer(1)->getVertexCount() * mb->getVertexBuffer(1)->getVertexSize(), mb->getVertexBuffer(1)->getVertices());
+		}
+	}
+	void IRRQuadRenderer::render(const Group& group,const DataSet* dataSet,RenderBuffer* renderBuffer) const
+	{
+		IRRBuffer& buffer = static_cast<IRRBuffer&>(*renderBuffer);
+		irr::video::ITexture* savedTexture = material.TextureLayer[0].Texture;
+
+		if (texturingMode == TEXTURE_MODE_NONE)
+			material.TextureLayer[0].Texture = NULL;
+
+		irr::video::IVideoDriver* driver = device->getVideoDriver();
 		driver->setMaterial(material);
 		driver->drawMeshBuffer(&buffer.getMeshBuffer()); // this draw call is used in order to be able to use VBOs
 
@@ -175,29 +269,63 @@ namespace IRR
 		}
 	}
 
-	void IRRQuadRenderer::renderBasic(const Particle& particle,IRRBuffer& renderBuffer) const
+	void IRRQuadRenderer::renderBasic(const Particle& particle, IRRBuffer& renderBuffer, int it, bool computeorientation) const
 	{
-		scaleQuadVectors(particle,scaleX,scaleY);
-		FillBufferColorAndVertex(particle,renderBuffer);
+		if (it != -1)
+		{
+
+		
+			FillBufferColorAndVertex(particle, renderBuffer, it, false, computeorientation);
+		}
+		else
+		{
+
+		//	scaleQuadVectors(particle, scaleX, scaleY);
+			FillBufferColorAndVertex(particle, renderBuffer);
+		}
 	}
 
-	void IRRQuadRenderer::renderRot(const Particle& particle,IRRBuffer& renderBuffer) const
+	void IRRQuadRenderer::renderRot(const Particle& particle, IRRBuffer& renderBuffer, int it, bool computeorientation) const
 	{
-		rotateAndScaleQuadVectors(particle,scaleX,scaleY);
-		FillBufferColorAndVertex(particle,renderBuffer);
+		if (it != -1)
+		{
+
+			FillBufferColorAndVertex(particle, renderBuffer, it, true, computeorientation);
+		}
+		else
+		{
+		//	rotateAndScaleQuadVectors(particle, scaleX, scaleY);
+			FillBufferColorAndVertex(particle, renderBuffer);
+		}
 	}
 
-	void IRRQuadRenderer::renderAtlas(const Particle& particle,IRRBuffer& renderBuffer) const
+	void IRRQuadRenderer::renderAtlas(const Particle& particle, IRRBuffer& renderBuffer, int it, bool computeorientation) const
 	{
-		scaleQuadVectors(particle,scaleX,scaleY);
-		FillBufferColorAndVertex(particle,renderBuffer);
-		FillBufferTextureAtlas(particle,renderBuffer);
+		if (it != -1)
+		{
+			FillBufferColorAndVertex(particle, renderBuffer, it, false, computeorientation);
+			FillBufferTextureAtlas(particle, renderBuffer, it);
+		}
+		else
+		{
+		//	scaleQuadVectors(particle, scaleX, scaleY);
+			FillBufferColorAndVertex(particle, renderBuffer);
+			FillBufferTextureAtlas(particle, renderBuffer);
+		}
 	}
 
-	void IRRQuadRenderer::renderAtlasRot(const Particle& particle,IRRBuffer& renderBuffer) const
+	void IRRQuadRenderer::renderAtlasRot(const Particle& particle, IRRBuffer& renderBuffer, int it, bool computeorientation) const
 	{
-		rotateAndScaleQuadVectors(particle,scaleX,scaleY);
-		FillBufferColorAndVertex(particle,renderBuffer);
-		FillBufferTextureAtlas(particle,renderBuffer);
+		if (it != -1)
+		{
+			FillBufferColorAndVertex(particle, renderBuffer, it, true, computeorientation);
+			FillBufferTextureAtlas(particle, renderBuffer,it);
+		}
+		else
+		{
+			//rotateAndScaleQuadVectors(particle, scaleX, scaleY);
+			FillBufferColorAndVertex(particle, renderBuffer);
+			FillBufferTextureAtlas(particle, renderBuffer);
+		}
 	}
 }}

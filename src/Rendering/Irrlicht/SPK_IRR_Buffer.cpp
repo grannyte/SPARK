@@ -26,48 +26,73 @@
 
 namespace SPK
 {
-namespace IRR
-{
-	IRRBuffer::IRRBuffer(irr::IrrlichtDevice* device,size_t nbParticles,size_t nbVerticesPerParticle,size_t nbIndicesPerParticle) :
-		RenderBuffer(),
-		device(device),
-		meshBuffer(NULL),
-		nbParticles(nbParticles),
-		nbVerticesPerParticle(nbVerticesPerParticle),
-		nbIndicesPerParticle(nbIndicesPerParticle),
-		currentIndexIndex(0),
-		currentVertexIndex(0),
-		currentColorIndex(0),
-		currentTexCoordIndex(0)
+	namespace IRR
 	{
-		SPK_ASSERT(nbParticles > 0,"IRRBuffer::IRRBuffer(irr::IrrlichtDevice*,irr::scene::E_PRIMITIVE_TYPE,size_t) - The number of particles cannot be 0");
-		SPK_ASSERT(nbVerticesPerParticle > 0,"IRRBuffer::IRRBuffer(irr::IrrlichtDevice*,irr::scene::E_PRIMITIVE_TYPE,size_t) - The number of vertices per particle cannot be 0");
-		SPK_ASSERT(nbIndicesPerParticle > 0,"IRRBuffer::IRRBuffer(irr::IrrlichtDevice*,irr::scene::E_PRIMITIVE_TYPE,size_t) - The number of indices per particle cannot be 0");
-
-		meshBuffer = new irr::scene::CDynamicMeshBuffer(irr::video::EVT_STANDARD,getIndiceType());
-			
-		// Allocates space for buffers
-		setUsed(nbParticles);
-
-		// TODO handle vbo
-		meshBuffer->setHardwareMappingHint(irr::scene::EHM_NEVER,irr::scene::EBT_VERTEX_AND_INDEX);
-	}
-
-	IRRBuffer::~IRRBuffer()
-	{
-		device->getVideoDriver()->removeHardwareBuffer(meshBuffer);
-		meshBuffer->drop();
-	}
-
-	void IRRBuffer::setUsed(size_t nb)
-	{
-		if (nb > nbParticles) // Prevents the buffers from growing too much
+		IRRBuffer::IRRBuffer(irr::IrrlichtDevice* device, size_t nbParticles, size_t nbVerticesPerParticle, size_t nbIndicesPerParticle) :
+			RenderBuffer(),
+			device(device),
+			meshBuffer(NULL),
+			nbParticles(nbParticles),
+			nbVerticesPerParticle(nbVerticesPerParticle),
+			nbIndicesPerParticle(nbIndicesPerParticle),
+			currentIndexIndex(0),
+			currentVertexIndex(0),
+			currentColorIndex(0),
+			currentTexCoordIndex(0)
 		{
-			SPK_LOG_WARNING("IRRBuffer::setUsed(nb) - The number of active particles cannot be more than the initial capacity. Value is clamped")
-			nb = nbParticles;
+			SPK_ASSERT(nbParticles > 0, "IRRBuffer::IRRBuffer(irr::IrrlichtDevice*,irr::scene::E_PRIMITIVE_TYPE,size_t) - The number of particles cannot be 0");
+			SPK_ASSERT(nbVerticesPerParticle > 0, "IRRBuffer::IRRBuffer(irr::IrrlichtDevice*,irr::scene::E_PRIMITIVE_TYPE,size_t) - The number of vertices per particle cannot be 0");
+			SPK_ASSERT(nbIndicesPerParticle > 0, "IRRBuffer::IRRBuffer(irr::IrrlichtDevice*,irr::scene::E_PRIMITIVE_TYPE,size_t) - The number of indices per particle cannot be 0");
+
+			irr::video::IVertexDescriptor* Psizedesc = 0;
+			Psizedesc = device->getVideoDriver()->getVertexDescriptor("stdpcloud");
+			if (!Psizedesc)
+			{
+				device->getVideoDriver()->addVertexDescriptor("stdpcloud");
+				Psizedesc = device->getVideoDriver()->getVertexDescriptor("stdpcloud");
+				Psizedesc->addAttribute("inPosition", 3, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_POSITION, irr::video::EVAT_FLOAT, 0);
+				Psizedesc->addAttribute("inNormal", 3, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_NORMAL, irr::video::EVAT_FLOAT, 0);
+				Psizedesc->addAttribute("inTexCoord0", 2, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD0, irr::video::EVAT_FLOAT, 0);
+
+
+				Psizedesc->addAttribute("Center", 3, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD1, irr::video::EVAT_FLOAT, 1);
+				Psizedesc->addAttribute("scale", 2, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD2, irr::video::EVAT_FLOAT, 1);
+				Psizedesc->addAttribute("inColor", 4, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_COLOR, irr::video::EVAT_UBYTE, 1);
+				Psizedesc->addAttribute("inTexCoord1", 2, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD3, irr::video::EVAT_FLOAT, 1);
+				Psizedesc->setInstanceDataStepRate(irr::video::E_INSTANCE_DATA_STEP_RATE::EIDSR_PER_INSTANCE, 1);
+
+			}
+			meshBuffer = new irr::scene::CMeshBuffer<QuadVertice>(Psizedesc, getIndiceType());
+			vertexBuffer = (irr::scene::CVertexBuffer<QuadVertice>*)meshBuffer->getVertexBuffer();
+			ParticleBuffer = new irr::scene::CVertexBuffer<PartiCleVertice>();
+			meshBuffer->addVertexBuffer(ParticleBuffer);
+			// Allocates space for buffers
+			setUsed(nbParticles);
+
+			// TODO handle vbo
+			meshBuffer->setHardwareMappingHint(irr::scene::EHM_STREAM, irr::scene::EBT_VERTEX_AND_INDEX, 0);
+			meshBuffer->setHardwareMappingHint(irr::scene::EHM_STREAM, irr::scene::EBT_VERTEX,1);
 		}
 
-		meshBuffer->getVertexBuffer().set_used(nb * nbVerticesPerParticle);
-		meshBuffer->getIndexBuffer().set_used(nb * nbIndicesPerParticle);
+		IRRBuffer::~IRRBuffer()
+		{
+			meshBuffer->drop();
+		}
+
+		void IRRBuffer::setUsed(size_t nb)
+		{
+			if (nb > nbParticles) // Prevents the buffers from growing too much
+			{
+				SPK_LOG_WARNING("IRRBuffer::setUsed(nb) - The number of active particles cannot be more than the initial capacity. Value is clamped")
+					nb = nbParticles;
+			}
+			if (vertexBuffer->getVertexCount() != nbVerticesPerParticle)
+				vertexBuffer->set_used(nbVerticesPerParticle);
+			if (ParticleBuffer->getVertexCount() != nb)
+				ParticleBuffer->set_used(nb);
+			if (meshBuffer->getIndexBuffer()->getIndexCount() != nbIndicesPerParticle)
+				meshBuffer->getIndexBuffer()->set_used(nbIndicesPerParticle);
+
+		}
 	}
-}}
+}

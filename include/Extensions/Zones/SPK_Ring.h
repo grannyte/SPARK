@@ -134,7 +134,11 @@ namespace SPK
 		virtual void innerImport(const IO::Descriptor& descriptor);
 		virtual void innerExport(IO::Descriptor& descriptor) const;
 
-	private :
+		Ring(
+			const Vector3D& position = Vector3D(0.0f, 0.0f, 0.0f),
+			const Vector3D& normal = Vector3D(0.0f, 1.0f, 0.0f),
+			float minRadius = 0.0f,
+			float maxRadius = 1.0f);
 
 		Vector3D normal;	// normal
 		Vector3D tNormal;	// transformed normal
@@ -142,11 +146,7 @@ namespace SPK
 		float minRadius;
 		float maxRadius;
 
-		Ring(
-			const Vector3D& position = Vector3D(0.0f,0.0f,0.0f),
-			const Vector3D& normal = Vector3D(0.0f,1.0f,0.0f),
-			float minRadius = 0.0f,
-			float maxRadius = 1.0f);
+
 
 		Ring(const Ring& ring);
 	};

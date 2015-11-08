@@ -1,0 +1,8 @@
+﻿Build started 5/25/2014 1:21:28 PM.
+     1>Project "D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\2.8.12.2\CompilerIdC\CompilerIdC.vcxproj" on node 2 (build target(s)).
+     1>C:\Program Files (x86)\MSBuild\Microsoft\VisualStudio\v12.0\CodeAnalysis\Microsoft.CodeAnalysis.targets(214,5): error MSB4175: The task factory "CodeTaskFactory" could not be loaded from the assembly "C:\Windows\Microsoft.NET\Framework\v4.0.30319\Microsoft.Build.Tasks.v12.0.dll". Could not load file or assembly 'file:///C:\Windows\Microsoft.NET\Framework\v4.0.30319\Microsoft.Build.Tasks.v12.0.dll' or one of its dependencies. The system cannot find the file specified.
+     1>Done Building Project "D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\projects\buildx64\engine\CMakeFiles\2.8.12.2\CompilerIdC\CompilerIdC.vcxproj" (build target(s)) -- FAILED.
+
+Build FAILED.
+
+Time Elapsed 00:00:00.03

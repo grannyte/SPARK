@@ -1,0 +1,690 @@
+﻿Build started 2015-10-25 18:33:12.
+     1>Project "D:\Users\David\Documents\Visual Studio 2010\Projects\OuterSpace\sparkengine\spark2\projects\buildx64\engine\irr\SPARK_Irrlicht.vcxproj" on node 2 (Build target(s)).
+     1>ClCompile:
+         C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\bin\x86_amd64\CL.exe /c /I"D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include" /I"D:\Users\David\Documents\Visual Studio 2010\Projects\Irrlich trunk FVF\include" /Zi /nologo /W3 /WX- /sdl- /MP /O2 /Ob2 /Oi /Ot /Oy- /GL /D WIN32 /D _WINDOWS /D NDEBUG /D SPK_IRR_EXPORT /D SPK_CORE_IMPORT /D "CMAKE_INTDIR=\"Release\"" /D SPARK_Irrlicht_EXPORTS /D _WINDLL /D _MBCS /GF- /Gm /MD /GS /Gy- /arch:SSE2 /fp:precise /fp:except /Zc:wchar_t /Zc:forScope /Zc:inline /GR /openmp- /Fo"x64\Release\\" /Fd"D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_IRR.pdb" /Gd /TP /errorReport:prompt  /Zm1000  /Qvec-report:2 ..\..\..\..\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp ..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp
+     1>cl : Command line warning D9002: ignoring unknown option '/arch:SSE2'
+     1>cl : Command line warning D9030: '/Gm' is incompatible with multiprocessing; ignoring /MP switch
+         SPK_IRR_Renderer.cpp
+     1>C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\include\xlocale(341): warning C4530: C++ exception handler used, but unwind semantics are not enabled. Specify /EHsc
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(342): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(358): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(81): warning C4312: 'reinterpret_cast': conversion from 'SPK::int32' to 'char *' of greater size
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(89): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_DEF.h(66): warning C4244: 'argument': conversion from 'const double' to 'irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(157): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(174): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(192): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(228): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(235): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(457): warning C4244: 'return': conversion from 'double' to 'float', possible loss of data
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(456): note: while compiling class template member function 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const'
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(313): note: see reference to function template instantiation 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const' being compiled
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(483): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const'
+                 with
+                 [
+                     T=SPK::Color
+                 ]
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(500): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const' being compiled
+                 with
+                 [
+                     T=SPK::Color
+                 ]
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(345): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)'
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(625): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)' being compiled
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(294): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::fillAttributeList(std::vector<SPK::IO::Attribute,std::allocator<_Ty>> &) const'
+                 with
+                 [
+                     _Ty=SPK::IO::Attribute
+                 ]
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(291): note: see reference to class template instantiation 'SPK::GraphInterpolator<SPK::Color>' being compiled
+     1>C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\include\cmath(45): warning C4577: 'noexcept' used with no exception handling mode specified; termination on exception is not guaranteed. Specify /EHsc
+         SPK_IRR_QuadRenderer.cpp
+     1>C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\include\xlocale(341): warning C4530: C++ exception handler used, but unwind semantics are not enabled. Specify /EHsc
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(342): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(358): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(81): warning C4312: 'reinterpret_cast': conversion from 'SPK::int32' to 'char *' of greater size
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(89): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_DEF.h(66): warning C4244: 'argument': conversion from 'const double' to 'irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(157): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(174): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(192): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(228): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(235): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_QuadRenderer.h(162): warning C4267: 'argument': conversion from 'size_t' to 'const irr::u32', possible loss of data
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(457): warning C4244: 'return': conversion from 'double' to 'float', possible loss of data
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(456): note: while compiling class template member function 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const'
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(313): note: see reference to function template instantiation 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const' being compiled
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(483): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const'
+                 with
+                 [
+                     T=SPK::Color
+                 ]
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(500): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const' being compiled
+                 with
+                 [
+                     T=SPK::Color
+                 ]
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(345): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)'
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(625): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)' being compiled
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(294): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::fillAttributeList(std::vector<SPK::IO::Attribute,std::allocator<_Ty>> &) const'
+                 with
+                 [
+                     _Ty=SPK::IO::Attribute
+                 ]
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(291): note: see reference to class template instantiation 'SPK::GraphInterpolator<SPK::Color>' being compiled
+     1>C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\include\cmath(45): warning C4577: 'noexcept' used with no exception handling mode specified; termination on exception is not guaranteed. Specify /EHsc
+         SPK_IRR_PointRenderer.cpp
+     1>C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\include\xlocale(341): warning C4530: C++ exception handler used, but unwind semantics are not enabled. Specify /EHsc
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(342): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(358): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(81): warning C4312: 'reinterpret_cast': conversion from 'SPK::int32' to 'char *' of greater size
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(89): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_DEF.h(66): warning C4244: 'argument': conversion from 'const double' to 'irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(157): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(174): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(192): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(228): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(235): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp(74): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(457): warning C4244: 'return': conversion from 'double' to 'float', possible loss of data
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(456): note: while compiling class template member function 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const'
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(313): note: see reference to function template instantiation 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const' being compiled
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(483): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const'
+                 with
+                 [
+                     T=SPK::Color
+                 ]
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(500): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const' being compiled
+                 with
+                 [
+                     T=SPK::Color
+                 ]
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(345): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)'
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(625): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)' being compiled
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(294): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::fillAttributeList(std::vector<SPK::IO::Attribute,std::allocator<_Ty>> &) const'
+                 with
+                 [
+                     _Ty=SPK::IO::Attribute
+                 ]
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(291): note: see reference to class template instantiation 'SPK::GraphInterpolator<SPK::Color>' being compiled
+     1>C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\include\cmath(45): warning C4577: 'noexcept' used with no exception handling mode specified; termination on exception is not guaranteed. Specify /EHsc
+         SPK_IRR_LineRenderer.cpp
+     1>C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\include\xlocale(341): warning C4530: C++ exception handler used, but unwind semantics are not enabled. Specify /EHsc
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(342): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(358): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(81): warning C4312: 'reinterpret_cast': conversion from 'SPK::int32' to 'char *' of greater size
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(89): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_DEF.h(66): warning C4244: 'argument': conversion from 'const double' to 'irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(157): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(174): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(192): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(228): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(235): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp(52): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(457): warning C4244: 'return': conversion from 'double' to 'float', possible loss of data
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(456): note: while compiling class template member function 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const'
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(313): note: see reference to function template instantiation 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const' being compiled
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(483): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const'
+                 with
+                 [
+                     T=SPK::Color
+                 ]
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(500): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const' being compiled
+                 with
+                 [
+                     T=SPK::Color
+                 ]
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(345): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)'
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(625): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)' being compiled
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(294): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::fillAttributeList(std::vector<SPK::IO::Attribute,std::allocator<_Ty>> &) const'
+                 with
+                 [
+                     _Ty=SPK::IO::Attribute
+                 ]
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(291): note: see reference to class template instantiation 'SPK::GraphInterpolator<SPK::Color>' being compiled
+     1>C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\include\cmath(45): warning C4577: 'noexcept' used with no exception handling mode specified; termination on exception is not guaranteed. Specify /EHsc
+         SPK_IRR_Buffer.cpp
+     1>C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\include\xlocale(341): warning C4530: C++ exception handler used, but unwind semantics are not enabled. Specify /EHsc
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(342): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(358): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(81): warning C4312: 'reinterpret_cast': conversion from 'SPK::int32' to 'char *' of greater size
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(89): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_DEF.h(66): warning C4244: 'argument': conversion from 'const double' to 'irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(157): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(174): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(192): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(228): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(235): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp(90): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data
+     1>..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp(92): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data
+     1>..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Buffer.cpp(94): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(457): warning C4244: 'return': conversion from 'double' to 'float', possible loss of data
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(456): note: while compiling class template member function 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const'
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(313): note: see reference to function template instantiation 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const' being compiled
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(483): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const'
+                 with
+                 [
+                     T=SPK::Color
+                 ]
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(500): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const' being compiled
+                 with
+                 [
+                     T=SPK::Color
+                 ]
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(345): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)'
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(625): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)' being compiled
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(294): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::fillAttributeList(std::vector<SPK::IO::Attribute,std::allocator<_Ty>> &) const'
+                 with
+                 [
+                     _Ty=SPK::IO::Attribute
+                 ]
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(291): note: see reference to class template instantiation 'SPK::GraphInterpolator<SPK::Color>' being compiled
+     1>C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\include\cmath(45): warning C4577: 'noexcept' used with no exception handling mode specified; termination on exception is not guaranteed. Specify /EHsc
+         CSPKParticleSystemNode.cpp
+     1>C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\include\xlocale(341): warning C4530: C++ exception handler used, but unwind semantics are not enabled. Specify /EHsc
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(342): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/SPK_Emitter.h(358): warning C4267: '-=': conversion from 'size_t' to 'int', possible loss of data
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(81): warning C4312: 'reinterpret_cast': conversion from 'SPK::int32' to 'char *' of greater size
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Core/IO/SPK_IO_Buffer.h(89): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_DEF.h(66): warning C4244: 'argument': conversion from 'const double' to 'irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(157): warning C4267: 'argument': conversion from 'size_t' to 'irr::u32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(174): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(192): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(228): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\include\Rendering/Irrlicht/SPK_IRR_Buffer.h(235): warning C4244: 'argument': conversion from 'const double' to 'const irr::f32', possible loss of data
+     1>d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(457): warning C4244: 'return': conversion from 'double' to 'float', possible loss of data
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(456): note: while compiling class template member function 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const'
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(313): note: see reference to function template instantiation 'float SPK::GraphInterpolator<SPK::Color>::computeXVelocity(const SPK::Particle &) const' being compiled
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(483): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const'
+                 with
+                 [
+                     T=SPK::Color
+                 ]
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(500): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::interpolateEntry(T &,const SPK::InterpolatorEntry<T> &,float) const' being compiled
+                 with
+                 [
+                     T=SPK::Color
+                 ]
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(345): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)'
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(625): note: see reference to function template instantiation 'void SPK::GraphInterpolator<SPK::Color>::setType(SPK::InterpolationType,SPK::Param)' being compiled
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(294): note: while compiling class template member function 'void SPK::GraphInterpolator<SPK::Color>::fillAttributeList(std::vector<SPK::IO::Attribute,std::allocator<_Ty>> &) const'
+                 with
+                 [
+                     _Ty=SPK::IO::Attribute
+                 ]
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\Extensions/Interpolators/SPK_GraphInterpolator.h(291): note: see reference to class template instantiation 'SPK::GraphInterpolator<SPK::Color>' being compiled
+     1>C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\include\cmath(45): warning C4577: 'noexcept' used with no exception handling mode specified; termination on exception is not guaranteed. Specify /EHsc
+       Link:
+         C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\bin\x86_amd64\link.exe /ERRORREPORT:PROMPT /OUT:"D:\Users\David\Documents\Visual Studio 2010\Projects\OuterSpace\x64\Release\SPARK_IRR.dll" /INCREMENTAL:NO /NOLOGO /LIBPATH:"D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic" /LIBPATH:"D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/Release" /LIBPATH:"D:\Users\David\Documents\Visual Studio 2010\Projects\Irrlich trunk FVF\lib\Win64-visualStudio" kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib SPARK.lib Irrlicht.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:\Users\David\Documents\Visual Studio 2010\Projects\OuterSpace\x64\Release\SPARK_IRR.pdb" /SUBSYSTEM:CONSOLE /STACK:"10000000" /OPT:NOREF /OPT:ICF /LTCG /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_IRR.lib" /MACHINE:X64  /machine:x64 /DLL x64\Release\CSPKParticleSystemNode.obj
+         x64\Release\SPK_IRR_Buffer.obj
+         x64\Release\SPK_IRR_LineRenderer.obj
+         x64\Release\SPK_IRR_PointRenderer.obj
+         x64\Release\SPK_IRR_QuadRenderer.obj
+         x64\Release\SPK_IRR_Renderer.obj
+            Creating library D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_IRR.lib and object D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_IRR.exp
+         Generating code
+         
+         --- Analyzing function: void __cdecl Concurrency::_Worker_proxy<unsigned int>::_Wait_on_intrusive_steal(void) __ptr64
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\ppl.h(2082) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: int __cdecl irr::core::array<unsigned int,class irr::core::irrAllocator<unsigned int> >::linear_reverse_search(unsigned int const & __ptr64)const __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(524) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: int __cdecl irr::core::array<unsigned short,class irr::core::irrAllocator<unsigned short> >::linear_reverse_search(unsigned short const & __ptr64)const __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(524) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: void __cdecl `vector destructor iterator'(void * __ptr64,unsigned __int64,unsigned __int64,void (__cdecl*)(void * __ptr64))
+         D:\Users\David\Documents\Visual Studio 2010\Projects\OuterSpace\sparkengine\spark2\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: void __cdecl `vector constructor iterator'(void * __ptr64,unsigned __int64,unsigned __int64,void * __ptr64 (__cdecl*)(void * __ptr64))
+         D:\Users\David\Documents\Visual Studio 2010\Projects\OuterSpace\sparkengine\spark2\src\Rendering\Irrlicht\CSPKParticleSystemNode.cpp : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: void __cdecl Concurrency::_Worker_proxy<unsigned int>::_Disable_intrusive_steal(void) __ptr64
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\ppl.h(2082) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual int __cdecl irr::scene::CIndexBuffer::CIndexList<unsigned int>::linear_reverse_search(unsigned int const & __ptr64)const __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(524) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual int __cdecl irr::scene::CIndexBuffer::CIndexList<unsigned short>::linear_reverse_search(unsigned int const & __ptr64)const __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(524) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: static struct std::_Tree_node<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64>,void * __ptr64> * __ptr64 __cdecl std::_Tree_val<struct std::_Tree_simple_types<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64> > >::_Min(struct std::_Tree_node<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64>,void * __ptr64> * __ptr64)
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\xtree(614) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: static struct std::_Tree_node<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64>,void * __ptr64> * __ptr64 __cdecl std::_Tree_val<struct std::_Tree_simple_types<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64> > >::_Max(struct std::_Tree_node<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64>,void * __ptr64> * __ptr64)
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\xtree(607) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: void __cdecl irr::core::CMatrix4<float>::transformBoxEx(class irr::core::aabbox3d<float> & __ptr64)const __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\matrix4.h(1258) : info C5002: loop not vectorized due to reason '1303'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\matrix4.h(1256) : info C5002: loop not vectorized due to reason '1106'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::ISceneNode::setMaterialType(enum irr::video::E_MATERIAL_TYPE) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\iscenenode.h(467) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::ISceneNode::setMaterialTexture(unsigned int,class irr::video::ITexture * __ptr64) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\iscenenode.h(458) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual bool __cdecl irr::scene::CMeshBuffer<struct SPK::IRR::QuadVertice>::setVertexDescriptor(class irr::video::IVertexDescriptor * __ptr64) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\cmeshbuffer.h(108) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual bool __cdecl irr::scene::CMeshBuffer<struct SPK::IRR::QuadVertice>::setVertexBuffer(class irr::scene::IVertexBuffer * __ptr64,unsigned int) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\cmeshbuffer.h(201) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: void __cdecl irr::core::array<unsigned int,class irr::core::irrAllocator<unsigned int> >::clear(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual int __cdecl irr::scene::CIndexBuffer::linear_reverse_search(unsigned int const & __ptr64)const __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(524) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(524) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: void __cdecl irr::core::array<class irr::scene::IVertexBuffer * __ptr64,class irr::core::irrAllocator<class irr::scene::IVertexBuffer * __ptr64> >::clear(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: void __cdecl irr::core::array<unsigned short,class irr::core::irrAllocator<unsigned short> >::clear(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: void __cdecl irr::core::array<struct SPK::IRR::PartiCleVertice,class irr::core::irrAllocator<struct SPK::IRR::PartiCleVertice> >::clear(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: void __cdecl irr::core::array<struct SPK::IRR::QuadVertice,class irr::core::irrAllocator<struct SPK::IRR::QuadVertice> >::clear(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: static struct std::_Tree_node<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64>,void * __ptr64> * __ptr64 __cdecl std::_Tree_comp_alloc<class std::_Tmap_traits<class SPK::SPKObject * __ptr64,class SPK::SPKObject * __ptr64,struct std::less<class SPK::SPKObject * __ptr64>,class std::allocator<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64> >,0> >::_Min(struct std::_Tree_node<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64>,void * __ptr64> * __ptr64)
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\xtree(614) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: static struct std::_Tree_node<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64>,void * __ptr64> * __ptr64 __cdecl std::_Tree_comp_alloc<class std::_Tmap_traits<class SPK::SPKObject * __ptr64,class SPK::SPKObject * __ptr64,struct std::less<class SPK::SPKObject * __ptr64>,class std::allocator<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64> >,0> >::_Max(struct std::_Tree_node<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64>,void * __ptr64> * __ptr64)
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\xtree(607) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: class std::_Tree_unchecked_const_iterator<class std::_Tree_val<struct std::_Tree_simple_types<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64> > >,struct std::_Iterator_base0> & __ptr64 __cdecl std::_Tree_unchecked_const_iterator<class std::_Tree_val<struct std::_Tree_simple_types<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64> > >,struct std::_Iterator_base0>::operator++(void) __ptr64
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\xtree(614) : info C5002: loop not vectorized due to reason '500'
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\xtree(69) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: void __cdecl irr::scene::ISceneNode::setSceneManager(class irr::scene::ISceneManager * __ptr64) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\iscenenode.h(823) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::ISceneNode::OnRegisterSceneNode(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\iscenenode.h(96) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: class std::basic_ostream<char,struct std::char_traits<char> > & __ptr64 __cdecl std::operator<<<struct std::char_traits<char> >(class std::basic_ostream<char,struct std::char_traits<char> > & __ptr64,char const * __ptr64)
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\ostream(797) : info C5002: loop not vectorized due to reason '500'
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\ostream(810) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::CMeshBuffer<struct SPK::IRR::QuadVertice>::recalculateBoundingBox(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\cmeshbuffer.h(301) : info C5002: loop not vectorized due to reason '1305'
+         
+         --- Analyzing function: class irr::core::string<char,class irr::core::irrAllocator<char> > & __ptr64 __cdecl irr::core::string<char,class irr::core::irrAllocator<char> >::operator=<char>(char const * __ptr64 const) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(379) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(392) : info C5002: loop not vectorized due to reason '1300'
+         
+         --- Analyzing function: class irr::core::string<char,class irr::core::irrAllocator<char> > & __ptr64 __cdecl irr::core::string<char,class irr::core::irrAllocator<char> >::operator=(class irr::core::string<char,class irr::core::irrAllocator<char> > const & __ptr64) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(340) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: void __cdecl irr::core::list<class irr::scene::ISceneNode * __ptr64>::clear(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrlist.h(189) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: void __cdecl irr::core::list<class irr::scene::ISceneNodeAnimator * __ptr64>::clear(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrlist.h(189) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual void * __ptr64 __cdecl SPK::IRR::IRRBuffer::`vector deleting destructor'(unsigned int) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\outerspace\sparkengine\spark2\src\rendering\irrlicht\spk_irr_buffer.cpp(78) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: void __cdecl irr::core::array<unsigned int,class irr::core::irrAllocator<unsigned int> >::reallocate(unsigned int,bool) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(88) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(81) : info C5002: loop not vectorized due to reason '1200'
+         
+         --- Analyzing function: void __cdecl irr::core::array<unsigned short,class irr::core::irrAllocator<unsigned short> >::reallocate(unsigned int,bool) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(88) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(81) : info C5002: loop not vectorized due to reason '1200'
+         
+         --- Analyzing function: void __cdecl irr::core::array<class irr::scene::IVertexBuffer * __ptr64,class irr::core::irrAllocator<class irr::scene::IVertexBuffer * __ptr64> >::erase(unsigned int) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(539) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: void __cdecl irr::scene::CSPKParticleSystemNode::updateCameraPosition(void)const __ptr64
+         d:\users\david\documents\visual studio 2010\projects\outerspace\sparkengine\spark2\src\rendering\irrlicht\cspkparticlesystemnode.cpp(170) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: void __cdecl irr::core::array<class irr::scene::IVertexBuffer * __ptr64,class irr::core::irrAllocator<class irr::scene::IVertexBuffer * __ptr64> >::reallocate(unsigned int,bool) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(88) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(81) : info C5002: loop not vectorized due to reason '1200'
+         
+         --- Analyzing function: void __cdecl irr::core::array<class irr::core::vector3d<float>,class irr::core::irrAllocator<class irr::core::vector3d<float> > >::reallocate(unsigned int,bool) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(88) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(81) : info C5002: loop not vectorized due to reason '1200'
+         
+         --- Analyzing function: bool __cdecl Concurrency::_Worker_proxy<unsigned int>::_Receive_range(class Concurrency::_Range<unsigned int> * __ptr64) __ptr64
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\ppl.h(1947) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual __cdecl Concurrency::details::_MallocaArrayHolder<class Concurrency::task_handle<class Concurrency::_Parallel_chunk_helper<int,unsigned int,class <lambda_d285f5384956385b13942cebb36caf96>,class Concurrency::auto_partitioner,0> > >::~_MallocaArrayHolder<class Concurrency::task_handle<class Concurrency::_Parallel_chunk_helper<int,unsigned int,class <lambda_d285f5384956385b13942cebb36caf96>,class Concurrency::auto_partitioner,0> > >(void) __ptr64
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\concrt.h(1080) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual __cdecl Concurrency::details::_MallocaListHolder<class Concurrency::task_handle<class Concurrency::_Parallel_chunk_helper<int,unsigned int,class <lambda_d285f5384956385b13942cebb36caf96>,class Concurrency::auto_partitioner,0> > >::~_MallocaListHolder<class Concurrency::task_handle<class Concurrency::_Parallel_chunk_helper<int,unsigned int,class <lambda_d285f5384956385b13942cebb36caf96>,class Concurrency::auto_partitioner,0> > >(void) __ptr64
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\concrt.h(1135) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: virtual __cdecl Concurrency::details::_MallocaArrayHolder<class Concurrency::task_handle<class Concurrency::_Parallel_chunk_helper<int,unsigned int,class <lambda_687329a97b5be656009fdbcd1d342a2b>,class Concurrency::auto_partitioner,0> > >::~_MallocaArrayHolder<class Concurrency::task_handle<class Concurrency::_Parallel_chunk_helper<int,unsigned int,class <lambda_687329a97b5be656009fdbcd1d342a2b>,class Concurrency::auto_partitioner,0> > >(void) __ptr64
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\concrt.h(1080) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual __cdecl Concurrency::details::_MallocaListHolder<class Concurrency::task_handle<class Concurrency::_Parallel_chunk_helper<int,unsigned int,class <lambda_687329a97b5be656009fdbcd1d342a2b>,class Concurrency::auto_partitioner,0> > >::~_MallocaListHolder<class Concurrency::task_handle<class Concurrency::_Parallel_chunk_helper<int,unsigned int,class <lambda_687329a97b5be656009fdbcd1d342a2b>,class Concurrency::auto_partitioner,0> > >(void) __ptr64
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\concrt.h(1135) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::CIndexBuffer::CIndexList<unsigned int>::clear(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: __cdecl irr::core::array<unsigned int,class irr::core::irrAllocator<unsigned int> >::~array<unsigned int,class irr::core::irrAllocator<unsigned int> >(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: __cdecl irr::core::array<class irr::scene::IVertexBuffer * __ptr64,class irr::core::irrAllocator<class irr::scene::IVertexBuffer * __ptr64> >::~array<class irr::scene::IVertexBuffer * __ptr64,class irr::core::irrAllocator<class irr::scene::IVertexBuffer * __ptr64> >(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::CIndexBuffer::CIndexList<unsigned short>::clear(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: __cdecl irr::core::array<unsigned short,class irr::core::irrAllocator<unsigned short> >::~array<unsigned short,class irr::core::irrAllocator<unsigned short> >(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::CVertexBuffer<struct SPK::IRR::PartiCleVertice>::clear(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: __cdecl irr::core::array<struct SPK::IRR::PartiCleVertice,class irr::core::irrAllocator<struct SPK::IRR::PartiCleVertice> >::~array<struct SPK::IRR::PartiCleVertice,class irr::core::irrAllocator<struct SPK::IRR::PartiCleVertice> >(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::CVertexBuffer<struct SPK::IRR::QuadVertice>::clear(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: __cdecl irr::core::array<struct SPK::IRR::QuadVertice,class irr::core::irrAllocator<struct SPK::IRR::QuadVertice> >::~array<struct SPK::IRR::QuadVertice,class irr::core::irrAllocator<struct SPK::IRR::QuadVertice> >(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: void __cdecl std::_Tree<class std::_Tmap_traits<class SPK::SPKObject * __ptr64,class SPK::SPKObject * __ptr64,struct std::less<class SPK::SPKObject * __ptr64>,class std::allocator<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64> >,0> >::_Erase(struct std::_Tree_node<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64>,void * __ptr64> * __ptr64) __ptr64
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\xtree(2062) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: class std::_Tree_const_iterator<class std::_Tree_val<struct std::_Tree_simple_types<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64> > > > & __ptr64 __cdecl std::_Tree_const_iterator<class std::_Tree_val<struct std::_Tree_simple_types<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64> > > >::operator++(void) __ptr64
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\xtree(614) : info C5002: loop not vectorized due to reason '500'
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\xtree(69) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: void __cdecl irr::core::array<struct SPK::IRR::PartiCleVertice,class irr::core::irrAllocator<struct SPK::IRR::PartiCleVertice> >::reallocate(unsigned int,bool) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(88) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(81) : info C5002: loop not vectorized due to reason '1200'
+         
+         --- Analyzing function: void __cdecl irr::core::array<struct SPK::IRR::QuadVertice,class irr::core::irrAllocator<struct SPK::IRR::QuadVertice> >::reallocate(unsigned int,bool) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(88) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(81) : info C5002: loop not vectorized due to reason '1200'
+         
+         --- Analyzing function: __cdecl irr::video::SMaterial::SMaterial(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\smaterial.h(268) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: __cdecl irr::video::SMaterial::~SMaterial(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\smateriallayer.h(74) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: __cdecl irr::core::list<class irr::scene::ISceneNode * __ptr64>::~list<class irr::scene::ISceneNode * __ptr64>(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrlist.h(189) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::ISceneNode::removeAll(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\iscenenode.h(343) : info C5002: loop not vectorized due to reason '502'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrlist.h(189) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual bool __cdecl irr::scene::ISceneNode::removeChild(class irr::scene::ISceneNode * __ptr64) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\iscenenode.h(322) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: __cdecl irr::core::list<class irr::scene::ISceneNodeAnimator * __ptr64>::~list<class irr::scene::ISceneNodeAnimator * __ptr64>(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrlist.h(189) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::ISceneNode::removeAnimators(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\iscenenode.h(408) : info C5002: loop not vectorized due to reason '502'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrlist.h(189) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::ISceneNode::removeAnimator(class irr::scene::ISceneNodeAnimator * __ptr64) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\iscenenode.h(390) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: void __cdecl irr::core::array<unsigned int,class irr::core::irrAllocator<unsigned int> >::insert(unsigned int const & __ptr64,unsigned int) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(162) : info C5002: loop not vectorized due to reason '1301'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(182) : info C5002: loop not vectorized due to reason '1301'
+         
+         --- Analyzing function: void __cdecl irr::core::array<unsigned short,class irr::core::irrAllocator<unsigned short> >::insert(unsigned short const & __ptr64,unsigned int) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(162) : info C5002: loop not vectorized due to reason '1301'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(182) : info C5002: loop not vectorized due to reason '1301'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::CMeshBuffer<struct SPK::IRR::QuadVertice>::removeVertexBuffer(unsigned int) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(539) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\cmeshbuffer.h(169) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: void __cdecl irr::core::array<class irr::scene::IVertexBuffer * __ptr64,class irr::core::irrAllocator<class irr::scene::IVertexBuffer * __ptr64> >::insert(class irr::scene::IVertexBuffer * __ptr64 const & __ptr64,unsigned int) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(162) : info C5002: loop not vectorized due to reason '1301'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(182) : info C5002: loop not vectorized due to reason '1301'
+         
+         --- Analyzing function: virtual __cdecl irr::scene::CIndexBuffer::CIndexList<unsigned int>::~CIndexList<unsigned int>(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: void __cdecl Concurrency::_Parallel_chunk_helper<int,unsigned int,class <lambda_d285f5384956385b13942cebb36caf96>,class Concurrency::auto_partitioner,0>::operator()(void)const __ptr64
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\ppl.h(2082) : info C5002: loop not vectorized due to reason '502'
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\ppl.h(2207) : info C5002: loop not vectorized due to reason '500'
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\concrt.h(1135) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: virtual __cdecl irr::scene::CIndexBuffer::CIndexList<unsigned short>::~CIndexList<unsigned short>(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::CIndexBuffer::clear(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: void __cdecl Concurrency::_Parallel_chunk_helper<int,unsigned int,class <lambda_687329a97b5be656009fdbcd1d342a2b>,class Concurrency::auto_partitioner,0>::operator()(void)const __ptr64
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\ppl.h(2082) : info C5002: loop not vectorized due to reason '502'
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\ppl.h(2207) : info C5002: loop not vectorized due to reason '500'
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\concrt.h(1135) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: virtual __cdecl irr::scene::CVertexBuffer<struct SPK::IRR::PartiCleVertice>::~CVertexBuffer<struct SPK::IRR::PartiCleVertice>(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual __cdecl irr::scene::CVertexBuffer<struct SPK::IRR::QuadVertice>::~CVertexBuffer<struct SPK::IRR::QuadVertice>(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: class std::_Tree_const_iterator<class std::_Tree_val<struct std::_Tree_simple_types<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64> > > > __cdecl std::_Tree_const_iterator<class std::_Tree_val<struct std::_Tree_simple_types<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64> > > >::operator++(int) __ptr64
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\xtree(614) : info C5002: loop not vectorized due to reason '500'
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\xtree(69) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: void __cdecl std::_Tree<class std::_Tmap_traits<class SPK::SPKObject * __ptr64,class SPK::SPKObject * __ptr64,struct std::less<class SPK::SPKObject * __ptr64>,class std::allocator<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64> >,0> >::clear(void) __ptr64
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\xtree(2062) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual __cdecl irr::scene::IMeshBuffer::~IMeshBuffer(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\imeshbuffer.h(49) : info C5002: loop not vectorized due to reason '502'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual __cdecl SPK::IRR::IRRRenderer::~IRRRenderer(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\rendering\irrlicht\spk_irr_renderer.h(66) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: void __cdecl irr::core::array<struct SPK::IRR::QuadVertice,class irr::core::irrAllocator<struct SPK::IRR::QuadVertice> >::insert(struct SPK::IRR::QuadVertice const & __ptr64,unsigned int) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(162) : info C5002: loop not vectorized due to reason '1301'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(182) : info C5002: loop not vectorized due to reason '1301'
+         
+         --- Analyzing function: void __cdecl irr::core::array<struct SPK::IRR::PartiCleVertice,class irr::core::irrAllocator<struct SPK::IRR::PartiCleVertice> >::insert(struct SPK::IRR::PartiCleVertice const & __ptr64,unsigned int) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(162) : info C5002: loop not vectorized due to reason '1301'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(182) : info C5002: loop not vectorized due to reason '1301'
+         
+         --- Analyzing function: virtual __cdecl irr::scene::ISceneNode::~ISceneNode(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\iscenenode.h(69) : info C5002: loop not vectorized due to reason '502'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrlist.h(189) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrlist.h(189) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: int __cdecl irr::core::array<struct SPK::IRR::QuadVertice,class irr::core::irrAllocator<struct SPK::IRR::QuadVertice> >::linear_reverse_search(struct SPK::IRR::QuadVertice const & __ptr64)const __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\vector3d.h(121) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: int __cdecl irr::core::array<struct SPK::IRR::PartiCleVertice,class irr::core::irrAllocator<struct SPK::IRR::PartiCleVertice> >::linear_reverse_search(struct SPK::IRR::PartiCleVertice const & __ptr64)const __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\scolor.h(360) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: __cdecl irr::scene::CIndexBuffer::CIndexList<unsigned int>::CIndexList<unsigned int>(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(88) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(81) : info C5002: loop not vectorized due to reason '1200'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::ISceneNode::getTransformedBoundingBoxEdges(class irr::core::array<class irr::core::vector3d<float>,class irr::core::irrAllocator<class irr::core::vector3d<float> > > & __ptr64)const __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\iscenenode.h(199) : info C5002: loop not vectorized due to reason '1200'
+         
+         --- Analyzing function: void __cdecl irr::scene::ISceneNode::cloneMembers(class irr::scene::ISceneNode * __ptr64,class irr::scene::ISceneManager * __ptr64) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\iscenenode.h(799) : info C5002: loop not vectorized due to reason '502'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\iscenenode.h(805) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: virtual void * __ptr64 __cdecl irr::scene::CIndexBuffer::CIndexList<unsigned int>::`scalar deleting destructor'(unsigned int) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual void * __ptr64 __cdecl irr::scene::CIndexBuffer::CIndexList<unsigned short>::`scalar deleting destructor'(unsigned int) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrarray.h(206) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual __cdecl irr::scene::CMeshBuffer<struct SPK::IRR::QuadVertice>::~CMeshBuffer<struct SPK::IRR::QuadVertice>(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\cmeshbuffer.h(78) : info C5002: loop not vectorized due to reason '1200'
+         
+         --- Analyzing function: virtual void * __ptr64 __cdecl SPK::IRR::IRRRenderer::`vector deleting destructor'(unsigned int) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\rendering\irrlicht\spk_irr_renderer.h(66) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: virtual void __cdecl SPK::IRR::IRRPointRenderer::computeAABB(class SPK::Vector3D & __ptr64,class SPK::Vector3D & __ptr64,class SPK::Group const & __ptr64,class SPK::DataSet const * __ptr64)const __ptr64
+         d:\users\david\documents\visual studio 2010\projects\outerspace\sparkengine\spark2\src\rendering\irrlicht\spk_irr_pointrenderer.cpp(101) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: virtual void __cdecl SPK::IRR::IRRQuadRenderer::computeAABB(class SPK::Vector3D & __ptr64,class SPK::Vector3D & __ptr64,class SPK::Group const & __ptr64,class SPK::DataSet const * __ptr64)const __ptr64
+         d:\users\david\documents\visual studio 2010\projects\outerspace\sparkengine\spark2\src\rendering\irrlicht\spk_irr_quadrenderer.cpp(254) : info C5002: loop not vectorized due to reason '502'
+         d:\users\david\documents\visual studio 2010\projects\outerspace\sparkengine\spark2\src\rendering\irrlicht\spk_irr_quadrenderer.cpp(262) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: virtual void __cdecl SPK::IRR::IRRLineRenderer::computeAABB(class SPK::Vector3D & __ptr64,class SPK::Vector3D & __ptr64,class SPK::Group const & __ptr64,class SPK::DataSet const * __ptr64)const __ptr64
+         d:\users\david\documents\visual studio 2010\projects\outerspace\sparkengine\spark2\src\rendering\irrlicht\spk_irr_linerenderer.cpp(84) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: virtual void __cdecl SPK::IRR::IRRPointRenderer::render(class SPK::Group const & __ptr64,class SPK::DataSet const * __ptr64,class SPK::RenderBuffer * __ptr64)const __ptr64
+         d:\users\david\documents\visual studio 2010\projects\outerspace\sparkengine\spark2\src\rendering\irrlicht\spk_irr_pointrenderer.cpp(86) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::ISceneNode::addChild(class irr::scene::ISceneNode * __ptr64) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\iscenenode.h(823) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: virtual void __cdecl SPK::IRR::IRRLineRenderer::render(class SPK::Group const & __ptr64,class SPK::DataSet const * __ptr64,class SPK::RenderBuffer * __ptr64)const __ptr64
+         d:\users\david\documents\visual studio 2010\projects\outerspace\sparkengine\spark2\src\rendering\irrlicht\spk_irr_linerenderer.cpp(65) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: class std::_Tree_iterator<class std::_Tree_val<struct std::_Tree_simple_types<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64> > > > __cdecl std::_Tree<class std::_Tmap_traits<class SPK::SPKObject * __ptr64,class SPK::SPKObject * __ptr64,struct std::less<class SPK::SPKObject * __ptr64>,class std::allocator<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64> >,0> >::erase(class std::_Tree_const_iterator<class std::_Tree_val<struct std::_Tree_simple_types<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64> > > >) __ptr64
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\xtree(614) : info C5002: loop not vectorized due to reason '500'
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\xtree(69) : info C5002: loop not vectorized due to reason '500'
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\xtree(614) : info C5002: loop not vectorized due to reason '500'
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\xtree(607) : info C5002: loop not vectorized due to reason '500'
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\xtree(1355) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: __cdecl SPK::IRR::IRRRenderer::IRRRenderer(class irr::IrrlichtDevice * __ptr64,bool) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(375) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(375) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(392) : info C5002: loop not vectorized due to reason '1300'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(392) : info C5002: loop not vectorized due to reason '1300'
+         
+         --- Analyzing function: virtual void * __ptr64 __cdecl SPK::IRR::IRRPointRenderer::`vector deleting destructor'(unsigned int) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\extensions\renderers\spk_pointrenderbehavior.h(50) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: virtual void * __ptr64 __cdecl SPK::IRR::IRRQuadRenderer::`vector deleting destructor'(unsigned int) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\extensions\renderers\spk_oriented3drenderbehavior.h(119) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: virtual void * __ptr64 __cdecl SPK::IRR::IRRLineRenderer::`vector deleting destructor'(unsigned int) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\extensions\renderers\spk_linerenderbehavior.h(39) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::CSPKParticleSystemNode::render(void) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\outerspace\sparkengine\spark2\src\rendering\irrlicht\cspkparticlesystemnode.cpp(121) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::CVertexBuffer<struct SPK::IRR::PartiCleVertice>::fill(unsigned int) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\cvertexbuffer.h(86) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::CVertexBuffer<struct SPK::IRR::QuadVertice>::fill(unsigned int) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\cvertexbuffer.h(86) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::CIndexBuffer::setType(enum irr::video::E_INDEX_TYPE) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\cindexbuffer.h(114) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: class std::_Tree_iterator<class std::_Tree_val<struct std::_Tree_simple_types<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64> > > > __cdecl std::_Tree<class std::_Tmap_traits<class SPK::SPKObject * __ptr64,class SPK::SPKObject * __ptr64,struct std::less<class SPK::SPKObject * __ptr64>,class std::allocator<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64> >,0> >::erase(class std::_Tree_const_iterator<class std::_Tree_val<struct std::_Tree_simple_types<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64> > > >,class std::_Tree_const_iterator<class std::_Tree_val<struct std::_Tree_simple_types<struct std::pair<class SPK::SPKObject * __ptr64 const,class SPK::SPKObject * __ptr64> > > >) __ptr64
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\xtree(614) : info C5002: loop not vectorized due to reason '500'
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\xtree(69) : info C5002: loop not vectorized due to reason '500'
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\xtree(1456) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: virtual void * __ptr64 __cdecl irr::scene::CSPKParticleSystemNode::`vector deleting destructor'(unsigned int) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\sparkengine\spark2\include\core\spk_reference.h(67) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::CMeshBuffer<struct SPK::IRR::QuadVertice>::append(class irr::scene::IVertexBuffer * __ptr64,unsigned int,class irr::scene::IIndexBuffer * __ptr64) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\cmeshbuffer.h(332) : info C5002: loop not vectorized due to reason '1305'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\cmeshbuffer.h(355) : info C5002: loop not vectorized due to reason '1200'
+         
+         --- Analyzing function: class irr::video::SMaterial & __ptr64 __cdecl irr::video::SMaterial::operator=(class irr::video::SMaterial const & __ptr64) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\smaterial.h(298) : info C5002: loop not vectorized due to reason '1200'
+         
+         --- Analyzing function: void __cdecl Concurrency::_Parallel_chunk_impl<class Concurrency::_Parallel_chunk_helper<int,unsigned int,class <lambda_d285f5384956385b13942cebb36caf96>,class Concurrency::auto_partitioner,0>,int,unsigned int,class <lambda_d285f5384956385b13942cebb36caf96>,class Concurrency::auto_partitioner const & __ptr64>(int const & __ptr64,unsigned int,unsigned int const & __ptr64,class <lambda_d285f5384956385b13942cebb36caf96> const & __ptr64,class Concurrency::auto_partitioner const & __ptr64)
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\ppl.h(2398) : info C5002: loop not vectorized due to reason '503'
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\concrt.h(1080) : info C5002: loop not vectorized due to reason '1200'
+         
+         --- Analyzing function: void __cdecl Concurrency::_Parallel_chunk_impl<class Concurrency::_Parallel_chunk_helper<int,unsigned int,class <lambda_687329a97b5be656009fdbcd1d342a2b>,class Concurrency::auto_partitioner,0>,int,unsigned int,class <lambda_687329a97b5be656009fdbcd1d342a2b>,class Concurrency::auto_partitioner const & __ptr64>(int const & __ptr64,unsigned int,unsigned int const & __ptr64,class <lambda_687329a97b5be656009fdbcd1d342a2b> const & __ptr64,class Concurrency::auto_partitioner const & __ptr64)
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\ppl.h(2398) : info C5002: loop not vectorized due to reason '503'
+         c:\program files (x86)\microsoft visual studio 14.0\vc\include\concrt.h(1080) : info C5002: loop not vectorized due to reason '1200'
+         
+         --- Analyzing function: __cdecl SPK::IRR::IRRBuffer::IRRBuffer(class irr::IrrlichtDevice * __ptr64,unsigned __int64,unsigned __int64,unsigned __int64) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(375) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(375) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(375) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(375) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(375) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(375) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(375) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(375) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(375) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(375) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(392) : info C5002: loop not vectorized due to reason '1300'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(392) : info C5002: loop not vectorized due to reason '1300'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(392) : info C5002: loop not vectorized due to reason '1300'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(392) : info C5002: loop not vectorized due to reason '1300'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(392) : info C5002: loop not vectorized due to reason '1300'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(392) : info C5002: loop not vectorized due to reason '1300'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(392) : info C5002: loop not vectorized due to reason '1300'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(392) : info C5002: loop not vectorized due to reason '1300'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(392) : info C5002: loop not vectorized due to reason '1300'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(392) : info C5002: loop not vectorized due to reason '1300'
+         
+         --- Analyzing function: __cdecl irr::video::SMaterial::SMaterial(class irr::video::SMaterial const & __ptr64) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\smaterial.h(273) : info C5002: loop not vectorized due to reason '502'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\smaterial.h(275) : info C5002: loop not vectorized due to reason '1300'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::CMeshBuffer<struct SPK::IRR::QuadVertice>::append(class irr::scene::IMeshBuffer * __ptr64) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\cmeshbuffer.h(376) : info C5002: loop not vectorized due to reason '500'
+         
+         --- Analyzing function: __cdecl SPK::IRR::IRRRenderer::IRRRenderer(class SPK::IRR::IRRRenderer const & __ptr64) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\smaterial.h(273) : info C5002: loop not vectorized due to reason '502'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\smaterial.h(275) : info C5002: loop not vectorized due to reason '1300'
+         
+         --- Analyzing function: virtual void __cdecl irr::scene::ISceneNode::OnAnimate(unsigned int) __ptr64
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\iscenenode.h(115) : info C5002: loop not vectorized due to reason '502'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\iscenenode.h(134) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: virtual class SPK::RenderBuffer * __ptr64 __cdecl SPK::IRR::IRRPointRenderer::attachRenderBuffer(class SPK::Group const & __ptr64)const __ptr64
+         d:\users\david\documents\visual studio 2010\projects\outerspace\sparkengine\spark2\src\rendering\irrlicht\spk_irr_pointrenderer.cpp(73) : info C5002: loop not vectorized due to reason '501'
+         
+         --- Analyzing function: virtual class SPK::RenderBuffer * __ptr64 __cdecl SPK::IRR::IRRLineRenderer::attachRenderBuffer(class SPK::Group const & __ptr64)const __ptr64
+         d:\users\david\documents\visual studio 2010\projects\outerspace\sparkengine\spark2\src\rendering\irrlicht\spk_irr_linerenderer.cpp(51) : info C5002: loop not vectorized due to reason '501'
+         
+         --- Analyzing function: virtual void __cdecl SPK::IRR::IRRQuadRenderer::update(class SPK::Group & __ptr64,class SPK::DataSet * __ptr64)const __ptr64
+         d:\users\david\documents\visual studio 2010\projects\outerspace\sparkengine\spark2\src\rendering\irrlicht\spk_irr_quadrenderer.cpp(164) : info C5002: loop not vectorized due to reason '501'
+         d:\users\david\documents\visual studio 2010\projects\outerspace\sparkengine\spark2\src\rendering\irrlicht\spk_irr_quadrenderer.cpp(173) : info C5002: loop not vectorized due to reason '502'
+         d:\users\david\documents\visual studio 2010\projects\outerspace\sparkengine\spark2\src\rendering\irrlicht\spk_irr_quadrenderer.cpp(200) : info C5002: loop not vectorized due to reason '501'
+         d:\users\david\documents\visual studio 2010\projects\outerspace\sparkengine\spark2\src\rendering\irrlicht\spk_irr_quadrenderer.cpp(209) : info C5002: loop not vectorized due to reason '502'
+         
+         --- Analyzing function: void __cdecl irr::scene::quake3::`dynamic initializer for 'irrEmptyStringc''(void)
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(375) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(392) : info C5002: loop not vectorized due to reason '1300'
+         
+         --- Analyzing function: void __cdecl irr::scene::quake3::`dynamic initializer for 'irrEmptyStringc''(void)
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(375) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(392) : info C5002: loop not vectorized due to reason '1300'
+         
+         --- Analyzing function: void __cdecl irr::scene::quake3::`dynamic initializer for 'irrEmptyStringc''(void)
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(375) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(392) : info C5002: loop not vectorized due to reason '1300'
+         
+         --- Analyzing function: void __cdecl irr::scene::quake3::`dynamic initializer for 'irrEmptyStringc''(void)
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(375) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(392) : info C5002: loop not vectorized due to reason '1300'
+         
+         --- Analyzing function: void __cdecl irr::scene::quake3::`dynamic initializer for 'irrEmptyStringc''(void)
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(375) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(392) : info C5002: loop not vectorized due to reason '1300'
+         
+         --- Analyzing function: void __cdecl irr::scene::quake3::`dynamic initializer for 'irrEmptyStringc''(void)
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(375) : info C5002: loop not vectorized due to reason '500'
+         d:\users\david\documents\visual studio 2010\projects\irrlich trunk fvf\include\irrstring.h(392) : info C5002: loop not vectorized due to reason '1300'
+         Finished generating code
+         SPARK_Irrlicht.vcxproj -> D:\Users\David\Documents\Visual Studio 2010\Projects\OuterSpace\x64\Release\SPARK_IRR.dll
+     1>Done Building Project "D:\Users\David\Documents\Visual Studio 2010\Projects\OuterSpace\sparkengine\spark2\projects\buildx64\engine\irr\SPARK_Irrlicht.vcxproj" (Build target(s)).
+
+Build succeeded.
+
+Time Elapsed 00:00:11.83

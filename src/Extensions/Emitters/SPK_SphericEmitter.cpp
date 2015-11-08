@@ -78,7 +78,10 @@ namespace SPK
 	void SphericEmitter::computeMatrix()
 	{
 		if (!tDirection.normalize())
+		{
 			SPK_LOG_WARNING("SphericEmitter::computeMatrix() - The direction is a null vector");
+			std::cout << this << std::endl;
+		}
 		if ((tDirection.x == 0.0f)&&(tDirection.y == 0.0f))
 		{			
 			matrix[0] = tDirection.z;
