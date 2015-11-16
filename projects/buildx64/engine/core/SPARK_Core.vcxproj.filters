@@ -347,9 +347,6 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <CustomBuild Include="..\..\..\engine\core\CMakeLists.txt" />
-  </ItemGroup>
-  <ItemGroup>
     <Filter Include="Sources\Core">
       <UniqueIdentifier>{3D46B735-82D3-4465-9130-F175A0098CC4}</UniqueIdentifier>
     </Filter>
