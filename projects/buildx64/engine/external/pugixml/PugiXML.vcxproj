@@ -64,7 +64,7 @@
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">PugiXML.dir\Debug\</IntDir>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">pugixml_d</TargetName>
     <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.lib</TargetExt>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">D:\Users\David\Documents\Visual Studio 2010\Projects\sparkengine\spark2\lib\(Windows@Visual Studio 10 Win64)\external\pugixml\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(SolutionDir)sparkengine\spark2\lib\(Windows@Visual Studio 10 Win64)\external\pugixml\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">PugiXML.dir\Release\</IntDir>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">pugixml</TargetName>
     <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.lib</TargetExt>
