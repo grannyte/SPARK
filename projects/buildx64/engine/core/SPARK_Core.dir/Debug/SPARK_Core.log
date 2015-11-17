@@ -1,2 +1,99 @@
-﻿LINK : warning LNK4044: unrecognized option '/machinD:x64'; ignored
-  SPARK_Core.vcxproj -> D:\Users\David\Documents\Visual Studio 2010\Projects\OuterSpace\x64\Debug\SPARK_debug.dll
+﻿La génération a démarré 2015-11-16 3:26:58 PM.
+     1>Projet "C:\Users\michel\Documents\Outerspace\sparkengine\spark2\projects\buildx64\engine\core\SPARK_Core.vcxproj" sur le nœud 5 (Build cible(s)).
+     1>C:\Program Files (x86)\MSBuild\14.0\bin\Microsoft.Common.CurrentVersion.targets(1610,5): warning : The referenced project 'D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/external/pugixml/PugiXML.vcxproj' does not exist.
+     1>C:\Program Files (x86)\MSBuild\14.0\bin\Microsoft.Common.CurrentVersion.targets(1610,5): warning : The referenced project 'D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/ZERO_CHECK.vcxproj' does not exist.
+     1>ClCompile:
+         C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\bin\x86_amd64\CL.exe /c /I"D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include" /I"D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src" /Zi /nologo /W3 /WX- /MP /Od /Ob0 /Oy- /D WIN32 /D _WINDOWS /D _DEBUG /D SPK_CORE_EXPORT /D "CMAKE_INTDIR=\"Debug\"" /D SPARK_Core_EXPORTS /D _WINDLL /D _MBCS /EHsc /RTC1 /MTd /GS /fp:strict /fp:except /Zc:wchar_t /Zc:forScope /Zc:inline /GR /Fo"SPARK_Core.dir\Debug\\" /Fd"D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_debug.pdb" /Gd /TP /errorReport:prompt  /Zm1000 ..\..\..\..\src\Core\IO\SPK_IO_Buffer.cpp ..\..\..\..\src\Core\IO\SPK_IO_Descriptor.cpp ..\..\..\..\src\Core\IO\SPK_IO_Loader.cpp ..\..\..\..\src\Core\IO\SPK_IO_Manager.cpp ..\..\..\..\src\Core\IO\SPK_IO_Saver.cpp ..\..\..\..\src\Core\SPK_DataSet.cpp ..\..\..\..\src\Core\SPK_DEF.cpp ..\..\..\..\src\Core\SPK_Emitter.cpp ..\..\..\..\src\Core\SPK_Group.cpp ..\..\..\..\src\Core\SPK_Logger.cpp ..\..\..\..\src\Core\SPK_Object.cpp ..\..\..\..\src\Core\SPK_Octree.cpp ..\..\..\..\src\Core\SPK_Renderer.cpp ..\..\..\..\src\Core\SPK_System.cpp ..\..\..\..\src\Core\SPK_Transform.cpp ..\..\..\..\src\Core\SPK_Transformable.cpp ..\..\..\..\src\Core\SPK_Zone.cpp ..\..\..\..\src\Core\SPK_ZonedModifier.cpp ..\..\..\..\src\Extensions\Actions\SPK_ActionSet.cpp ..\..\..\..\src\Extensions\Actions\SPK_SpawnParticlesAction.cpp ..\..\..\..\src\Extensions\Emitters\SPK_NormalEmitter.cpp ..\..\..\..\src\Extensions\Emitters\SPK_RandomEmitter.cpp ..\..\..\..\src\Extensions\Emitters\SPK_SphericEmitter.cpp ..\..\..\..\src\Extensions\Emitters\SPK_StraightEmitter.cpp ..\..\..\..\src\Extensions\IOConverters\SPK_IO_SPKLoader.cpp ..\..\..\..\src\Extensions\IOConverters\SPK_IO_SPKSaver.cpp ..\..\..\..\src\Extensions\IOConverters\SPK_IO_XMLLoader.cpp ..\..\..\..\src\Extensions\IOConverters\SPK_IO_XMLSaver.cpp ..\..\..\..\src\Extensions\Modifiers\SPK_BasicModifiers.cpp ..\..\..\..\src\Extensions\Modifiers\SPK_Collider.cpp ..\..\..\..\src\Extensions\Modifiers\SPK_EmitterAttacher.cpp ..\..\..\..\src\Extensions\Modifiers\SPK_LinearForce.cpp ..\..\..\..\src\Extensions\Modifiers\SPK_Obstacle.cpp ..\..\..\..\src\Extensions\Modifiers\SPK_PointMass.cpp ..\..\..\..\src\Extensions\Modifiers\SPK_RandomForce.cpp ..\..\..\..\src\Extensions\Modifiers\SPK_Rotator.cpp ..\..\..\..\src\Extensions\Modifiers\SPK_Vortex.cpp ..\..\..\..\src\Extensions\Renderers\SPK_Oriented3DRenderBehavior.cpp ..\..\..\..\src\Extensions\Renderers\SPK_QuadRenderBehavior.cpp ..\..\..\..\src\Extensions\Zones\SPK_Box.cpp ..\..\..\..\src\Extensions\Zones\SPK_Cylinder.cpp ..\..\..\..\src\Extensions\Zones\SPK_Plane.cpp ..\..\..\..\src\Extensions\Zones\SPK_Ring.cpp ..\..\..\..\src\Extensions\Zones\SPK_Sphere.cpp
+         SPK_IO_Buffer.cpp
+         SPK_IO_Descriptor.cpp
+         SPK_IO_Loader.cpp
+         SPK_IO_Manager.cpp
+     1>..\..\..\..\src\Core\IO\SPK_IO_Descriptor.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+     1>..\..\..\..\src\Core\IO\SPK_IO_Manager.cpp(23): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK.h' : No such file or directory
+         SPK_IO_Saver.cpp
+         SPK_DataSet.cpp
+     1>..\..\..\..\src\Core\SPK_DataSet.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_DEF.cpp
+     1>..\..\..\..\src\Core\SPK_DEF.cpp(25): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK.h' : No such file or directory
+         SPK_Emitter.cpp
+     1>..\..\..\..\src\Core\SPK_Emitter.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_Group.cpp
+     1>..\..\..\..\src\Core\IO\SPK_IO_Loader.cpp(26): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_Logger.cpp
+     1>..\..\..\..\src\Core\IO\SPK_IO_Buffer.cpp(23): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_Object.cpp
+     1>..\..\..\..\src\Core\SPK_Group.cpp(25): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_Octree.cpp
+     1>..\..\..\..\src\Core\IO\SPK_IO_Saver.cpp(26): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+     1>..\..\..\..\src\Core\SPK_Object.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_Renderer.cpp
+         SPK_System.cpp
+     1>..\..\..\..\src\Core\SPK_Logger.cpp(25): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_Transform.cpp
+     1>..\..\..\..\src\Core\SPK_Renderer.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_Transformable.cpp
+     1>..\..\..\..\src\Core\SPK_Transform.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_Zone.cpp
+     1>..\..\..\..\src\Core\SPK_Octree.cpp(25): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_ZonedModifier.cpp
+     1>..\..\..\..\src\Core\SPK_System.cpp(25): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+     1>..\..\..\..\src\Core\SPK_Transformable.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_ActionSet.cpp
+     1>..\..\..\..\src\Core\SPK_Zone.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_SpawnParticlesAction.cpp
+     1>..\..\..\..\src\Core\SPK_ZonedModifier.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_NormalEmitter.cpp
+         SPK_RandomEmitter.cpp
+     1>..\..\..\..\src\Extensions\Actions\SPK_ActionSet.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+     1>..\..\..\..\src\Extensions\Actions\SPK_SpawnParticlesAction.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+     1>..\..\..\..\src\Extensions\Emitters\SPK_NormalEmitter.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_SphericEmitter.cpp
+         SPK_StraightEmitter.cpp
+         SPK_IO_SPKLoader.cpp
+     1>..\..\..\..\src\Extensions\Emitters\SPK_SphericEmitter.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_IO_SPKSaver.cpp
+     1>..\..\..\..\src\Extensions\Emitters\SPK_StraightEmitter.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+     1>..\..\..\..\src\Extensions\Emitters\SPK_RandomEmitter.cpp(24): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_IO_XMLLoader.cpp
+         SPK_IO_XMLSaver.cpp
+     1>..\..\..\..\src\Extensions\IOConverters\SPK_IO_SPKLoader.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_BasicModifiers.cpp
+     1>..\..\..\..\src\Extensions\IOConverters\SPK_IO_SPKSaver.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_Collider.cpp
+     1>..\..\..\..\src\Extensions\IOConverters\SPK_IO_XMLSaver.cpp(28): fatal error C1083: Impossible d'ouvrir le fichier include : 'pugixml.hpp' : No such file or directory
+     1>..\..\..\..\src\Extensions\IOConverters\SPK_IO_XMLLoader.cpp(26): fatal error C1083: Impossible d'ouvrir le fichier include : 'pugixml.hpp' : No such file or directory
+         SPK_EmitterAttacher.cpp
+         SPK_LinearForce.cpp
+     1>..\..\..\..\src\Extensions\Modifiers\SPK_EmitterAttacher.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+     1>..\..\..\..\src\Extensions\Modifiers\SPK_LinearForce.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_Obstacle.cpp
+         SPK_PointMass.cpp
+     1>..\..\..\..\src\Extensions\Modifiers\SPK_Collider.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+     1>..\..\..\..\src\Extensions\Modifiers\SPK_Obstacle.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+     1>..\..\..\..\src\Extensions\Modifiers\SPK_PointMass.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_RandomForce.cpp
+         SPK_Rotator.cpp
+         SPK_Vortex.cpp
+     1>..\..\..\..\src\Extensions\Modifiers\SPK_RandomForce.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_Oriented3DRenderBehavior.cpp
+     1>..\..\..\..\src\Extensions\Modifiers\SPK_Vortex.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_QuadRenderBehavior.cpp
+     1>..\..\..\..\src\Extensions\Modifiers\SPK_Rotator.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+     1>..\..\..\..\src\Extensions\Renderers\SPK_Oriented3DRenderBehavior.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_Box.cpp
+     1>..\..\..\..\src\Extensions\Renderers\SPK_QuadRenderBehavior.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_Cylinder.cpp
+         SPK_Plane.cpp
+     1>..\..\..\..\src\Extensions\Modifiers\SPK_BasicModifiers.cpp(24): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+     1>..\..\..\..\src\Extensions\Zones\SPK_Plane.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+         SPK_Ring.cpp
+         SPK_Sphere.cpp
+     1>..\..\..\..\src\Extensions\Zones\SPK_Cylinder.cpp(22): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+     1>..\..\..\..\src\Extensions\Zones\SPK_Box.cpp(24): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+     1>..\..\..\..\src\Extensions\Zones\SPK_Sphere.cpp(24): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+     1>..\..\..\..\src\Extensions\Zones\SPK_Ring.cpp(24): fatal error C1083: Impossible d'ouvrir le fichier include : 'SPARK_Core.h' : No such file or directory
+     1>Génération du projet "C:\Users\michel\Documents\Outerspace\sparkengine\spark2\projects\buildx64\engine\core\SPARK_Core.vcxproj" terminée (Build cible(s)) -- ÉCHEC.
+
+ÉCHEC de la build.
+
+Temps écoulé 00:00:06.82
