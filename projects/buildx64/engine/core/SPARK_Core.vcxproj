@@ -426,9 +426,6 @@
     <ProjectReference Include="$(SolutionDir)sparkengine/spark2/projects/buildx64/engine/external/pugixml/PugiXML.vcxproj">
       <Project>8DAB9B12-030A-4FCE-A2E2-25B93B32C2E7</Project>
     </ProjectReference>
-    <ProjectReference Include="$(SolutionDir)sparkengine/spark2/projects/buildx64/engine/ZERO_CHECK.vcxproj">
-      <Project>2ABE9F5B-4A73-4841-A7F6-49E5CDEB2CE7</Project>
-    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
