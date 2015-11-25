@@ -94,7 +94,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
       <AdditionalOptions> /Zm1000 %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <CompileAs>CompileAsCpp</CompileAs>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
@@ -108,7 +108,7 @@
       <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;SPK_IRR_EXPORT;SPK_CORE_IMPORT;CMAKE_INTDIR="Debug";SPARK_Irrlicht_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AssemblerListingLocation>Debug</AssemblerListingLocation>
       <ObjectFileName>$(IntDir)</ObjectFileName>
-      <ProgramDataBaseFileName>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_IRR_debug.pdb</ProgramDataBaseFileName>
+      <ProgramDataBaseFileName>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_IRR_debug.pdb</ProgramDataBaseFileName>
       <FloatingPointModel>Strict</FloatingPointModel>
       <IntrinsicFunctions>false</IntrinsicFunctions>
       <EnableEnhancedInstructionSet>NotSet</EnableEnhancedInstructionSet>
@@ -119,10 +119,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;SPK_IRR_EXPORT;SPK_CORE_IMPORT;CMAKE_INTDIR=\"Debug\";SPARK_Irrlicht_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -132,10 +132,10 @@
     <Link>
       <AdditionalOptions> /machinD:x64 /debug %(AdditionalOptions)</AdditionalOptions>
       <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;SPARK_debug.lib;Irrlicht.lib</AdditionalDependencies>
-      <AdditionalLibraryDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic;$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <ImportLibrary>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_IRR_debug.lib</ImportLibrary>
-      <ProgramDataBaseFile>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_IRR_debug.pdb</ProgramDataBaseFile>
+      <ImportLibrary>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_IRR_debug.lib</ImportLibrary>
+      <ProgramDataBaseFile>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_IRR_debug.pdb</ProgramDataBaseFile>
       <StackReserveSize>10000000</StackReserveSize>
       <SubSystem>Console</SubSystem>
       <Version>
@@ -185,10 +185,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_IRR_EXPORT;SPK_CORE_IMPORT;CMAKE_INTDIR=\"Release\";SPARK_Irrlicht_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -220,7 +220,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
     <ClCompile>
       <AdditionalOptions> /Zm1000 %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <CompileAs>CompileAsCpp</CompileAs>
       <ExceptionHandling>Sync</ExceptionHandling>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
@@ -234,14 +234,14 @@
       <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_IRR_EXPORT;SPK_CORE_IMPORT;CMAKE_INTDIR="MinSizeRel";SPARK_Irrlicht_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AssemblerListingLocation>MinSizeRel</AssemblerListingLocation>
       <ObjectFileName>$(IntDir)</ObjectFileName>
-      <ProgramDataBaseFileName>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/MinSizeRel/SPARK_IRR.pdb</ProgramDataBaseFileName>
+      <ProgramDataBaseFileName>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/MinSizeRel/SPARK_IRR.pdb</ProgramDataBaseFileName>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_IRR_EXPORT;SPK_CORE_IMPORT;CMAKE_INTDIR=\"MinSizeRel\";SPARK_Irrlicht_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -251,10 +251,10 @@
     <Link>
       <AdditionalOptions> /machinD:x64 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
-      <AdditionalLibraryDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic;$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>false</GenerateDebugInformation>
-      <ImportLibrary>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/MinSizeRel/SPARK_IRR.lib</ImportLibrary>
-      <ProgramDataBaseFile>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/MinSizeRel/SPARK_IRR.pdb</ProgramDataBaseFile>
+      <ImportLibrary>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/MinSizeRel/SPARK_IRR.lib</ImportLibrary>
+      <ProgramDataBaseFile>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/MinSizeRel/SPARK_IRR.pdb</ProgramDataBaseFile>
       <StackReserveSize>10000000</StackReserveSize>
       <SubSystem>Console</SubSystem>
       <Version>
@@ -267,7 +267,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
     <ClCompile>
       <AdditionalOptions> /Zm1000 %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <CompileAs>CompileAsCpp</CompileAs>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <ExceptionHandling>Sync</ExceptionHandling>
@@ -280,14 +280,14 @@
       <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_IRR_EXPORT;SPK_CORE_IMPORT;CMAKE_INTDIR="RelWithDebInfo";SPARK_Irrlicht_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AssemblerListingLocation>RelWithDebInfo</AssemblerListingLocation>
       <ObjectFileName>$(IntDir)</ObjectFileName>
-      <ProgramDataBaseFileName>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/RelWithDebInfo/SPARK_IRR.pdb</ProgramDataBaseFileName>
+      <ProgramDataBaseFileName>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/RelWithDebInfo/SPARK_IRR.pdb</ProgramDataBaseFileName>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_IRR_EXPORT;SPK_CORE_IMPORT;CMAKE_INTDIR=\"RelWithDebInfo\";SPARK_Irrlicht_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -297,10 +297,10 @@
     <Link>
       <AdditionalOptions> /machinD:x64 /debug %(AdditionalOptions)</AdditionalOptions>
       <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
-      <AdditionalLibraryDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic;$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <ImportLibrary>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/RelWithDebInfo/SPARK_IRR.lib</ImportLibrary>
-      <ProgramDataBaseFile>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/RelWithDebInfo/SPARK_IRR.pdb</ProgramDataBaseFile>
+      <ImportLibrary>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/RelWithDebInfo/SPARK_IRR.lib</ImportLibrary>
+      <ProgramDataBaseFile>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/RelWithDebInfo/SPARK_IRR.pdb</ProgramDataBaseFile>
       <StackReserveSize>10000000</StackReserveSize>
       <SubSystem>Console</SubSystem>
       <Version>
@@ -328,10 +328,10 @@
     <ClCompile Include="..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/core/SPARK_Core.vcxproj">
+    <ProjectReference Include="$(SolutionDir)sparkengine/spark2/projects/buildx64/engine/core/SPARK_Core.vcxproj">
       <Project>7A301D7E-64F1-464D-BE88-6147C0645332</Project>
     </ProjectReference>
-    <ProjectReference Include="D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/ZERO_CHECK.vcxproj">
+    <ProjectReference Include="$(SolutionDir)sparkengine/spark2/projects/buildx64/engine/ZERO_CHECK.vcxproj">
       <Project>2ABE9F5B-4A73-4841-A7F6-49E5CDEB2CE7</Project>
     </ProjectReference>
   </ItemGroup>
