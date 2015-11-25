@@ -331,9 +331,6 @@
     <ProjectReference Include="$(SolutionDir)sparkengine/spark2/projects/buildx64/engine/core/SPARK_Core.vcxproj">
       <Project>7A301D7E-64F1-464D-BE88-6147C0645332</Project>
     </ProjectReference>
-    <ProjectReference Include="$(SolutionDir)sparkengine/spark2/projects/buildx64/engine/ZERO_CHECK.vcxproj">
-      <Project>2ABE9F5B-4A73-4841-A7F6-49E5CDEB2CE7</Project>
-    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
