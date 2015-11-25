@@ -198,7 +198,7 @@
     <Link>
       <AdditionalOptions> /machine:x64 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;SPARK.lib;Irrlicht.lib</AdditionalDependencies>
-      <AdditionalLibraryDirectories>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/$(Configuration);D:\Users\David\Documents\Visual Studio 2010\Projects\Irrlich trunk FVF\lib\Win64-visualStudio;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic;$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/$(Configuration);$(SolutionDir)Irrlich trunk FVF\lib\Win64-visualStudio;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>Debug</GenerateDebugInformation>
       <ImportLibrary>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_IRR.lib</ImportLibrary>
       <ProgramDataBaseFile>$(OutDir)$(TargetName).pdb</ProgramDataBaseFile>
