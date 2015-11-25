@@ -88,7 +88,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
       <AdditionalOptions> /Zm1000 %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;$(SolutionDir)sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <CompileAs>CompileAsCpp</CompileAs>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
@@ -103,7 +103,7 @@
       <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;SPK_CORE_EXPORT;CMAKE_INTDIR="Debug";SPARK_Core_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AssemblerListingLocation>Debug</AssemblerListingLocation>
       <ObjectFileName>$(IntDir)</ObjectFileName>
-      <ProgramDataBaseFileName>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_debug.pdb</ProgramDataBaseFileName>
+      <ProgramDataBaseFileName>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_debug.pdb</ProgramDataBaseFileName>
       <IntrinsicFunctions>false</IntrinsicFunctions>
       <EnableEnhancedInstructionSet>NotSet</EnableEnhancedInstructionSet>
       <FloatingPointExceptions>true</FloatingPointExceptions>
@@ -113,10 +113,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;SPK_CORE_EXPORT;CMAKE_INTDIR=\"Debug\";SPARK_Core_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;$(SolutionDir)sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;$(SolutionDir)sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -126,10 +126,10 @@
     <Link>
       <AdditionalOptions> /machinD:x64 /debug %(AdditionalOptions)</AdditionalOptions>
       <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;pugixml_d.lib</AdditionalDependencies>
-      <AdditionalLibraryDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/pugixml;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/pugixml/$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/pugixml;$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/pugixml/$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <ImportLibrary>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_debug.lib</ImportLibrary>
-      <ProgramDataBaseFile>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_debug.pdb</ProgramDataBaseFile>
+      <ImportLibrary>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_debug.lib</ImportLibrary>
+      <ProgramDataBaseFile>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_debug.pdb</ProgramDataBaseFile>
       <StackReserveSize>10000000</StackReserveSize>
       <SubSystem>Console</SubSystem>
       <Version>
@@ -179,10 +179,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_CORE_EXPORT;CMAKE_INTDIR=\"Release\";SPARK_Core_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;$(SolutionDir)sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;$(SolutionDir)sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -214,7 +214,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
     <ClCompile>
       <AdditionalOptions> /Zm1000 %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;$(SolutionDir)sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <CompileAs>CompileAsCpp</CompileAs>
       <ExceptionHandling>Sync</ExceptionHandling>
       <FloatingPointModel>Fast</FloatingPointModel>
@@ -229,14 +229,14 @@
       <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_CORE_EXPORT;CMAKE_INTDIR="MinSizeRel";SPARK_Core_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AssemblerListingLocation>MinSizeRel</AssemblerListingLocation>
       <ObjectFileName>$(IntDir)</ObjectFileName>
-      <ProgramDataBaseFileName>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/MinSizeRel/SPARK.pdb</ProgramDataBaseFileName>
+      <ProgramDataBaseFileName>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/MinSizeRel/SPARK.pdb</ProgramDataBaseFileName>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_CORE_EXPORT;CMAKE_INTDIR=\"MinSizeRel\";SPARK_Core_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;$(SolutionDir)sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;$(SolutionDir)sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -246,10 +246,10 @@
     <Link>
       <AdditionalOptions> /machinD:x64 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;pugixml.lib</AdditionalDependencies>
-      <AdditionalLibraryDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/pugixml;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/pugixml/$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/pugixml;$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/pugixml/$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>false</GenerateDebugInformation>
-      <ImportLibrary>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/MinSizeRel/SPARK.lib</ImportLibrary>
-      <ProgramDataBaseFile>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/MinSizeRel/SPARK.pdb</ProgramDataBaseFile>
+      <ImportLibrary>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/MinSizeRel/SPARK.lib</ImportLibrary>
+      <ProgramDataBaseFile>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/MinSizeRel/SPARK.pdb</ProgramDataBaseFile>
       <StackReserveSize>10000000</StackReserveSize>
       <SubSystem>Console</SubSystem>
       <Version>
@@ -262,7 +262,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
     <ClCompile>
       <AdditionalOptions> /Zm1000 %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;$(SolutionDir)sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <CompileAs>CompileAsCpp</CompileAs>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <ExceptionHandling>Sync</ExceptionHandling>
@@ -276,14 +276,14 @@
       <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_CORE_EXPORT;CMAKE_INTDIR="RelWithDebInfo";SPARK_Core_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AssemblerListingLocation>RelWithDebInfo</AssemblerListingLocation>
       <ObjectFileName>$(IntDir)</ObjectFileName>
-      <ProgramDataBaseFileName>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/RelWithDebInfo/SPARK.pdb</ProgramDataBaseFileName>
+      <ProgramDataBaseFileName>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/RelWithDebInfo/SPARK.pdb</ProgramDataBaseFileName>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_CORE_EXPORT;CMAKE_INTDIR=\"RelWithDebInfo\";SPARK_Core_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;$(SolutionDir)sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/include;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;$(SolutionDir)sparkengine/spark2/external/pugixml/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -293,10 +293,10 @@
     <Link>
       <AdditionalOptions> /machinD:x64 /debug %(AdditionalOptions)</AdditionalOptions>
       <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;pugixml.lib</AdditionalDependencies>
-      <AdditionalLibraryDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/pugixml;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/pugixml/$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/pugixml;$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/pugixml/$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <ImportLibrary>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/RelWithDebInfo/SPARK.lib</ImportLibrary>
-      <ProgramDataBaseFile>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/RelWithDebInfo/SPARK.pdb</ProgramDataBaseFile>
+      <ImportLibrary>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/RelWithDebInfo/SPARK.lib</ImportLibrary>
+      <ProgramDataBaseFile>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/RelWithDebInfo/SPARK.pdb</ProgramDataBaseFile>
       <StackReserveSize>10000000</StackReserveSize>
       <SubSystem>Console</SubSystem>
       <Version>
@@ -423,10 +423,10 @@
     <ClCompile Include="..\..\..\..\src\Extensions\Zones\SPK_Sphere.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/external/pugixml/PugiXML.vcxproj">
+    <ProjectReference Include="$(SolutionDir)sparkengine/spark2/projects/buildx64/engine/external/pugixml/PugiXML.vcxproj">
       <Project>8DAB9B12-030A-4FCE-A2E2-25B93B32C2E7</Project>
     </ProjectReference>
-    <ProjectReference Include="D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/projects/buildx64/engine/ZERO_CHECK.vcxproj">
+    <ProjectReference Include="$(SolutionDir)sparkengine/spark2/projects/buildx64/engine/ZERO_CHECK.vcxproj">
       <Project>2ABE9F5B-4A73-4841-A7F6-49E5CDEB2CE7</Project>
     </ProjectReference>
   </ItemGroup>
