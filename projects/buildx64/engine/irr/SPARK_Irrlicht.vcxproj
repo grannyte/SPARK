@@ -150,8 +150,8 @@
     <LibraryPath Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)Irrlich trunk FVF\lib\Win32-VisualStudio;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);$(SolutionDir)Irrlich trunk FVF\include;</IncludePath>
-    <LibraryPath>$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64);$(SolutionDir)Irrlich trunk FVF\lib\Win64-visualStudio</LibraryPath>
+    <IncludePath>$(VC_IncludePath);$(SolutionDir)Irrlich trunk FVF\include;$(SolutionDir)sparkengine\spark2\include\Core;$(IncludePath)</IncludePath>
+    <LibraryPath>$(VC_LibraryPath_x64);$(SolutionDir)Irrlich trunk FVF\lib\Win64-VisualStudio;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <IncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);$(SolutionDir)Irrlich trunk FVF\include;</IncludePath>
