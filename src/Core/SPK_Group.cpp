@@ -176,7 +176,7 @@ namespace SPK
 		size_t nbBorn = nbAutoBorn + nbManualBorn;
 
 		// Updates the position of particles function of their velocity
-		if (nbAutoBorn + nbManualBorn > 0 || !still)
+		if (((nbAutoBorn + nbManualBorn) > 0) || !still)
 		{
 
 
