@@ -141,7 +141,7 @@ namespace IRR
 		if (globalOrientation)
 		{
 			computeGlobalOrientation3D(group);
-			if (group.getNbParticles() > 10000)
+			if (group.getNbParticles() > 1000)
 			{
 				Concurrency::parallel_for(0, (int)group.getNbParticles(), [&](int i)
 				{
@@ -157,17 +157,6 @@ namespace IRR
 					}
 				});
 			}
-			else if (group.getNbParticles() > 1000)
-			{
-
-#pragma omp parallel for 
-				for (int i = 0; i < (int)group.getNbParticles(); i++)
-				{
-
-					SPK::Particle lpart = group.getParticle(i);
-					(this->*renderParticle)(lpart, buffer, i, 0);
-				}
-			}
 			else
 			{
 				for (ConstGroupIterator particleIt(group); !particleIt.end(); ++particleIt)
@@ -180,7 +169,7 @@ namespace IRR
 		}
 		else
 		{
-			if (group.getNbParticles() > 10000)
+			if (group.getNbParticles() > 1000)
 			{
 
 				Concurrency::parallel_for(0, (int)group.getNbParticles(), [&](int i)
@@ -193,16 +182,6 @@ namespace IRR
 
 
 
-			}
-			else if (group.getNbParticles() > 1000)
-			{
-#pragma omp parallel for 
-				for (int i = 0; i < (int)group.getNbParticles(); i++)
-				{
-
-					SPK::Particle lpart = group.getParticle(i);
-					(this->*renderParticle)(lpart, buffer, i, 1);
-				}
 			}
 			else
 			{
@@ -217,7 +196,7 @@ namespace IRR
 
 		irr::scene::IMeshBuffer* mb = &buffer.getMeshBuffer();
 		mb->getVertexBuffer(1)->setDirty();
-		irr::video::IHardwareBuffer* hwBuff = (mb->getVertexBuffer(1)->getHardwareBuffer());
+		/*irr::video::IHardwareBuffer* hwBuff = (mb->getVertexBuffer(1)->getHardwareBuffer());
 
 		if (!hwBuff && mb->getVertexBuffer(1)->getVertexCount() > 0)
 		{
@@ -228,7 +207,7 @@ namespace IRR
 		{
 			if (hwBuff->isRequiredUpdate())
 				hwBuff->update(mb->getVertexBuffer(1)->getHardwareMappingHint(), mb->getVertexBuffer(1)->getVertexCount() * mb->getVertexBuffer(1)->getVertexSize(), mb->getVertexBuffer(1)->getVertices());
-		}
+		}*/
 	}
 	void IRRQuadRenderer::render(const Group& group,const DataSet* dataSet,RenderBuffer* renderBuffer) const
 	{

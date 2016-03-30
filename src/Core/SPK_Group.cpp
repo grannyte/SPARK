@@ -178,6 +178,7 @@ namespace SPK
 		// Updates the position of particles function of their velocity
 		if (((nbAutoBorn + nbManualBorn) > 0) || !still)
 		{
+			//std::cout << "nbBorn : " << nbBorn << " still : " << still << std::endl;
 
 
 
@@ -185,12 +186,12 @@ namespace SPK
 			{
 
 				// Create C++ AMP objects.
-				concurrency::array_view<float, 1> age(particleData.nbParticles, particleData.ages);
-				concurrency::array_view<SPK::Vector3D, 1> oldPositions(particleData.nbParticles, particleData.oldPositions);
-				concurrency::array_view<SPK::Vector3D, 1> positions(particleData.nbParticles, particleData.positions);
-				concurrency::array_view<SPK::Vector3D, 1> velocities(particleData.nbParticles, particleData.velocities);
-				concurrency::array_view<float, 1> energies(particleData.nbParticles, particleData.energies);
-				concurrency::array_view<float, 1> lifeTimes(particleData.nbParticles, particleData.lifeTimes);
+				concurrency::array_view<float, 1> age(getNbParticles(), particleData.ages);
+				concurrency::array_view<SPK::Vector3D, 1> oldPositions(getNbParticles(), particleData.oldPositions);
+				concurrency::array_view<SPK::Vector3D, 1> positions(getNbParticles(), particleData.positions);
+				concurrency::array_view<SPK::Vector3D, 1> velocities(getNbParticles(), particleData.velocities);
+				concurrency::array_view<float, 1> energies(getNbParticles(), particleData.energies);
+				concurrency::array_view<float, 1> lifeTimes(getNbParticles(), particleData.lifeTimes);
 				double ddeltatime = deltaTime;
 				bool imo = immortal;
 				float fdeltatime = deltaTime;
@@ -211,9 +212,9 @@ namespace SPK
 						energies[idx] = 1.0f - age[idx] / lifeTimes[idx];
 				});
 			}
-			if (getNbParticles() > 10000)
+			if (getNbParticles() > 1000)
 			{
-				Concurrency::parallel_for(0, (int)particleData.nbParticles, [&](int i){
+				Concurrency::parallel_for((size_t)0, getNbParticles(), [&](size_t i){
 					// Updates the age of the particles function of the delta time
 					particleData.ages[i] += deltaTime;
 					particleData.oldPositions[i] = particleData.positions[i];
@@ -224,24 +225,10 @@ namespace SPK
 						particleData.energies[i] = 1.0f - particleData.ages[i] / particleData.lifeTimes[i];
 				});
 			}
-			else if (getNbParticles() > 1000)
-			{
-#pragma omp parallel for 
-				for (int i = 0; i < particleData.nbParticles; ++i)
-				{
-					// Updates the age of the particles function of the delta time
-					particleData.ages[i] += deltaTime;
-					particleData.oldPositions[i] = particleData.positions[i];
-					particleData.positions[i] += particleData.velocities[i] * deltaTime;
-					// Computes the energy of the particles (if they are not immortal)
-					if (!immortal)
-						particleData.energies[i] = 1.0f - particleData.ages[i] / particleData.lifeTimes[i];
-				}
-			}
 			else
 			{
 
-				for (int i = 0; i < particleData.nbParticles; ++i)
+				for (size_t i = 0; i < getNbParticles(); ++i)
 				{
 					// Updates the age of the particles function of the delta time
 					particleData.ages[i] += deltaTime;
@@ -273,7 +260,7 @@ namespace SPK
 
 
 			// Checks dead particles and reinits or swaps
-			for (size_t i = 0; i < particleData.nbParticles; ++i)
+			for (size_t i = 0; i < getNbParticles(); ++i)
 				if (particleData.energies[i] <= 0.0f)
 				{
 					// Death action

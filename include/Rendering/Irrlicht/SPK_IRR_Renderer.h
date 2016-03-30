@@ -34,11 +34,17 @@ namespace IRR
 {
 
 
+	SPK_IRR_PREFIX void  GenerateShader(irr::IrrlichtDevice * device);
 
-	struct ShaderCB : public irr::video::IShaderConstantSetCallBack
+	struct SPK_IRR_PREFIX ShaderCB : public irr::video::IShaderConstantSetCallBack
 	{
 		irr::scene::ISceneManager* currsmgr;
-		ShaderCB(irr::video::E_DRIVER_TYPE currentdriver, irr::scene::ISceneManager* smgr);
+		ShaderCB(irr::video::E_DRIVER_TYPE currentdriver, irr::scene::ISceneManager* smgr) :pos(0, 0, 0)
+		{
+			Currentdriver = currentdriver;
+			currsmgr = smgr;
+
+		}
 		void OnSetConstants(irr::video::IMaterialRendererServices* services,
 			irr::s32 userData);
 		irr::video::E_DRIVER_TYPE Currentdriver;
@@ -136,6 +142,7 @@ namespace IRR
 		irr::IrrlichtDevice* device;	// the device
 
 		IRRRenderer(irr::IrrlichtDevice* device = NULL,bool NEEDS_DATASET = false);
+
 
 	private :
 

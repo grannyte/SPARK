@@ -21,6 +21,7 @@
 // 3. This notice may not be removed or altered from any source distribution.	//
 //////////////////////////////////////////////////////////////////////////////////
 
+#include <Windows.h>
 #include <SPARK_Core.h>
 #include "Rendering/Irrlicht/CSPKParticleSystemNode.h"
 #include "Rendering\Irrlicht\SPK_IRR_Renderer.h"
@@ -43,10 +44,13 @@ namespace scene
 			lastUpdatedTime(0)
 	{
 		gated = true;
+		pid = GetCurrentThreadId();
 		SPKSystem->enableAABBComputation(true); // as culling is enabled by default in Irrlicht
 
 		if (parent != NULL && !SPKSystem->isInitialized())
 			SPK_LOG_WARNING("CSPKParticleSystemNode(ISceneNode*,ISceneManager*,bool,bool,s32) - A uninitialized system should have a NULL parent");
+
+		gated = false;
 	}
 
 	CSPKParticleSystemNode::CSPKParticleSystemNode(
@@ -63,6 +67,7 @@ namespace scene
 			lastUpdatedTime(0)
 	{
 		gated = true;
+		pid = GetCurrentThreadId();
 		if (SPKSystem == NULL)
 		{
 			SPK_LOG_ERROR("CSPKParticleSystemNode(const Ref<System>&,ISceneNode*,ISceneManager*,bool,s32) - The underlying system must not be NULL");
@@ -71,6 +76,7 @@ namespace scene
 		{
 			SPK_LOG_WARNING("CSPKParticleSystemNode(const Ref<System>&,ISceneNode*,ISceneManager*,bool,s32) - A uninitialized system should have a NULL parent");
 		}
+		gated = false;
 	}
 
 	CSPKParticleSystemNode::CSPKParticleSystemNode(
@@ -83,6 +89,8 @@ namespace scene
 			alive(system.alive),
 			lastUpdatedTime(0)
 	{
+		gated = true;
+		pid = GetCurrentThreadId();
 		SPKSystem = SPK::SPKObject::copy(system.SPKSystem);
 
 		if (newParent == NULL)
@@ -96,6 +104,7 @@ namespace scene
 			SPK_LOG_WARNING("CSPKParticleSystemNode(const CSPKParticleSystemNode&,ISceneNode*,ISceneManager*) - A uninitialized system should have a NULL parent");
 		
 		cloneMembers(const_cast<CSPKParticleSystemNode*>(&system),newManager);
+		gated = false;
 	}
 
 	CSPKParticleSystemNode* CSPKParticleSystemNode::clone(ISceneNode* newParent,ISceneManager* newManager)
@@ -132,7 +141,9 @@ namespace scene
 
 	void CSPKParticleSystemNode::OnAnimate(u32 timeMs)
 	{
+		while (gated == true);
 		gated = true;
+		pid = GetCurrentThreadId();
 		ISceneNode::OnAnimate(timeMs);
 
 		if (lastUpdatedTime == 0)

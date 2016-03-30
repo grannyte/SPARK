@@ -153,9 +153,10 @@ namespace scene
 
 		/** @brief Updates the absolute transformation of this Irrlicht Node */
 		virtual void updateAbsolutePosition();
+		std::atomic<bool> gated;
 	
 	private :
-		std::atomic<bool> gated;
+		unsigned long pid;
 		bool onlyWhenVisible;
 
 		const bool worldTransformed;
