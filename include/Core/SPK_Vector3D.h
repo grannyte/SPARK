@@ -749,22 +749,18 @@ namespace SPK
 
 	inline void Vector3D::setMax(const Vector3D& v)
 	{
-		if (x < v.x)
-			x = v.x;
-		if (y < v.y)
-			y = v.y;
-		if (z < v.z)
-			z = v.z;
+
+		x = x < v.x ? x : v.x;
+		y = y < v.y ? y : v.y;
+		z = z < v.z ? z : v.z;
 	}
 
 	inline void Vector3D::setMin(const Vector3D& v)
 	{
-		if (x > v.x)
-			x = v.x;
-		if (y > v.y)
-			y = v.y;
-		if (z > v.z)
-			z = v.z;
+
+		x = x > v.x ? x : v.x;
+		y = y > v.y ? y : v.y;
+		z = z > v.z ? z : v.z;
 	}
 
 	inline double Vector3D::getMax() const
