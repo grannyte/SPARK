@@ -46,7 +46,7 @@ namespace IRR
 
 		}
 		SPK::IRR::ShaderCB::ShaderCB(const SPK::IRR::ShaderCB &) = delete;
-		SPK::IRR::ShaderCB::ShaderCB&SPK::IRR::ShaderCB::operator =(const SPK::IRR::ShaderCB &) = delete;
+		SPK::IRR::ShaderCB&SPK::IRR::ShaderCB::operator =(const SPK::IRR::ShaderCB &) = delete;
 		void OnSetConstants(irr::video::IMaterialRendererServices* services,
 			irr::s32 userData);
 		irr::video::E_DRIVER_TYPE Currentdriver;
