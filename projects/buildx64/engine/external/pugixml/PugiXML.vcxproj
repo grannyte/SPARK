@@ -441,11 +441,6 @@
     <ClInclude Include="..\..\..\..\..\external\pugixml\src\pugixml.hpp" />
     <ClCompile Include="..\..\..\..\..\external\pugixml\src\pugixml.cpp" />
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="$(SolutionDir)sparkengine/spark2/projects/buildx64/engine/ZERO_CHECK.vcxproj">
-      <Project>7657DECA-B35A-453A-948E-5789DF6681C8</Project>
-    </ProjectReference>
-  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
