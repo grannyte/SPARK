@@ -45,6 +45,7 @@ namespace IRR
 			currsmgr = smgr;
 
 		}
+		SPK::IRR::ShaderCB::ShaderCB(const SPK::IRR::ShaderCB &) = delete;
 		void OnSetConstants(irr::video::IMaterialRendererServices* services,
 			irr::s32 userData);
 		irr::video::E_DRIVER_TYPE Currentdriver;
