@@ -152,8 +152,8 @@ namespace SPK
 		// Prepares the additionnal data
 		prepareAdditionnalData();
 
-		size_t nbAutoBorn = 0;
-		size_t nbManualBorn = nbBufferedParticles;
+		nbAutoBorn = 0;
+		nbManualBorn = nbBufferedParticles;
 
 		// Checks the number of born particles
 		bool hasAliveEmitters = false;
@@ -176,13 +176,13 @@ namespace SPK
 		size_t nbBorn = nbAutoBorn + nbManualBorn;
 
 		// Updates the position of particles function of their velocity
-		if (((nbAutoBorn + nbManualBorn) > 0) || !still)
+		if (((nbAutoBorn + nbManualBorn) > 0))
 		{
 			//std::cout << "nbBorn : " << nbBorn << " still : " << still << std::endl;
 
 
 
-			if (getNbParticles() > 100000)
+			if (false && getNbParticles() > 100000)
 			{
 
 				// Create C++ AMP objects.
@@ -212,7 +212,7 @@ namespace SPK
 						energies[idx] = 1.0f - age[idx] / lifeTimes[idx];
 				});
 			}
-			if (getNbParticles() > 1000)
+			else if (false && getNbParticles() > 500)
 			{
 				Concurrency::parallel_for((size_t)0, getNbParticles(), [&](size_t i){
 					// Updates the age of the particles function of the delta time
@@ -308,7 +308,7 @@ namespace SPK
 			if (renderer.renderBuffer == NULL)
 				renderer.renderBuffer = renderer.obj->attachRenderBuffer(*this);
 			// Updates the renderer data
-			if (renderer.obj)
+			if (renderer.obj && isStill() != true)
 				renderer.obj->update(*this, renderer.dataSet);
 		}
 		return hasAliveEmitters || particleData.nbParticles > 0;
@@ -318,6 +318,7 @@ namespace SPK
 	{
 		if (renderer.obj && renderer.obj->isActive())
 		{
+
 			renderer.obj->prepareData(*this,renderer.dataSet);
 			if (renderer.renderBuffer == NULL)
 				renderer.renderBuffer = renderer.obj->attachRenderBuffer(*this);
@@ -670,21 +671,24 @@ namespace SPK
 
 	void Group::computeAABB()
 	{
-		const float maxFloat = FLT_MAX;
-		AABBMin.set(maxFloat,maxFloat,maxFloat);
-		AABBMax.set(-maxFloat,-maxFloat,-maxFloat);
-
-		if (renderer.obj && renderer.obj->isActive())
+		if (((nbAutoBorn + nbManualBorn) > 0) || !still)
 		{
-			renderer.obj->prepareData(*this,renderer.dataSet);
-			renderer.obj->computeAABB(AABBMin,AABBMax,*this,renderer.dataSet);
-		}
-		else // Switches to default AABB computation
-			for (size_t i = 0; i < particleData.nbParticles; ++i)
+			const float maxFloat = FLT_MAX;
+			AABBMin.set(maxFloat, maxFloat, maxFloat);
+			AABBMax.set(-maxFloat, -maxFloat, -maxFloat);
+
+			if (renderer.obj && renderer.obj->isActive())
 			{
-				AABBMin.setMin(particleData.positions[i]);
-				AABBMax.setMax(particleData.positions[i]);
+				renderer.obj->prepareData(*this, renderer.dataSet);
+				renderer.obj->computeAABB(AABBMin, AABBMax, *this, renderer.dataSet);
 			}
+			else // Switches to default AABB computation
+				for (size_t i = 0; i < particleData.nbParticles; ++i)
+				{
+					AABBMin.setMin(particleData.positions[i]);
+					AABBMax.setMax(particleData.positions[i]);
+				}
+		}
 	}
 
 	void Group::sortParticles(int start,int end)

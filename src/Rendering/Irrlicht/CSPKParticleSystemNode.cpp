@@ -43,14 +43,15 @@ namespace scene
 			alive(true),
 			lastUpdatedTime(0)
 	{
-		gated = true;
+		InitializeCriticalSection(&Gate);
+		EnterCriticalSection(&Gate);
 		pid = GetCurrentThreadId();
 		SPKSystem->enableAABBComputation(true); // as culling is enabled by default in Irrlicht
 
 		if (parent != NULL && !SPKSystem->isInitialized())
 			SPK_LOG_WARNING("CSPKParticleSystemNode(ISceneNode*,ISceneManager*,bool,bool,s32) - A uninitialized system should have a NULL parent");
 
-		gated = false;
+		LeaveCriticalSection(&Gate);
 	}
 
 	CSPKParticleSystemNode::CSPKParticleSystemNode(
@@ -66,7 +67,8 @@ namespace scene
 			alive(true),
 			lastUpdatedTime(0)
 	{
-		gated = true;
+		InitializeCriticalSection(&Gate);
+		EnterCriticalSection(&Gate);
 		pid = GetCurrentThreadId();
 		if (SPKSystem == NULL)
 		{
@@ -76,7 +78,7 @@ namespace scene
 		{
 			SPK_LOG_WARNING("CSPKParticleSystemNode(const Ref<System>&,ISceneNode*,ISceneManager*,bool,s32) - A uninitialized system should have a NULL parent");
 		}
-		gated = false;
+		LeaveCriticalSection(&Gate);
 	}
 
 	CSPKParticleSystemNode::CSPKParticleSystemNode(
@@ -89,7 +91,8 @@ namespace scene
 			alive(system.alive),
 			lastUpdatedTime(0)
 	{
-		gated = true;
+		InitializeCriticalSection(&Gate);
+		EnterCriticalSection(&Gate);
 		pid = GetCurrentThreadId();
 		SPKSystem = SPK::SPKObject::copy(system.SPKSystem);
 
@@ -104,7 +107,8 @@ namespace scene
 			SPK_LOG_WARNING("CSPKParticleSystemNode(const CSPKParticleSystemNode&,ISceneNode*,ISceneManager*) - A uninitialized system should have a NULL parent");
 		
 		cloneMembers(const_cast<CSPKParticleSystemNode*>(&system),newManager);
-		gated = false;
+
+		LeaveCriticalSection(&Gate);
 	}
 
 	CSPKParticleSystemNode* CSPKParticleSystemNode::clone(ISceneNode* newParent,ISceneManager* newManager)
@@ -127,8 +131,10 @@ namespace scene
 		const SPK::Ref<SPK::Renderer>* renderer = &SPKSystem->getGroup(0)->getRenderer();
 		((const SPK::Ref<SPK::IRR::IRRRenderer>*)(renderer))->operator->()->callback->pos = getAbsolutePosition();
 		SceneManager->getVideoDriver()->setTransform(video::ETS_WORLD, AbsoluteTransformation);
-		while (gated == true);
+
+		EnterCriticalSection(&Gate);
         SPKSystem->renderParticles();
+		LeaveCriticalSection(&Gate);
 	}
 
 	void CSPKParticleSystemNode::OnRegisterSceneNode()
@@ -141,8 +147,8 @@ namespace scene
 
 	void CSPKParticleSystemNode::OnAnimate(u32 timeMs)
 	{
-		while (gated == true);
-		gated = true;
+
+		EnterCriticalSection(&Gate);
 		pid = GetCurrentThreadId();
 		ISceneNode::OnAnimate(timeMs);
 
@@ -160,7 +166,7 @@ namespace scene
 			}
 			alive = SPKSystem->updateParticles((timeMs - lastUpdatedTime) * 0.001f);
 		}
-		gated = false;
+		LeaveCriticalSection(&Gate);
 
         lastUpdatedTime = timeMs;
 	}

@@ -546,11 +546,29 @@ namespace SPK
 		FloatArrayData& scaleXData = SPK_GET_DATA(FloatArrayData,dataSet,SCALE_X_DATA_INDEX);
 		FloatArrayData& ratioYData = SPK_GET_DATA(FloatArrayData,dataSet,RATIO_Y_DATA_INDEX);
 
-		for (GroupIterator particleIt(group); !particleIt.end(); ++particleIt)
+#ifdef SPKUSEPARALLEL
+		if (group.getNbParticles() < 500)
 		{
-			size_t index = particleIt->getIndex();
-			interpolateParticle(data[index],*particleIt,offsetXData[index],scaleXData[index],ratioYData[index]);
+#endif
+			for (GroupIterator particleIt(group); !particleIt.end(); ++particleIt)
+			{
+				size_t index = particleIt->getIndex();
+				interpolateParticle(data[index], *particleIt, offsetXData[index], scaleXData[index], ratioYData[index]);
+			}
+
+#ifdef SPKUSEPARALLEL
 		}
+		else
+		{
+			Concurrency::parallel_for((size_t)0, group.getNbParticles(), [&](size_t i) {
+				
+				auto particleIt = &group.getParticle(i);
+				size_t index = particleIt->getIndex();
+				interpolateParticle(data[index], *particleIt, offsetXData[index], scaleXData[index], ratioYData[index]);
+
+			});
+		}
+#endif
 	}
 
 	template<typename T>

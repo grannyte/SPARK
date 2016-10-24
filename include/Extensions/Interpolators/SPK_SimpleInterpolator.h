@@ -21,7 +21,7 @@
 
 #ifndef H_SPK_SIMPLEINTERPOLATOR
 #define H_SPK_SIMPLEINTERPOLATOR
-
+#include <ppl.h>
 namespace SPK
 {
 	template<typename T>
@@ -114,8 +114,24 @@ namespace SPK
 	template<typename T>
 	void SimpleInterpolator<T>::interpolate(T* data,Group& group,DataSet* dataSet) const
 	{
-		for (GroupIterator particleIt(group); !particleIt.end(); ++particleIt)
-			interpolateParam(data[particleIt->getIndex()],deathValue,birthValue,particleIt->getEnergy());
+
+#ifdef SPKUSEPARALLEL
+		if (group.getNbParticles() < 500)
+		{
+#endif
+			for (GroupIterator particleIt(group); !particleIt.end(); ++particleIt)
+				interpolateParam(data[particleIt->getIndex()], deathValue, birthValue, particleIt->getEnergy());
+
+#ifdef SPKUSEPARALLEL
+		}
+		else
+		{
+
+			Concurrency::parallel_for((size_t)0, group.getNbParticles(), [&](size_t i) {
+				interpolateParam(data[group.getParticle(i).getIndex()], deathValue, birthValue, group.getParticle(i).getEnergy());
+			});
+		}
+#endif
 	}
 
 	template<typename T>

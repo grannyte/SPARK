@@ -141,7 +141,9 @@ namespace IRR
 		if (globalOrientation)
 		{
 			computeGlobalOrientation3D(group);
-			if (group.getNbParticles() > 1000)
+
+#ifdef SPKUSEPARALLEL
+			if (group.getNbParticles() > 500)
 			{
 				Concurrency::parallel_for(0, (int)group.getNbParticles(), [&](int i)
 				{
@@ -159,17 +161,24 @@ namespace IRR
 			}
 			else
 			{
+#endif
 				for (ConstGroupIterator particleIt(group); !particleIt.end(); ++particleIt)
 				{
 					(this->*renderParticle)(*particleIt, buffer, -1, 0);
 
 
 				}
+
+#ifdef SPKUSEPARALLEL
 			}
+
+#endif
 		}
 		else
 		{
-			if (group.getNbParticles() > 1000)
+
+#ifdef SPKUSEPARALLEL
+			if (group.getNbParticles() > 500)
 			{
 
 				Concurrency::parallel_for(0, (int)group.getNbParticles(), [&](int i)
@@ -185,13 +194,18 @@ namespace IRR
 			}
 			else
 			{
+#endif
 				for (ConstGroupIterator particleIt(group); !particleIt.end(); ++particleIt)
 				{
 
 
 					(this->*renderParticle)(*particleIt, buffer, -1, 0);
 				}
+
+#ifdef SPKUSEPARALLEL
 			}
+#endif
+
 		}
 
 		irr::scene::IMeshBuffer* mb = &buffer.getMeshBuffer();
@@ -212,6 +226,8 @@ namespace IRR
 	void IRRQuadRenderer::render(const Group& group,const DataSet* dataSet,RenderBuffer* renderBuffer) const
 	{
 		IRRBuffer& buffer = static_cast<IRRBuffer&>(*renderBuffer);
+		if (group.isStill() == true)
+			buffer.getMeshBuffer().setHardwareMappingHint(irr::scene::E_HARDWARE_MAPPING::EHM_STATIC);
 		irr::video::ITexture* savedTexture = material.TextureLayer[0].Texture;
 
 		if (texturingMode == TEXTURE_MODE_NONE)

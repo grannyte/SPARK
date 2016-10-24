@@ -24,6 +24,7 @@
 
 #include <string>
 #include <map>
+#include <atomic>
 
 #define SPK_START_DESCRIPTION \
 \
@@ -201,7 +202,7 @@ namespace SPK
 
 		std::string name;
 
-		unsigned int nbReferences;
+		std::atomic<unsigned int> nbReferences;
 
 		const SharePolicy SHARE_POLICY;
 		bool shared;

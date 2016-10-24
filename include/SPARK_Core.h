@@ -23,6 +23,7 @@
 #define H_SPARK_CORE
 
 // Defines
+#define SPKUSEPARALLEL
 #include "Core/SPK_DEF.h"
 
 #include "Core/SPK_Logger.h"

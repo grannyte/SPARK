@@ -168,23 +168,32 @@ namespace SPK
 		}
 		else
 			alive = innerUpdate(deltaTime);
+
+#ifdef SPKUSEPARALLEL
 		if (groups.size()<3)
 		{
+#endif
 			for (auto it : groups)
 				it->sortParticles();
+
+#ifdef SPKUSEPARALLEL
 		}
 		else
 		{
 			concurrency::parallel_for(0, (int)groups.size(), [&](int it){
 				groups[it]->sortParticles(); });
 		}
+#endif
 		if (isAABBComputationEnabled())
 		{
 			const float maxFloat = std::numeric_limits<float>::max();
 			AABBMin.set(maxFloat, maxFloat, maxFloat);
 			AABBMax.set(-maxFloat, -maxFloat, -maxFloat);
+
+#ifdef SPKUSEPARALLEL
 			if (groups.size()<3)
 			{
+#endif
 
 				for (auto it : groups)
 				{
@@ -193,6 +202,8 @@ namespace SPK
 					AABBMin.setMin(it->getAABBMin());
 					AABBMax.setMax(it->getAABBMax());
 				}
+
+#ifdef SPKUSEPARALLEL
 			}
 			else
 			{
@@ -202,6 +213,7 @@ namespace SPK
 					AABBMin.setMin(groups[it]->getAABBMin());
 					AABBMax.setMax(groups[it]->getAABBMax()); });
 			}
+#endif
 		}
 		else
 		{
@@ -253,11 +265,17 @@ namespace SPK
 		updateTransform();
 
 		bool alive = false;
+
+#ifdef SPKUSEPARALLEL
 		if (groups.size()<3)
+#endif
 			for (std::vector<Ref<Group> >::const_iterator it = groups.begin(); it != groups.end(); ++it)
 				alive |= (*it)->updateParticles(deltaTime);
+
+#ifdef SPKUSEPARALLEL
 		else
 			concurrency::parallel_for(0, (int)groups.size(), [&](int i){alive|= groups[i]->updateParticles(deltaTime); });
+#endif
 		return alive;
 	}
 

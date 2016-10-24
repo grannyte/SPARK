@@ -26,6 +26,7 @@
 
 #include "Rendering/Irrlicht/SPK_IRR_DEF.h"
 #include <atomic>
+#include <windows.h>
 
 namespace irr
 {
@@ -153,7 +154,7 @@ namespace scene
 
 		/** @brief Updates the absolute transformation of this Irrlicht Node */
 		virtual void updateAbsolutePosition();
-		std::atomic<bool> gated;
+		CRITICAL_SECTION Gate;
 	
 	private :
 		unsigned long pid;
