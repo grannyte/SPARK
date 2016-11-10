@@ -59,7 +59,7 @@ namespace SPK
 				Psizedesc->addAttribute("scale", 2, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD2, irr::video::EVAT_FLOAT, 1);
 				Psizedesc->addAttribute("inColor", 4, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_COLOR, irr::video::EVAT_UBYTE, 1);
 				Psizedesc->addAttribute("inTexCoord1", 2, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD3, irr::video::EVAT_FLOAT, 1);
-				Psizedesc->setInstanceDataStepRate(irr::video::E_INSTANCE_DATA_STEP_RATE::EIDSR_PER_INSTANCE, 1);
+				Psizedesc->setInstanceDataStepRate(irr::video::E_INSTANCE_DATA_STEP_RATE::EIDSR_PER_INSTANCE, 1,1);
 
 			}
 			meshBuffer = new irr::scene::CMeshBuffer<QuadVertice>(Psizedesc, getIndiceType());
