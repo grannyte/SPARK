@@ -24,6 +24,7 @@
 
 #include <cmath> // for sqrt
 #include <iostream>  // for operator <<
+#include <ppl.h>
 
 namespace SPK
 {
@@ -932,6 +933,46 @@ namespace SPK
 			generateRandom(v0.y,v1.y),
 			generateRandom(v0.z,v1.z));
 	}
+
+
+	class spk_reentran_critical_section
+	{
+	public:
+		spk_reentran_critical_section() :lockcount(0)
+		{
+
+		}
+		void lock()
+		{
+			try
+			{
+				mylock.lock();
+			}
+			catch (concurrency::improper_lock &ex)
+			{
+				if (ex.what() == std::string("Lock already taken"))
+				{
+					++lockcount;
+				}
+			}
+		}
+		void unlock()
+		{
+			if (lockcount == 0)
+				mylock.unlock();
+			else
+				--lockcount;
+		}
+		bool try_lock()
+		{
+			lock();
+			return true;
+		}
+	private:
+		concurrency::critical_section mylock;
+		int lockcount;
+	};
+
 }
 
 #endif

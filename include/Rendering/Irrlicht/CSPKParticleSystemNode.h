@@ -154,7 +154,7 @@ namespace scene
 
 		/** @brief Updates the absolute transformation of this Irrlicht Node */
 		virtual void updateAbsolutePosition();
-		CRITICAL_SECTION Gate;
+		SPK::spk_reentran_critical_section Gate;
 	
 	private :
 		unsigned long pid;

@@ -61,7 +61,7 @@ namespace SPK
 		this->eyeRadius = eyeRadius;
 	}
 
-	void Vortex::modify(Group& group,DataSet* dataSet,float deltaTime) const
+	void Vortex::modify(Group& group, DataSet* dataSet, float deltaTime) const
 	{
 #ifdef SPKUSEPARALLEL
 		if (group.getNbParticles() < 500)
@@ -71,43 +71,24 @@ namespace SPK
 			{
 				Particle& particle = *particleIt;
 
-				// Distance of the projection point from the position of the vortex
-				float dist = dotProduct(tDirection, particle.position() - tPosition);
-
-				// Position of the rotation center (orthogonal projection of the particle)
-				Vector3D rotationCenter = tDirection;
-				rotationCenter *= dist;
-				rotationCenter += tPosition;
-
-				// Distance of the particle from the eye of the vortex
-				dist = getDist(rotationCenter, particle.position());
-
-				if (dist <= eyeRadius)
-				{
-					if (killingParticleEnabled)
-						particle.kill();
-					return;
-				}
-
-				float angle = angularSpeedEnabled ? rotationSpeed * deltaTime : rotationSpeed * deltaTime / dist;
-
-				// Computes ortho base
-				Vector3D normal = (particle.position() - rotationCenter) / dist;
-				Vector3D tangent = crossProduct(tDirection, normal);
-
-				float endRadius = linearSpeedEnabled ? dist * (1.0f - attractionSpeed * deltaTime) : dist - attractionSpeed * deltaTime;
-				if (endRadius <= eyeRadius)
-				{
-					endRadius = eyeRadius;
-					if (killingParticleEnabled)
-						particle.kill();
-				}
-
-				particle.position() = rotationCenter + normal * endRadius * std::cos(angle) + tangent * endRadius * std::sin(angle);
+				AffectSingleParticle(particle, deltaTime);
 			}
 
 #ifdef SPKUSEPARALLEL
-		}
+		}/*
+		else if (group.getNbParticles() < 2000)
+		{
+
+#pragma omp parallel for
+			for (int i = 0; i < group.getNbParticles(); ++i)
+			{
+
+				auto particleIt = &group.getParticle(i);
+				Particle& particle = *particleIt;
+
+				AffectSingleParticle(particle, deltaTime);
+			}
+		}*/
 		else
 		{
 			Concurrency::parallel_for((size_t)0, group.getNbParticles(), [&](size_t i) {
@@ -115,44 +96,50 @@ namespace SPK
 				auto particleIt = &group.getParticle(i);
 				Particle& particle = *particleIt;
 
-				// Distance of the projection point from the position of the vortex
-				float dist = dotProduct(tDirection, particle.position() - tPosition);
-
-				// Position of the rotation center (orthogonal projection of the particle)
-				Vector3D rotationCenter = tDirection;
-				rotationCenter *= dist;
-				rotationCenter += tPosition;
-
-				// Distance of the particle from the eye of the vortex
-				dist = getDist(rotationCenter, particle.position());
-
-				if (dist <= eyeRadius)
-				{
-					if (killingParticleEnabled)
-						particle.kill();
-					return;
-				}
-
-				float angle = angularSpeedEnabled ? rotationSpeed * deltaTime : rotationSpeed * deltaTime / dist;
-
-				// Computes ortho base
-				Vector3D normal = (particle.position() - rotationCenter) / dist;
-				Vector3D tangent = crossProduct(tDirection, normal);
-
-				float endRadius = linearSpeedEnabled ? dist * (1.0f - attractionSpeed * deltaTime) : dist - attractionSpeed * deltaTime;
-				if (endRadius <= eyeRadius)
-				{
-					endRadius = eyeRadius;
-					if (killingParticleEnabled)
-						particle.kill();
-				}
-
-				particle.position() = rotationCenter + normal * endRadius * std::cos(angle) + tangent * endRadius * std::sin(angle);
+				AffectSingleParticle(particle, deltaTime);
 
 
 			});
 		}
 #endif
+	}
+
+	void Vortex::AffectSingleParticle(SPK::Particle & particle, float deltaTime) const
+	{
+		// Distance of the projection point from the position of the vortex
+		float dist = dotProduct(tDirection, particle.position() - tPosition);
+
+		// Position of the rotation center (orthogonal projection of the particle)
+		Vector3D rotationCenter = tDirection;
+		rotationCenter *= dist;
+		rotationCenter += tPosition;
+
+		// Distance of the particle from the eye of the vortex
+		dist = getDist(rotationCenter, particle.position());
+
+		if (dist <= eyeRadius)
+		{
+			if (killingParticleEnabled)
+				particle.kill();
+			return;
+		}
+
+		float angle = angularSpeedEnabled ? rotationSpeed * deltaTime : rotationSpeed * deltaTime / dist;
+
+		// Computes ortho base
+		Vector3D normal = (particle.position() - rotationCenter) / dist;
+		Vector3D tangent = crossProduct(tDirection, normal);
+
+		float endRadius = linearSpeedEnabled ? dist * (1.0f - attractionSpeed * deltaTime) : dist - attractionSpeed * deltaTime;
+		if (endRadius <= eyeRadius)
+		{
+			endRadius = eyeRadius;
+			if (killingParticleEnabled)
+				particle.kill();
+		}
+
+		particle.position() = rotationCenter + normal * endRadius * std::cos(angle) + tangent * endRadius * std::sin(angle);
+
 	}
 
 	void Vortex::innerUpdateTransform()

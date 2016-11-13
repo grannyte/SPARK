@@ -240,6 +240,7 @@ namespace SPK
 		Vortex(const Vortex& vortex);
 
 		virtual void modify(Group& group,DataSet* dataSet,float deltaTime) const;
+		void AffectSingleParticle(SPK::Particle & particle, float deltaTime) const;
 	};
 
 	inline Ref<Vortex> Vortex::create(const Vector3D& position,const Vector3D& direction,float rotationSpeed,float attractionSpeed)

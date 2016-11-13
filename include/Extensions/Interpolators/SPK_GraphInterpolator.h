@@ -557,14 +557,23 @@ namespace SPK
 			}
 
 #ifdef SPKUSEPARALLEL
-		}
+		}/*
+		else if (group.getNbParticles() < 2000)
+		{
+#pragma omp parallel for
+			for (int i = 0; i < group.getNbParticles(); ++i)
+			{
+				auto particleIt = &group.getParticle(i);
+				interpolateParticle(data[i], *particleIt, offsetXData[i], scaleXData[i], ratioYData[i]);
+			}
+
+		}*/
 		else
 		{
 			Concurrency::parallel_for((size_t)0, group.getNbParticles(), [&](size_t i) {
 				
 				auto particleIt = &group.getParticle(i);
-				size_t index = particleIt->getIndex();
-				interpolateParticle(data[index], *particleIt, offsetXData[index], scaleXData[index], ratioYData[index]);
+				interpolateParticle(data[i], *particleIt, offsetXData[i], scaleXData[i], ratioYData[i]);
 
 			});
 		}

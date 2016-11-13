@@ -176,7 +176,7 @@ namespace SPK
 		size_t nbBorn = nbAutoBorn + nbManualBorn;
 
 		// Updates the position of particles function of their velocity
-		if (((nbAutoBorn + nbManualBorn) > 0))
+		if (isStill() != true)
 		{
 			//std::cout << "nbBorn : " << nbBorn << " still : " << still << std::endl;
 
@@ -212,7 +212,7 @@ namespace SPK
 						energies[idx] = 1.0f - age[idx] / lifeTimes[idx];
 				});
 			}
-			else if (false && getNbParticles() > 500)
+			else if (false && getNbParticles() > 2000)
 			{
 				Concurrency::parallel_for((size_t)0, getNbParticles(), [&](size_t i){
 					// Updates the age of the particles function of the delta time
@@ -316,7 +316,7 @@ namespace SPK
 
 	void Group::renderParticles()
 	{
-		if (renderer.obj && renderer.obj->isActive())
+		if (renderer.obj && renderer.obj->isActive()&& particleData.nbParticles > 0)
 		{
 
 			renderer.obj->prepareData(*this,renderer.dataSet);
@@ -671,7 +671,7 @@ namespace SPK
 
 	void Group::computeAABB()
 	{
-		if (((nbAutoBorn + nbManualBorn) > 0) || !still)
+	//	if (((nbAutoBorn + nbManualBorn) > 0) || !still)
 		{
 			const float maxFloat = FLT_MAX;
 			AABBMin.set(maxFloat, maxFloat, maxFloat);
