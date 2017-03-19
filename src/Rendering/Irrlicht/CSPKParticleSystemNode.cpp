@@ -128,7 +128,7 @@ namespace scene
 		const SPK::Ref<SPK::Renderer>* renderer = &SPKSystem->getGroup(0)->getRenderer();
 		((const SPK::Ref<SPK::IRR::IRRRenderer>*)(renderer))->operator->()->callback->pos = getAbsolutePosition();
 		SceneManager->getVideoDriver()->setTransform(video::ETS_WORLD, AbsoluteTransformation);
-
+		//tasks.wait();
 		Gate.lock();
         SPKSystem->renderParticles();
 		Gate.unlock();
@@ -144,28 +144,30 @@ namespace scene
 
 	void CSPKParticleSystemNode::OnAnimate(u32 timeMs)
 	{
+		//tasks.run([this,timeMs] {
+			Gate.lock();
+			pid = GetCurrentThreadId();
+			ISceneNode::OnAnimate(timeMs);
 
-		Gate.lock();
-		pid = GetCurrentThreadId();
-		ISceneNode::OnAnimate(timeMs);
-
-		if (lastUpdatedTime == 0)
-			lastUpdatedTime = timeMs-10;
-		if (worldTransformed)
-		updateAbsolutePosition();
-        if (!onlyWhenVisible || IsVisible)
-		{
-			updateCameraPosition();
-			if (!SPKSystem->isAABBComputationEnabled() && AutomaticCullingState != EAC_OFF)
+			if (lastUpdatedTime == 0)
+				lastUpdatedTime = timeMs - 10;
+			if (worldTransformed)
+				updateAbsolutePosition();
+			if (!onlyWhenVisible || IsVisible)
 			{
-				SPK_LOG_INFO("CSPKParticleSystemNode::OnAnimate(u32) - The culling is activated for the system but not the bounding box computation - BB computation is enabled");
-				SPKSystem->enableAABBComputation(true);
-			}
-			alive = SPKSystem->updateParticles((timeMs - lastUpdatedTime) * 0.001f);
-		}
-		Gate.unlock();
+				updateCameraPosition();
+				if (!SPKSystem->isAABBComputationEnabled() && AutomaticCullingState != EAC_OFF)
+				{
+					SPK_LOG_INFO("CSPKParticleSystemNode::OnAnimate(u32) - The culling is activated for the system but not the bounding box computation - BB computation is enabled");
+					SPKSystem->enableAABBComputation(true);
+				}
 
-        lastUpdatedTime = timeMs;
+				alive = SPKSystem->updateParticles((timeMs - lastUpdatedTime) * 0.001f);
+			}
+			Gate.unlock();
+
+			lastUpdatedTime = timeMs;
+		//});
 	}
 
 	void CSPKParticleSystemNode::updateAbsolutePosition()

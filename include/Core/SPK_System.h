@@ -24,6 +24,8 @@
 
 #include <vector>
 
+#include <ppl.h>
+
 // This define helps implement a wrapper for SPK::System by redirecting the methods
 #define SPK_IMPLEMENT_SYSTEM_WRAPPER \
 \
@@ -282,7 +284,6 @@ namespace SPK
 		virtual void innerExport(IO::Descriptor& descriptor) const;
 
 	private :
-
 		Vector3D cameraPosition;
 
 		// Step mode

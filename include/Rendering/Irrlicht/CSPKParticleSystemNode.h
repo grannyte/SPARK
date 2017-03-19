@@ -27,7 +27,7 @@
 #include "Rendering/Irrlicht/SPK_IRR_DEF.h"
 #include <atomic>
 #include <windows.h>
-
+#include <ppl.h>
 namespace irr
 {
 namespace scene
@@ -85,6 +85,11 @@ namespace scene
 		virtual CSPKParticleSystemNode* clone(ISceneNode* newParent = NULL,ISceneManager* newManager = NULL);
 
 
+		~CSPKParticleSystemNode()
+		{
+
+			tasks.wait();
+		}
 
 		/**
 		* @brief Enables or disables update when the system is not visible
@@ -157,6 +162,7 @@ namespace scene
 		SPK::spk_reentran_critical_section Gate;
 	
 	private :
+		concurrency::task_group tasks;
 		unsigned long pid;
 		bool onlyWhenVisible;
 

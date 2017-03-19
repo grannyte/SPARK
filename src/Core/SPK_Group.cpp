@@ -182,12 +182,12 @@ namespace SPK
 
 
 
-			if (false && getNbParticles() > 100000)
+			if (false && getNbParticles() > 500)
 			{
 
 				// Create C++ AMP objects.
+				memcpy(particleData.oldPositions,particleData.positions,sizeof(Vector3D)*getNbParticles());
 				concurrency::array_view<float, 1> age(getNbParticles(), particleData.ages);
-				concurrency::array_view<SPK::Vector3D, 1> oldPositions(getNbParticles(), particleData.oldPositions);
 				concurrency::array_view<SPK::Vector3D, 1> positions(getNbParticles(), particleData.positions);
 				concurrency::array_view<SPK::Vector3D, 1> velocities(getNbParticles(), particleData.velocities);
 				concurrency::array_view<float, 1> energies(getNbParticles(), particleData.energies);
@@ -203,7 +203,6 @@ namespace SPK
 				{
 					// Updates the age of the particles function of the delta time
 					age[idx] += fdeltatime;
-					oldPositions[idx] = positions[idx];
 					positions[idx].x += velocities[idx].x * ddeltatime;
 					positions[idx].y += velocities[idx].y * ddeltatime;
 					positions[idx].z += velocities[idx].z * ddeltatime;
@@ -214,10 +213,10 @@ namespace SPK
 			}
 			else if (false && getNbParticles() > 2000)
 			{
+				memcpy(particleData.oldPositions, particleData.positions, sizeof(Vector3D)*getNbParticles());
 				Concurrency::parallel_for((size_t)0, getNbParticles(), [&](size_t i){
 					// Updates the age of the particles function of the delta time
 					particleData.ages[i] += deltaTime;
-					particleData.oldPositions[i] = particleData.positions[i];
 					particleData.positions[i] += particleData.velocities[i] * deltaTime;
 
 					// Computes the energy of the particles (if they are not immortal)
@@ -228,11 +227,11 @@ namespace SPK
 			else
 			{
 
+				memcpy(particleData.oldPositions, particleData.positions, sizeof(Vector3D)*getNbParticles());
 				for (size_t i = 0; i < getNbParticles(); ++i)
 				{
 					// Updates the age of the particles function of the delta time
 					particleData.ages[i] += deltaTime;
-					particleData.oldPositions[i] = particleData.positions[i];
 					particleData.positions[i] += particleData.velocities[i] * deltaTime;
 					// Computes the energy of the particles (if they are not immortal)
 					if (!immortal)
@@ -671,7 +670,7 @@ namespace SPK
 
 	void Group::computeAABB()
 	{
-	//	if (((nbAutoBorn + nbManualBorn) > 0) || !still)
+		if (((nbAutoBorn + nbManualBorn) > 0) || !still)
 		{
 			const float maxFloat = FLT_MAX;
 			AABBMin.set(maxFloat, maxFloat, maxFloat);

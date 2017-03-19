@@ -547,7 +547,7 @@ namespace SPK
 		FloatArrayData& ratioYData = SPK_GET_DATA(FloatArrayData,dataSet,RATIO_Y_DATA_INDEX);
 
 #ifdef SPKUSEPARALLEL
-		if (group.getNbParticles() < 500)
+		if (group.getNbParticles() < 50000)
 		{
 #endif
 			for (GroupIterator particleIt(group); !particleIt.end(); ++particleIt)

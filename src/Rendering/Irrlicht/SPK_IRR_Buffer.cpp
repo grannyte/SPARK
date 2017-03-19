@@ -71,7 +71,7 @@ namespace SPK
 
 			// TODO handle vbo
 			meshBuffer->setHardwareMappingHint(irr::scene::EHM_STATIC, irr::scene::EBT_VERTEX_AND_INDEX, 0);
-			meshBuffer->setHardwareMappingHint(irr::scene::EHM_STATIC, irr::scene::EBT_VERTEX,1);
+			meshBuffer->setHardwareMappingHint(irr::scene::EHM_DYNAMIC, irr::scene::EBT_VERTEX,1);
 			meshBuffer->getVertexBuffer(0)->setHardwareMappingHint(irr::scene::EHM_STATIC);
 		}
 

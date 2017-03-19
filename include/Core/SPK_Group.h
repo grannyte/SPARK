@@ -401,8 +401,9 @@ namespace SPK
 		size_t nbManualBorn;
 
 		// This holds the structure of arrays (SOA) containing data of particles
-		struct ParticleData
+		class ParticleData
 		{
+		public:
 			bool initialized;
 
 			size_t nbParticles;

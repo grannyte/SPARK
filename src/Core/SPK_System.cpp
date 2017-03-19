@@ -170,7 +170,7 @@ namespace SPK
 			alive = innerUpdate(deltaTime);
 
 #ifdef SPKUSEPARALLEL
-		if (groups.size()<3)
+		if (groups.size()<5)
 		{
 #endif
 			for (auto it : groups)
@@ -267,7 +267,7 @@ namespace SPK
 		bool alive = false;
 
 #ifdef SPKUSEPARALLEL
-		if (groups.size()<3)
+		if (true || groups.size()<5)
 #endif
 			for (std::vector<Ref<Group> >::const_iterator it = groups.begin(); it != groups.end(); ++it)
 				alive |= (*it)->updateParticles(deltaTime);

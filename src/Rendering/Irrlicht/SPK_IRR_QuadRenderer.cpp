@@ -143,7 +143,7 @@ namespace IRR
 			computeGlobalOrientation3D(group);
 
 #ifdef SPKUSEPARALLEL
-			if (group.getNbParticles() > 500)
+			if (false && group.getNbParticles() > 500)
 			{
 				Concurrency::parallel_for(0, (int)group.getNbParticles(), [&](int i)
 				{
@@ -178,7 +178,7 @@ namespace IRR
 		{
 
 #ifdef SPKUSEPARALLEL
-			if (group.getNbParticles() > 500)
+			if (false && group.getNbParticles() > 500)
 			{
 
 				Concurrency::parallel_for(0, (int)group.getNbParticles(), [&](int i)
