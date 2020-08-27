@@ -325,7 +325,7 @@ namespace SPK
 		if (deltaTime < 0.0f)
 			return 0;
 
-		size_t nbBorn;
+		int nbBorn;
 		if (flow < 0.0f)
 		{
 			nbBorn = currentTank > 0 ? currentTank : 0;
@@ -334,10 +334,10 @@ namespace SPK
 		else if (currentTank != 0)
 		{
 			fraction += flow * deltaTime;
-			nbBorn = static_cast<size_t>(fraction);
+			nbBorn = static_cast<unsigned int>(fraction);
 			if (currentTank >= 0)
 			{
-				if (nbBorn > static_cast<size_t>(currentTank))
+				if (nbBorn > static_cast<unsigned int>(currentTank))
 					nbBorn = currentTank;
 				currentTank -= nbBorn;
 			}

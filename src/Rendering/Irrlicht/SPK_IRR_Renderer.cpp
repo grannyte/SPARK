@@ -70,7 +70,7 @@ namespace IRR
 		material.BackfaceCulling = false;								// Deactivates backface culling
 	
 		GenerateShader(device);								// BlendMode is disabled per default
-		material.MaterialType = (irr::video::E_MATERIAL_TYPE)ShaderMaterialType._My_val;
+		material.MaterialType = (irr::video::E_MATERIAL_TYPE)ShaderMaterialType.load();
 		
 		
 		setBlendMode(BLEND_MODE_NONE);										// BlendMode is disabled per default
