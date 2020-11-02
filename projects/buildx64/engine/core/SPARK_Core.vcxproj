@@ -158,7 +158,7 @@
       <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
       <Optimization>Disabled</Optimization>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
-      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
       <RuntimeTypeInfo>true</RuntimeTypeInfo>
       <WarningLevel>Level1</WarningLevel>
       <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;SPK_CORE_EXPORT;CMAKE_INTDIR="Debug";SPARK_Core_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -166,15 +166,16 @@
       <ObjectFileName>$(IntDir)</ObjectFileName>
       <ProgramDataBaseFileName>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_debug.pdb</ProgramDataBaseFileName>
       <IntrinsicFunctions>false</IntrinsicFunctions>
-      <EnableEnhancedInstructionSet>NotSet</EnableEnhancedInstructionSet>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
       <FloatingPointExceptions>false</FloatingPointExceptions>
-      <MultiProcessorCompilation>false</MultiProcessorCompilation>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <MinimalRebuild>false</MinimalRebuild>
       <OmitFramePointers>false</OmitFramePointers>
       <DisableLanguageExtensions>false</DisableLanguageExtensions>
       <FloatingPointModel>Precise</FloatingPointModel>
       <ControlFlowGuard>Guard</ControlFlowGuard>
       <BrowseInformation>true</BrowseInformation>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;SPK_CORE_EXPORT;CMAKE_INTDIR=\"Debug\";SPARK_Core_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -281,9 +282,9 @@
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
       <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <FunctionLevelLinking>false</FunctionLevelLinking>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
       <WholeProgramOptimization>true</WholeProgramOptimization>
-      <EnableFiberSafeOptimizations>false</EnableFiberSafeOptimizations>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
       <BrowseInformation>true</BrowseInformation>
       <OpenMPSupport>false</OpenMPSupport>
       <AssemblerOutput>NoListing</AssemblerOutput>
