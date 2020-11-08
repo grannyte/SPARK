@@ -30,7 +30,7 @@ namespace SPK
 		shared(SHARE_POLICY == SHARE_POLICY_TRUE),
 		copyBuffer(NULL)
 	{
-		SPK_LOG_DEBUG("Creation of SPKObject " << this);
+//		SPK_LOG_DEBUG("Creation of SPKObject " << this);
 	}
 
 	SPKObject::SPKObject(const SPKObject& obj) :
@@ -40,12 +40,12 @@ namespace SPK
 		shared(obj.shared),
 		copyBuffer(NULL)
 	{
-		SPK_LOG_DEBUG("Creation of SPKObject " << this << " from " << &obj);
+	//	SPK_LOG_DEBUG("Creation of SPKObject " << this << " from " << &obj);
 	}
 
 	SPKObject::~SPKObject()
 	{
-		SPK_LOG_DEBUG("Destruction of SPKObject " << this);
+	//	SPK_LOG_DEBUG("Destruction of SPKObject " << this);
 		SPK_ASSERT(nbReferences == 0,"SPKObject::~SPKObject() - The number of references of the object is not 0 during destruction");
 	}
 
