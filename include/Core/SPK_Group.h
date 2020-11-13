@@ -380,11 +380,23 @@ namespace SPK
 	
 		void moveAllExistingParticle(Vector3D Displacement)
 		{
-			for (int i = 0; i < this->getNbParticles(); i++)
+			if (this->getNbParticles() < 1000)
 			{
-				particleData.oldPositions[i] += Displacement;
-				particleData.positions[i] += Displacement;
+				for (int i = 0; i < this->getNbParticles(); i++)
+				{
+					particleData.oldPositions[i] += Displacement;
+					particleData.positions[i] += Displacement;
 
+				}
+			}
+			else
+			{
+				Concurrency::parallel_for(size_t(0), getNbParticles(), [this, &Displacement](size_t i)
+					{
+						particleData.oldPositions[i] += Displacement;
+						particleData.positions[i] += Displacement;
+
+					});
 			}
 		}
 	protected :

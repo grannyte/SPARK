@@ -211,7 +211,7 @@ namespace SPK
 						energies[idx] = 1.0f - age[idx] / lifeTimes[idx];
 				});
 			}
-			else if (false && getNbParticles() > 2000)
+			else if (getNbParticles() > 2000)
 			{
 				memcpy(particleData.oldPositions, particleData.positions, sizeof(Vector3D)*getNbParticles());
 				Concurrency::parallel_for((size_t)0, getNbParticles(), [&](size_t i){
@@ -716,9 +716,19 @@ namespace SPK
 
 	void Group::propagateUpdateTransform()
 	{
-		for(auto it : emitters)
-			if (!it->isShared())
-				it->updateTransform(this);
+		if (emitters.size() < 100)
+		{
+			for (auto it : emitters)
+				if (!it->isShared())
+					it->updateTransform(this);
+		}
+		else
+		{
+			concurrency::parallel_for_each(emitters.begin(), emitters.end(), [this](auto it) {
+				if (!it->isShared())
+					it->updateTransform(this);
+				});
+		}
 
 		for(auto it : modifiers)
 			if (!it.obj->isShared() && it.obj->isLocalToSystem())
