@@ -481,7 +481,7 @@ namespace SPK
 	template<typename T>
 	inline void GraphInterpolator<T>::interpolateEntry(T& result,const InterpolatorEntry<T>& entry,float ratio) const
 	{
-		interpolateParam(result,entry.y0,entry.y1,ratio);
+		Interpolator<T>::interpolateParam(result,entry.y0,entry.y1,ratio);
 	}
 
 	template<typename T>
@@ -533,7 +533,7 @@ namespace SPK
 			interpolateEntry(y0,previousEntry,ratioY);
 			interpolateEntry(y1,nextEntry,ratioY);
 
-			interpolateParam(data,y0,y1,ratioX);
+			Interpolator<T>::interpolateParam(data,y0,y1,ratioX);
 		}
 	}
 
@@ -555,29 +555,16 @@ namespace SPK
 				size_t index = particleIt->getIndex();
 				interpolateParticle(data[index], *particleIt, offsetXData[index], scaleXData[index], ratioYData[index]);
 			}
-
-#ifdef SPKUSEPARALLEL
-		}/*
-		else if (group.getNbParticles() < 2000)
-		{
-#pragma omp parallel for
-			for (int i = 0; i < group.getNbParticles(); ++i)
-			{
-				auto particleIt = &group.getParticle(i);
-				interpolateParticle(data[i], *particleIt, offsetXData[i], scaleXData[i], ratioYData[i]);
-			}
-
-		}*/
+		}
 		else
 		{
 			Concurrency::parallel_for((size_t)0, group.getNbParticles(), [&](size_t i) {
 				
-				auto particleIt = &group.getParticle(i);
-				interpolateParticle(data[i], *particleIt, offsetXData[i], scaleXData[i], ratioYData[i]);
+				auto particleIt = group.getParticle(i);
+				interpolateParticle(data[i], particleIt, offsetXData[i], scaleXData[i], ratioYData[i]);
 
 			});
 		}
-#endif
 	}
 
 	template<typename T>

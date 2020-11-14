@@ -71,7 +71,7 @@ namespace SPK
 	* @return the value of an enumerated
 	*/
 	template<typename T>
-	T getEnumValue(const std::string& str) { return T(); };
+	T getEnumValue(const std::string& str) { return T(0); };
 
 	/** 
 	* @brief Returns an integer representation of an ORed enum string
@@ -84,15 +84,15 @@ namespace SPK
 	{
 		size_t pos = 0;
 		size_t flag = 0;
-		while (pos < enums.length)
+		while (pos < enums.size())
 		{
 			size_t startPos = pos;
 			pos = enums.find_first_of(" |",startPos);
-			if (pos == std::npos)
-				pos = enums.length;
+			if (pos == std::string::npos)
+				pos = enums.size();
 			if (pos > startPos) 
 			{
-				T value = getEnumValue(enums.substr(startPos,pos - startPos)); // to call the right function
+				T value = getEnumValue<T>(enums.substr(startPos,pos - startPos)); // to call the right function
 				flag |= value;
 			}				
 			++pos;
@@ -109,7 +109,7 @@ namespace SPK
 	template<typename T>
 	std::string getORedEnumString(int flag) // TODO Needs testing...
 	{
-		std::stringbuf buf;
+		std::stringstream buf;
 		bool hasOneORedEnum = false;
 		for (size_t i = 1; i < 32; ++i)
 			if ((flag & (1 << i)) != 0)
@@ -119,8 +119,8 @@ namespace SPK
 				{
 					if (hasOneORedEnum)
 						buf << '|';
-					buf << name
-					hasOneORedEnum = true
+					buf << name;
+					hasOneORedEnum = true;
 				}
 			}
 		if (!hasOneORedEnum)

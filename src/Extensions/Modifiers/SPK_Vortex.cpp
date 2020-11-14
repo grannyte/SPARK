@@ -74,34 +74,18 @@ namespace SPK
 				AffectSingleParticle(particle, deltaTime);
 			}
 
-#ifdef SPKUSEPARALLEL
-		}/*
-		else if (group.getNbParticles() < 2000)
-		{
-
-#pragma omp parallel for
-			for (int i = 0; i < group.getNbParticles(); ++i)
-			{
-
-				auto particleIt = &group.getParticle(i);
-				Particle& particle = *particleIt;
-
-				AffectSingleParticle(particle, deltaTime);
-			}
-		}*/
+		}
 		else
 		{
 			Concurrency::parallel_for((size_t)0, group.getNbParticles(), [&](size_t i) {
 
-				auto particleIt = &group.getParticle(i);
-				Particle& particle = *particleIt;
+				Particle particle =group.getParticle(i);
 
 				AffectSingleParticle(particle, deltaTime);
 
 
 			});
 		}
-#endif
 	}
 
 	void Vortex::AffectSingleParticle(SPK::Particle & particle, float deltaTime) const

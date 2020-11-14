@@ -18,9 +18,7 @@
 //    misrepresented as being the original software.							//
 // 3. This notice may not be removed or altered from any source distribution.	//
 //////////////////////////////////////////////////////////////////////////////////
-
-#ifndef H_SPK_INTERPOLATOR
-#define H_SPK_INTERPOLATOR
+#pragma once
 
 namespace SPK
 {
@@ -48,7 +46,11 @@ namespace SPK
 		* @brief Constructor of interpolator
 		* @param NEEDS_DATASET : true if the interpolator needs additional data, false otherwise
 		*/
-		Interpolator(bool NEEDS_DATASET);
+
+		Interpolator(bool NEEDS_DATASET) :
+			SPKObject(),
+			DataHandler(NEEDS_DATASET)
+		{};
 
 		/**
 		* @brief A helper method that linearly interpolates a value
@@ -58,7 +60,11 @@ namespace SPK
 		* @param end : the end value used for the interpolation
 		* @param ratio : the ratio of the interpolation (between 0.0f and 1.0f)
 		*/
-		void interpolateParam(T& result,const T& start,const T& end,float ratio) const;
+		void interpolateParam(T& result, const T& start, const T& end, float ratio) const
+		{
+			result = start * (1.0f - ratio) + end * ratio;
+		};
+
 		
 	private :
 
@@ -88,24 +94,11 @@ namespace SPK
 	typedef Interpolator<Color> ColorInterpolator; /**< @brief Abstract interpolator of colors */
 	typedef Interpolator<float> FloatInterpolator; /**< @brief Abstract interpolator of floats */
 
-	template<typename T>
-	inline Interpolator<T>::Interpolator(bool NEEDS_DATASET) :
-		SPKObject(),
-		DataHandler(NEEDS_DATASET)
-	{}
-
-	template<typename T>
-	inline void Interpolator<T>::interpolateParam(T& result,const T& start,const T& end,float ratio) const
-	{
-		result = start * (1.0f - ratio) + end * ratio;
-	}
-
-	// Specialization for Color
+		// Specialization for Color
 	template<>
-	inline void Interpolator<Color>::interpolateParam(Color& result,const Color& start,const Color& end,float ratio) const
+	void Interpolator<Color>::interpolateParam(Color& result, const Color& start, const Color& end, float ratio) const
 	{
-		result.interpolate(start,end,ratio);
+		result.interpolate(start, end, ratio);
 	}
 }
 
-#endif

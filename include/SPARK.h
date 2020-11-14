@@ -19,8 +19,7 @@
 // 3. This notice may not be removed or altered from any source distribution.	//
 //////////////////////////////////////////////////////////////////////////////////
 
-#ifndef H_SPARK
-#define H_SPARK
+#pragma once
 
 // Core
 #include <SPARK_Core.h>
@@ -75,4 +74,3 @@
 #include "Extensions/IOConverters/SPK_IO_SPKSaver.h"
 #include "Extensions/IOConverters/SPK_IO_SPKLoader.h"
 
-#endif
