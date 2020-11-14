@@ -22,6 +22,7 @@
 #ifndef H_SPK_SIMPLEINTERPOLATOR
 #define H_SPK_SIMPLEINTERPOLATOR
 #include <ppl.h>
+#include "../../Core/SPK_Interpolator.h"
 namespace SPK
 {
 	template<typename T>
