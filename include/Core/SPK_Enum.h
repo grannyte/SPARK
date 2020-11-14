@@ -35,11 +35,11 @@
 enum EnumType { \
 	ENUM_DEF(SPK_ENUM_VALUE) \
 }; \
-template<> SPK_PREFIX std::string getEnumName(EnumType value); \
-template<> SPK_PREFIX EnumType getEnumValue(const std::string& name); \
+template<EnumType> SPK_PREFIX std::string getEnumName(EnumType value); \
+template<EnumType> SPK_PREFIX EnumType getEnumValue(const std::string& name); \
 
 #define SPK_DEFINE_ENUM(EnumType,ENUM_DEF) \
-template<> \
+template<EnumType> \
 std::string getEnumName(EnumType value) { \
 	switch(value) { \
 		ENUM_DEF(SPK_ENUM_CASE) \
@@ -48,7 +48,7 @@ std::string getEnumName(EnumType value) { \
 			return ""; \
 	} \
 } \
-template<> \
+template<EnumType> \
 EnumType getEnumValue(const std::string& str) { \
 	ENUM_DEF(SPK_ENUM_CMP) \
 	SPK_LOG_ERROR("Cannot find a value in " << #EnumType << " for " << str); \
@@ -63,7 +63,7 @@ namespace SPK
 	* @return the name of an enumerated 
 	*/
 	template<typename T>
-	std::string getEnumName(T value);	
+	std::string getEnumName(T value) { return ""; };
 
 	/** 
 	* @brief Gets the value of an enumerated from its string representation
@@ -71,7 +71,7 @@ namespace SPK
 	* @return the value of an enumerated
 	*/
 	template<typename T>
-	T getEnumValue(const std::string& str);	
+	T getEnumValue(const std::string& str) { return T(); };
 
 	/** 
 	* @brief Returns an integer representation of an ORed enum string
