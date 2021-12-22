@@ -24,126 +24,127 @@
 
 namespace SPK
 {
-namespace IO
-{
-	class IOBuffer
+	namespace IO
 	{
-	public :
-
-		IOBuffer(size_t capacity);
-		IOBuffer(size_t,std::istream& is);
-		~IOBuffer();
-
-		const char* getData() const	{ return buf; }
-
-		////////////////////
-		// Size operators //
-		////////////////////
-
-		size_t getSize() const				{ return size; }
-		size_t getCapacity() const			{ return capacity; }
-		size_t getPosition() const			{ return position; }
-
-		void skip(size_t nb) const			{ position += nb; }
-		void setPosition(size_t pos) const	{ position = pos; }
-		void clear()						{ position = size = 0; }
-
-		bool isAtEnd() const				{ return position >= size; }
-
-		//////////////////////////////
-		// Primitive get operations //
-		//////////////////////////////
-
-		const char* get(size_t length) const;
-
-		int32 get32() const
+		class IOBuffer
 		{
-			if (USE_LITTLE_ENDIANS)
-				return *reinterpret_cast<const int32*>(get(4));
-			else
-				return swap32(*reinterpret_cast<const int32*>(get(4)));
-		}
+		public:
 
-		template<class T> T get() const;
+			IOBuffer(size_t capacity);
+			IOBuffer(size_t, std::istream& is);
+			~IOBuffer();
 
-		//////////////////////////////
-		// Primitive put operations //
-		//////////////////////////////
+			const char* getData() const { return buf; }
 
-		void put(char c);
-		void put(const char* c,size_t length);
+			////////////////////
+			// Size operators //
+			////////////////////
 
-		void put32(int32 i)
-		{
-			if (USE_LITTLE_ENDIANS)
-				put(reinterpret_cast<char*>(&i),4);
-			else
-				put(reinterpret_cast<char*>(swap32(i)),4);
-		}
+			size_t getSize() const { return size; }
+			size_t getCapacity() const { return capacity; }
+			size_t getPosition() const { return position; }
 
-		////////////////////////////
-		// Generic put operations //
-		////////////////////////////
+			void skip(size_t nb) const { position += nb; }
+			void setPosition(size_t pos) const { position = pos; }
+			void clear() { position = size = 0; }
 
-		void put(float f)			{ put32(*reinterpret_cast<int32*>(&f)); }
-		void put(double f)			{ float lf32 = f; put32(*reinterpret_cast<int32*>(&lf32)); }
-		void put(uint32 i)			{ put32(*reinterpret_cast<int32*>(&i)); }
-		void put(int32 i)			{ put32(i); }
-		void put(std::string s)		{ put(s.data(),s.size()); put('\0'); }
-		void put(const Vector3D& v)	{ put(v.x); put(v.y); put(v.z); }
-		void put(const Color& c)	{ put(reinterpret_cast<const char*>(&c),4); }
-		void put(bool b)			{ put(static_cast<char>(b ? 0x01 : 0x00)); }
+			bool isAtEnd() const { return position >= size; }
 
-		template<class T>
-		void putArray(const std::vector<T>& t)
-		{
-			put(static_cast<uint32>(t.size()));
-			for (size_t i = 0; i < t.size(); ++i)
-				put(t[i]);
-		}
+			//////////////////////////////
+			// Primitive get operations //
+			//////////////////////////////
 
-		void putBuffer(const IOBuffer& buffer)
-		{
-			put(buffer.getData(),buffer.getSize());
-		}
+			const char* get(size_t length) const;
 
-	private :
+			int32 get32() const
+			{
+				if (USE_LITTLE_ENDIANS)
+					return *reinterpret_cast<const int32*>(get(4));
+				else
+					return swap32(*reinterpret_cast<const int32*>(get(4)));
+			}
 
-		IOBuffer(const IOBuffer& buffer);
+			template<class T> T get() const;
 
-		static const bool USE_LITTLE_ENDIANS;
+			//////////////////////////////
+			// Primitive put operations //
+			//////////////////////////////
 
-		char* buf;
-		size_t capacity;
-		size_t size;
-		mutable size_t position;
+			void put(char c);
+			void put(const char* c, size_t length);
 
-		static int32 swap32(int32 i)
-		{
-			return ((i & 0xFF000000 >> 24) & 0xFF) |
+			void put32(int32 i)
+			{
+				if (USE_LITTLE_ENDIANS)
+					put(reinterpret_cast<char*>(&i), 4);
+				else
+					put(reinterpret_cast<char*>(swap32(i)), 4);
+			}
+
+			////////////////////////////
+			// Generic put operations //
+			////////////////////////////
+
+			void put(float f) { put32(*reinterpret_cast<int32*>(&f)); }
+			void put(double f) { float lf32 = f; put32(*reinterpret_cast<int32*>(&lf32)); }
+			void put(uint32 i) { put32(*reinterpret_cast<int32*>(&i)); }
+			void put(int32 i) { put32(i); }
+			void put(std::string s) { put(s.data(), s.size()); put('\0'); }
+			void put(const Vector3D& v) { put(v.x); put(v.y); put(v.z); }
+			void put(const Color& c) { put(reinterpret_cast<const char*>(&c), 4); }
+			void put(bool b) { put(static_cast<char>(b ? 0x01 : 0x00)); }
+
+			template<class T>
+			void putArray(const std::vector<T>& t)
+			{
+				put(static_cast<uint32>(t.size()));
+				for (size_t i = 0; i < t.size(); ++i)
+					put(t[i]);
+			}
+
+			void putBuffer(const IOBuffer& buffer)
+			{
+				put(buffer.getData(), buffer.getSize());
+			}
+
+		private:
+
+			IOBuffer(const IOBuffer& buffer);
+
+			static const bool USE_LITTLE_ENDIANS;
+
+			char* buf;
+			size_t capacity;
+			size_t size;
+			mutable size_t position;
+
+			static int32 swap32(int32 i)
+			{
+				return ((i & 0xFF000000 >> 24) & 0xFF) |
 					(i & 0x00FF0000 >> 8) |
 					(i & 0x0000FF00 << 8) |
-					(i & 0x000000FF << 24) ;
-		}
+					(i & 0x000000FF << 24);
+			}
 
-		void updateSize(size_t newPosition);
+			void updateSize(size_t newPosition);
 
-		static bool isLittleEndians();
-	};
+			static bool isLittleEndians();
+		};
 
-    ////////////////////////////
-	// Generic get operations //
-	////////////////////////////
+		////////////////////////////
+		// Generic get operations //
+		////////////////////////////
 
-    template<> inline char IOBuffer::get() const	{ return *get(1); }
-    template<> inline float IOBuffer::get() const 	{ int32 i = get32(); return *reinterpret_cast<float*>(&i); }
-	template<> inline uint32 IOBuffer::get() const 	{ int32 i = get32(); return *reinterpret_cast<uint32*>(&i); }
-	template<> inline int32 IOBuffer::get() const	{ return get32(); }
-	template<> inline Color IOBuffer::get() const	{ int32 i = get32(); return *reinterpret_cast<Color*>(&i); }
-	template<> inline bool IOBuffer::get() const	{ return get<char>() != 0; }
+		template<> inline char IOBuffer::get() const { return *get(1); }
+		template<> inline float IOBuffer::get() const { int32 i = get32(); return *reinterpret_cast<float*>(&i); }
+		template<> inline uint32 IOBuffer::get() const { int32 i = get32(); return *reinterpret_cast<uint32*>(&i); }
+		template<> inline int32 IOBuffer::get() const { return get32(); }
+		template<> inline Color IOBuffer::get() const { int32 i = get32(); return *reinterpret_cast<Color*>(&i); }
+		template<> inline bool IOBuffer::get() const { return get<char>() != 0; }
 
-	template<> SPK_PREFIX std::string IOBuffer::get<std::string>() const;
-	template<> SPK_PREFIX Vector3D IOBuffer::get<Vector3D>() const;
-}}
+		template<> SPK_PREFIX std::string IOBuffer::get<std::string>() const;
+		template<> SPK_PREFIX Vector3D IOBuffer::get<Vector3D>() const;
+	}
+}
 
 #endif

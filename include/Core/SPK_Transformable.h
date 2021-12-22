@@ -18,9 +18,10 @@
 //    misrepresented as being the original software.                            //
 // 3. This notice may not be removed or altered from any source distribution.   //
 //////////////////////////////////////////////////////////////////////////////////
-
 #ifndef H_SPK_TRANSFORMABLE
 #define H_SPK_TRANSFORMABLE
+
+#include <Core\SPK_Object.h>
 
 namespace SPK
 {
@@ -41,14 +42,24 @@ namespace SPK
 		* @brief Gets the transform of this transformable
 		* @return the transform of this transformable
 		*/
-		Transform& getTransform();
+
+
+		inline Transform& getTransform()
+		{
+			return transform;
+		}
 
 		/**
 		* @brief Gets the transform of this transformable
 		* This is the const version of getTransform()
 		* @return the transform of this transformable
 		*/
-		const Transform& getTransform() const;
+
+
+		inline const Transform& getTransform() const
+		{
+			return transform;
+		}
 
 		/**
 		* @brief Updates the transform of this transformable
@@ -101,16 +112,6 @@ namespace SPK
 
 		Transform transform;
 	};
-
-	inline Transform& Transformable::getTransform()
-	{
-		return transform;
-	}
-
-	inline const Transform& Transformable::getTransform() const
-	{
-		return transform;
-	}
 
 	inline void Transformable::transformPos(Vector3D& tPos,const Vector3D& pos)
 	{

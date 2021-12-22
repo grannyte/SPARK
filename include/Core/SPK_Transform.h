@@ -23,6 +23,7 @@
 #define H_SPK_TRANSFORM
 
 #include <cstring> // for memcpy
+#include "SPK_Transformable.h"
 
 namespace SPK
 {
