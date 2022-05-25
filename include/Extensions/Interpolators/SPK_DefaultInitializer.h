@@ -19,8 +19,9 @@
 // 3. This notice may not be removed or altered from any source distribution.	//
 //////////////////////////////////////////////////////////////////////////////////
 
-#ifndef H_SPK_DEFAULTINITIALIZER
-#define H_SPK_DEFAULTINITIALIZER
+#pragma once
+
+#include <Core\SPK_Interpolator.h>
 
 namespace SPK
 {
@@ -117,5 +118,3 @@ namespace SPK
 		descriptor.getAttribute("value")->setValue(getDefaultValue());
 	}
 }
-
-#endif

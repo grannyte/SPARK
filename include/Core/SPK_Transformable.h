@@ -18,10 +18,13 @@
 //    misrepresented as being the original software.                            //
 // 3. This notice may not be removed or altered from any source distribution.   //
 //////////////////////////////////////////////////////////////////////////////////
-#ifndef H_SPK_TRANSFORMABLE
-#define H_SPK_TRANSFORMABLE
 
-#include <Core\SPK_Object.h>
+#pragma once
+
+#include "Core\SPK_DEF.h"
+#include "Core\SPK_Object.h"
+#include "Core\SPK_Transform.h"
+#include "Core\SPK_Transformable.h"
 
 namespace SPK
 {
@@ -124,6 +127,5 @@ namespace SPK
 	}
 }
 
-#endif
 
 

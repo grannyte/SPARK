@@ -19,12 +19,10 @@
 // 3. This notice may not be removed or altered from any source distribution.	//
 //////////////////////////////////////////////////////////////////////////////////
 
-#ifndef H_SPK_TRANSFORM
-#define H_SPK_TRANSFORM
+#pragma once
 
 #include <cstring> // for memcpy
-#include "SPK_Transformable.h"
-
+#include "Core\SPK_DEF.h"
 namespace SPK
 {
 	/**
@@ -507,6 +505,3 @@ namespace SPK
 		dest.z = v.x * m[2] + v.y * m[6] + v.z * m[10];
 	}
 }
-
-#endif
-

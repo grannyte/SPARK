@@ -19,8 +19,8 @@
 // 3. This notice may not be removed or altered from any source distribution.	//
 //////////////////////////////////////////////////////////////////////////////////
 
-#ifndef H_SPK_DATAHANDLER
-#define H_SPK_DATAHANDLER
+#pragma once
+#include "Core\SPK_DataSet.h"
 
 namespace SPK
 {
@@ -119,5 +119,3 @@ namespace SPK
 		}
 	}
 };
-
-#endif

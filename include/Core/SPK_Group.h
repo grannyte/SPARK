@@ -26,6 +26,8 @@
 #include <vector>
 #include <list>
 #include <deque>
+#include "Core\SPK_Transformable.h"
+#include "Core\SPK_Emitter.h"
 
 namespace SPK
 {

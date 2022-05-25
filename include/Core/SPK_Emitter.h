@@ -19,8 +19,10 @@
 // 3. This notice may not be removed or altered from any source distribution.	//
 //////////////////////////////////////////////////////////////////////////////////
 
-#ifndef H_SPK_EMITTER
-#define H_SPK_EMITTER
+#pragma once
+#include "Core\SPK_DEF.h"
+#include"Core\SPK_Modifier.h"
+#include "Core\SPK_Transformable.h"
 
 namespace SPK
 {
@@ -359,5 +361,3 @@ namespace SPK
 		return nb;
 	}
 }
-
-#endif

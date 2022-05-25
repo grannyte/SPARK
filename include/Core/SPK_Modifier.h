@@ -19,8 +19,10 @@
 // 3. This notice may not be removed or altered from any source distribution.	//
 //////////////////////////////////////////////////////////////////////////////////
 
-#ifndef H_SPK_MODIFIER
-#define H_SPK_MODIFIER
+#pragma once
+
+#include "Core\SPK_Transformable.h"
+#include "Core\SPK_DataHandler.h"
 
 namespace SPK
 {
@@ -155,5 +157,3 @@ namespace SPK
 		descriptor.getAttribute("local")->setValueOptionalOnFalse(isLocalToSystem());
 	}
 }
-
-#endif

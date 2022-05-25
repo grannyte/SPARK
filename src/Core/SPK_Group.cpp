@@ -24,6 +24,7 @@
 
 #include <SPARK_Core.h>
 #include <ppl.h>
+#define _SILENCE_AMP_DEPRECATION_WARNINGS
 #include <amp.h>
 namespace SPK
 {

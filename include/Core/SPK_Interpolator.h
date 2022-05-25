@@ -20,6 +20,9 @@
 //////////////////////////////////////////////////////////////////////////////////
 #pragma once
 
+#include "Core\SPK_Object.h"
+#include "Core\SPK_DataHandler.h"
+
 namespace SPK
 {
 	class Group;
@@ -96,7 +99,7 @@ namespace SPK
 
 		// Specialization for Color
 	template<>
-	void Interpolator<Color>::interpolateParam(Color& result, const Color& start, const Color& end, float ratio) const
+	inline void Interpolator<Color>::interpolateParam(Color& result, const Color& start, const Color& end, float ratio) const
 	{
 		result.interpolate(start, end, ratio);
 	}

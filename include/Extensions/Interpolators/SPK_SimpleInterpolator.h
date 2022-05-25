@@ -19,9 +19,9 @@
 // 3. This notice may not be removed or altered from any source distribution.	//
 //////////////////////////////////////////////////////////////////////////////////
 
-#ifndef H_SPK_SIMPLEINTERPOLATOR
-#define H_SPK_SIMPLEINTERPOLATOR
+#pragma once
 #include <ppl.h>
+#include <Core\SPK_Group.h>
 namespace SPK
 {
 	template<typename T>
@@ -112,13 +112,13 @@ namespace SPK
 	}
 
 	template<typename T>
-	void SimpleInterpolator<T>::interpolate(T* data,Group& group,DataSet* dataSet) const
+	inline void SimpleInterpolator<T>::interpolate(T* data,Group& group,DataSet* dataSet) const
 	{
 
 		if (group.getNbParticles() < 500)
 		{
-			for (GroupIterator particleIt(group); !particleIt.end(); ++particleIt)
-				Interpolator<T>::interpolateParam(data[particleIt->getIndex()], deathValue, birthValue, particleIt->getEnergy());
+			for (int i =0; i<group.getNbParticles();++i)
+				Interpolator<T>::interpolateParam(data[i], deathValue, birthValue, group.getParticle(i).getEnergy());
 
 		}
 		else
@@ -154,5 +154,3 @@ namespace SPK
 		descriptor.getAttribute("values")->setValues(tmpValues,2);
 	}
 }
-
-#endif
