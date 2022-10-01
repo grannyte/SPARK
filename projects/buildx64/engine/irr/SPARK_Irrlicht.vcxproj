@@ -154,16 +154,25 @@
     <LibraryPath Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)Irrlich trunk FVF\lib\Win32-VisualStudio;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(VC_IncludePath);$(SolutionDir)Irrlich trunk FVF\include;$(SolutionDir)sparkengine\spark2\include\Core;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)Irrlich trunk FVF\include;$(SolutionDir)sparkengine\spark2\include\Core;$(IncludePath)</IncludePath>
     <LibraryPath>$(VC_LibraryPath_x64);$(SolutionDir)Irrlich trunk FVF\lib\Win64-VisualStudio;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
-    <IncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);$(SolutionDir)Irrlich trunk FVF\include;</IncludePath>
+    <IncludePath>$(SolutionDir)Irrlich trunk FVF\include;$(SolutionDir)sparkengine\spark2\include\Core;$(IncludePath)</IncludePath>
     <LibraryPath>$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64);$(SolutionDir)Irrlich trunk FVF\lib\Win64-visualStudio</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|Win32'">
     <OutDir>$(SolutionDir)sparkengine\spark2\lib\(Windows@Visual Studio 10 Win32)\dynamic\RelWithDebInfo\</OutDir>
-    <IncludePath>$(SolutionDir)Irrlich trunk FVF\include;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)Irrlich trunk FVF\include;$(SolutionDir)sparkengine\spark2\include\Core;$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|Win32'">
+    <IncludePath>$(SolutionDir)Irrlich trunk FVF\include;$(SolutionDir)sparkengine\spark2\include\Core;$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <IncludePath>$(SolutionDir)Irrlich trunk FVF\include;$(SolutionDir)sparkengine\spark2\include\Core;$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <IncludePath>$(SolutionDir)Irrlich trunk FVF\include;$(SolutionDir)sparkengine\spark2\include\Core;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -193,13 +202,15 @@
       <FloatingPointModel>Fast</FloatingPointModel>
       <ControlFlowGuard>Guard</ControlFlowGuard>
       <BrowseInformation>false</BrowseInformation>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
       <CompileAsManaged>false</CompileAsManaged>
       <SDLCheck>false</SDLCheck>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <EnableParallelCodeGeneration>false</EnableParallelCodeGeneration>
-      <SupportJustMyCode>true</SupportJustMyCode>
+      <SupportJustMyCode>false</SupportJustMyCode>
       <CreateHotpatchableImage>true</CreateHotpatchableImage>
+      <ConformanceMode>false</ConformanceMode>
+      <EnableModules>true</EnableModules>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;SPK_IRR_EXPORT;SPK_CORE_IMPORT;CMAKE_INTDIR=\"Debug\";SPARK_Irrlicht_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -250,13 +261,17 @@
       <AssemblerListingLocation>Debug</AssemblerListingLocation>
       <ObjectFileName>$(IntDir)</ObjectFileName>
       <ProgramDataBaseFileName>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_IRR_debug.pdb</ProgramDataBaseFileName>
-      <FloatingPointModel>Strict</FloatingPointModel>
+      <FloatingPointModel>Fast</FloatingPointModel>
       <IntrinsicFunctions>false</IntrinsicFunctions>
-      <EnableEnhancedInstructionSet>NotSet</EnableEnhancedInstructionSet>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
       <FloatingPointExceptions>true</FloatingPointExceptions>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <MinimalRebuild>false</MinimalRebuild>
       <OmitFramePointers>false</OmitFramePointers>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <ConformanceMode>false</ConformanceMode>
+      <EnableModules>true</EnableModules>
+      <SDLCheck>false</SDLCheck>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;SPK_IRR_EXPORT;SPK_CORE_IMPORT;CMAKE_INTDIR=\"Debug\";SPARK_Irrlicht_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -329,6 +344,7 @@
       <LanguageStandard>stdcpplatest</LanguageStandard>
       <ControlFlowGuard>Guard</ControlFlowGuard>
       <ConformanceMode>false</ConformanceMode>
+      <EnableModules>true</EnableModules>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_IRR_EXPORT;SPK_CORE_IMPORT;CMAKE_INTDIR=\"Release\";SPARK_Irrlicht_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -382,8 +398,8 @@
       <ProgramDataBaseFileName>$(SolutionDir)sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/SPARK_IRR.pdb</ProgramDataBaseFileName>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
-      <EnableEnhancedInstructionSet>StreamingSIMDExtensions2</EnableEnhancedInstructionSet>
-      <FloatingPointModel>Precise</FloatingPointModel>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <FunctionLevelLinking>false</FunctionLevelLinking>
       <WholeProgramOptimization>true</WholeProgramOptimization>
@@ -402,6 +418,9 @@
       <SDLCheck>false</SDLCheck>
       <StringPooling>false</StringPooling>
       <MinimalRebuild>true</MinimalRebuild>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <ConformanceMode>false</ConformanceMode>
+      <EnableModules>true</EnableModules>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_IRR_EXPORT;SPK_CORE_IMPORT;CMAKE_INTDIR=\"Release\";SPARK_Irrlicht_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
