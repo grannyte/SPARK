@@ -210,7 +210,8 @@
       <SupportJustMyCode>false</SupportJustMyCode>
       <CreateHotpatchableImage>true</CreateHotpatchableImage>
       <ConformanceMode>false</ConformanceMode>
-      <EnableModules>true</EnableModules>
+      <EnableModules>
+      </EnableModules>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;SPK_IRR_EXPORT;SPK_CORE_IMPORT;CMAKE_INTDIR=\"Debug\";SPARK_Irrlicht_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -270,7 +271,8 @@
       <OmitFramePointers>false</OmitFramePointers>
       <LanguageStandard>stdcpplatest</LanguageStandard>
       <ConformanceMode>false</ConformanceMode>
-      <EnableModules>true</EnableModules>
+      <EnableModules>
+      </EnableModules>
       <SDLCheck>false</SDLCheck>
     </ClCompile>
     <ResourceCompile>
@@ -310,7 +312,7 @@
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <RuntimeTypeInfo>true</RuntimeTypeInfo>
-      <WarningLevel>Level1</WarningLevel>
+      <WarningLevel>Level2</WarningLevel>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_IRR_EXPORT;SPK_CORE_IMPORT;CMAKE_INTDIR="Release";SPARK_Irrlicht_EXPORTS;%(PreprocessorDefinitions);_ENABLE_EXTENDED_ALIGNED_STORAGE</PreprocessorDefinitions>
       <AssemblerListingLocation>Release</AssemblerListingLocation>
@@ -336,7 +338,8 @@
       <Optimization>MaxSpeed</Optimization>
       <FloatingPointExceptions>false</FloatingPointExceptions>
       <SDLCheck>false</SDLCheck>
-      <StringPooling>true</StringPooling>
+      <StringPooling>
+      </StringPooling>
       <MinimalRebuild>false</MinimalRebuild>
       <CreateHotpatchableImage>false</CreateHotpatchableImage>
       <BufferSecurityCheck>true</BufferSecurityCheck>
@@ -344,7 +347,8 @@
       <LanguageStandard>stdcpplatest</LanguageStandard>
       <ControlFlowGuard>Guard</ControlFlowGuard>
       <ConformanceMode>false</ConformanceMode>
-      <EnableModules>true</EnableModules>
+      <EnableModules>
+      </EnableModules>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_IRR_EXPORT;SPK_CORE_IMPORT;CMAKE_INTDIR=\"Release\";SPARK_Irrlicht_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -385,7 +389,7 @@
     <ClCompile>
       <AdditionalOptions> /Zm1000  /Qvec-report:2 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(SolutionDir)sparkengine/spark2/include;$(SolutionDir)Irrlich trunk FVF\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <ExceptionHandling>false</ExceptionHandling>
+      <ExceptionHandling>Sync</ExceptionHandling>
       <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
@@ -416,11 +420,13 @@
       <Optimization>MaxSpeed</Optimization>
       <FloatingPointExceptions>true</FloatingPointExceptions>
       <SDLCheck>false</SDLCheck>
-      <StringPooling>false</StringPooling>
-      <MinimalRebuild>true</MinimalRebuild>
+      <StringPooling>
+      </StringPooling>
+      <MinimalRebuild>false</MinimalRebuild>
       <LanguageStandard>stdcpplatest</LanguageStandard>
       <ConformanceMode>false</ConformanceMode>
-      <EnableModules>true</EnableModules>
+      <EnableModules>
+      </EnableModules>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;SPK_IRR_EXPORT;SPK_CORE_IMPORT;CMAKE_INTDIR=\"Release\";SPARK_Irrlicht_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
