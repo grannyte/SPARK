@@ -35,30 +35,16 @@ namespace scene
 	{
 	public : 
 
-		CSPKObjectNode<T>(const SPK::Ref<T>& object,ISceneNode* parent,ISceneManager* mgr,s32 id=-1) :
-			ISceneNode(parent,mgr,id),
+		CSPKObjectNode<T>(const SPK::Ref<T>& object,std::shared_ptr<ISceneManager> mgr,s32 id=-1) :
+			ISceneNode(mgr,id),
 			SPKObject(object) {}
 
-		CSPKObjectNode<T>(const CSPKObjectNode<T>& object,ISceneNode* newParent = NULL,ISceneManager* newManager = NULL) :
-			ISceneNode(NULL,NULL)
+		virtual std::shared_ptr<ISceneNode> clone(std::shared_ptr<ISceneNode> newParent = NULL, std::shared_ptr<ISceneManager> newManager = NULL)
 		{
-			SPKObject = SPK::SPKObject::copy(object.SPKObject);
-
-			if (newParent == NULL)
-				newParent = object.Parent;
-			if (newManager == NULL)
-				newManager = object.SceneManager;
-
-			setParent(newParent);		
-			cloneMembers(const_cast<CSPKObjectNode<T>*>(&object),newManager);
-		}
-
-		virtual CSPKObjectNode<T>* clone(ISceneNode* newParent = NULL,ISceneManager* newManager = NULL)
-		{
-			CSPKObjectNode<T>* o = new CSPKObjectNode<T>(*this,newParent,newManager);
-			if (Parent != NULL)
-				o->drop();
-			return o;
+			//auto o = std::make_shared< CSPKObjectNode<T>>(*this,newParent,newManager);
+			//if (Parent.lock())
+			//	Parent.lock()->addChild(o);
+			return nullptr;
 		}
 
 		const SPK::Ref<T>& getSPKObject() { return SPKObject; }

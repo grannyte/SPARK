@@ -36,8 +36,8 @@ namespace SPK
 
 		struct SPK_IRR_PREFIX ShaderCB : public irr::video::IShaderConstantSetCallBack
 		{
-			irr::scene::ISceneManager* currsmgr;
-			ShaderCB(irr::video::E_DRIVER_TYPE currentdriver, irr::scene::ISceneManager* smgr) :pos(0, 0, 0)
+			std::weak_ptr<irr::scene::ISceneManager> currsmgr;
+			ShaderCB(irr::video::E_DRIVER_TYPE currentdriver, std::shared_ptr<irr::scene::ISceneManager> smgr) :pos(0, 0, 0)
 			{
 				Currentdriver = currentdriver;
 				currsmgr = smgr;

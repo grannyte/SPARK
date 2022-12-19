@@ -64,7 +64,7 @@ namespace scene
 		* @param initialized : tru to initialize the system, false not to
 		* @param id : the ID of the node
 		*/
-		CSPKParticleSystemNode(ISceneNode* parent,ISceneManager* mgr,bool worldTransformed = true,bool initialize = true,s32 id=-1);
+		CSPKParticleSystemNode(std::shared_ptr<ISceneManager> mgr,bool worldTransformed = true,bool initialize = true,s32 id=-1);
 
 		/**
 		* @brief Constructor of CSPKParticleSystemNode from a System
@@ -75,14 +75,14 @@ namespace scene
 		* @param worldTransformed : true to emit particles in world, false to emit them localy
 		* @param id : the ID of the node
 		*/
-		CSPKParticleSystemNode(const SPK::Ref<SPK::System>& system,ISceneNode* parent,ISceneManager* mgr,bool worldTransformed = true,s32 id=-1);
+		CSPKParticleSystemNode(const SPK::Ref<SPK::System>& system,std::shared_ptr<ISceneManager> mgr,bool worldTransformed = true,s32 id=-1);
 
 		/**
 		* @brief Copy constructor of CSPKParticleSystemNode
 		*/
-		CSPKParticleSystemNode(const CSPKParticleSystemNode& system,ISceneNode* newParent = NULL,ISceneManager* newManager = NULL);
+		CSPKParticleSystemNode(const std::shared_ptr<CSPKParticleSystemNode> system, std::shared_ptr < ISceneManager> newManager = NULL);
 
-		virtual CSPKParticleSystemNode* clone(ISceneNode* newParent = NULL,ISceneManager* newManager = NULL);
+		virtual std::shared_ptr<ISceneNode> clone(std::shared_ptr<ISceneNode> newParent = NULL, std::shared_ptr<ISceneManager> newManager = NULL);
 
 
 		~CSPKParticleSystemNode()

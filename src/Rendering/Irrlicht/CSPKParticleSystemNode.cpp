@@ -31,12 +31,11 @@ namespace irr
 namespace scene
 {
 	CSPKParticleSystemNode::CSPKParticleSystemNode(
-		ISceneNode* parent,
-		ISceneManager* mgr,
+		std::shared_ptr<ISceneManager> mgr,
 		bool worldTransformed,
 		bool initialize,
 		s32 id) :
-			irr::scene::ISceneNode(parent,mgr,id),
+			irr::scene::ISceneNode(mgr,id),
 			SPKSystem(SPK::System::create(initialize)),
 			worldTransformed(worldTransformed),
 			onlyWhenVisible(false),
@@ -47,19 +46,16 @@ namespace scene
 		pid = GetCurrentThreadId();
 		SPKSystem->enableAABBComputation(true); // as culling is enabled by default in Irrlicht
 
-		if (parent != NULL && !SPKSystem->isInitialized())
-			SPK_LOG_WARNING("CSPKParticleSystemNode(ISceneNode*,ISceneManager*,bool,bool,s32) - A uninitialized system should have a NULL parent");
 
 		Gate.unlock();
 	}
 
 	CSPKParticleSystemNode::CSPKParticleSystemNode(
 		const SPK::Ref<SPK::System>& system,
-		ISceneNode* parent,
-		ISceneManager* mgr,
+		std::shared_ptr<ISceneManager> mgr,
 		bool worldTransformed,
 		s32 id) :
-			irr::scene::ISceneNode(parent,mgr,id),
+			irr::scene::ISceneNode(mgr,id),
 			SPKSystem(system),
 			worldTransformed(worldTransformed),
 			onlyWhenVisible(false),
@@ -72,47 +68,40 @@ namespace scene
 		{
 			SPK_LOG_ERROR("CSPKParticleSystemNode(const Ref<System>&,ISceneNode*,ISceneManager*,bool,s32) - The underlying system must not be NULL");
 		}
-		else if (parent != NULL && !SPKSystem->isInitialized())
-		{
-			SPK_LOG_WARNING("CSPKParticleSystemNode(const Ref<System>&,ISceneNode*,ISceneManager*,bool,s32) - A uninitialized system should have a NULL parent");
-		}
 		Gate.unlock();
 	}
 
 	CSPKParticleSystemNode::CSPKParticleSystemNode(
-		const CSPKParticleSystemNode& system,
-		ISceneNode* newParent,
-		ISceneManager* newManager) :
+		const  std::shared_ptr<CSPKParticleSystemNode> system,
+		std::shared_ptr<ISceneManager> newManager) :
 			ISceneNode(NULL,NULL),
-			worldTransformed(system.worldTransformed),
-			onlyWhenVisible(system.onlyWhenVisible),
-			alive(system.alive),
+			worldTransformed(system->worldTransformed),
+			onlyWhenVisible(system->onlyWhenVisible),
+			alive(system->alive),
 			lastUpdatedTime(0)
 	{
 		Gate.lock();
 		pid = GetCurrentThreadId();
-		SPKSystem = SPK::SPKObject::copy(system.SPKSystem);
+		SPKSystem = SPK::SPKObject::copy(system->SPKSystem);
 
-		if (newParent == NULL)
-			newParent = system.Parent;
+			Parent = system->Parent;
 		if (newManager == NULL)
-			newManager = system.SceneManager;
+			newManager = system->SceneManager.lock();
 
-		setParent(newParent);
 		
 		if (getParent() != NULL && !SPKSystem->isInitialized())
 			SPK_LOG_WARNING("CSPKParticleSystemNode(const CSPKParticleSystemNode&,ISceneNode*,ISceneManager*) - A uninitialized system should have a NULL parent");
 		
-		cloneMembers(const_cast<CSPKParticleSystemNode*>(&system),newManager);
+		cloneMembers(std::const_pointer_cast<CSPKParticleSystemNode>(system),newManager);
 
 		Gate.unlock();
 	}
 
-	CSPKParticleSystemNode* CSPKParticleSystemNode::clone(ISceneNode* newParent,ISceneManager* newManager)
+	std::shared_ptr<ISceneNode> CSPKParticleSystemNode::clone(std::shared_ptr<ISceneNode> newParent, std::shared_ptr<ISceneManager> newManager)
 	{
-		CSPKParticleSystemNode* nb = new CSPKParticleSystemNode(*this,newParent,newManager);
-		if (Parent != NULL)
-			nb->drop();
+		auto nb =  std::make_shared<CSPKParticleSystemNode>(std::dynamic_pointer_cast<CSPKParticleSystemNode>(shared_from_this()),  newManager);
+		if (Parent.lock() != nullptr)
+			Parent.lock()->addChild(nb);
 		return nb;
 	}
 
@@ -127,7 +116,7 @@ namespace scene
 	{
 		const SPK::Ref<SPK::Renderer>* renderer = &SPKSystem->getGroup(0)->getRenderer();
 		((const SPK::Ref<SPK::IRR::IRRRenderer>*)(renderer))->operator->()->callback->pos = getAbsolutePosition();
-		SceneManager->getVideoDriver()->setTransform(video::ETS_WORLD, AbsoluteTransformation);
+		SceneManager.lock()->getVideoDriver()->setTransform(video::ETS_WORLD, AbsoluteTransformation);
 		//tasks.wait();
 		Gate.lock();
         SPKSystem->renderParticles();
@@ -137,7 +126,7 @@ namespace scene
 	void CSPKParticleSystemNode::OnRegisterSceneNode()
 	{
 		if (IsVisible && alive)
-			SceneManager->registerNodeForRendering(this,irr::scene::ESNRP_TRANSPARENT_EFFECT); // Draws in transparent effect pass (may be optimized)
+			SceneManager.lock()->registerNodeForRendering(std::dynamic_pointer_cast<ISceneNode>(shared_from_this()), irr::scene::ESNRP_TRANSPARENT_EFFECT); // Draws in transparent effect pass (may be optimized)
 
        ISceneNode::OnRegisterSceneNode();
 	}
@@ -187,7 +176,7 @@ namespace scene
 		{
 			if (SPKSystem->getGroup(i)->isDistanceComputationEnabled())
 			{
-				core::vector3df pos = SceneManager->getActiveCamera()->getAbsolutePosition();
+				core::vector3df pos = SceneManager.lock()->getActiveCamera()->getAbsolutePosition();
 				if (!worldTransformed)
 				{
 					core::matrix4 invTransform;

@@ -47,8 +47,8 @@ namespace IRR
 		services->setVertexShaderConstant("view", view.pointer(), 16);
 		services->setVertexShaderConstant("Projection", Projection.pointer(), 16);
 		irr::core::vector3df camvec;
-		if (currsmgr->getActiveCamera())
-			camvec = currsmgr->getActiveCamera()->getAbsolutePosition() - pos;
+		if (currsmgr.lock()->getActiveCamera())
+			camvec = currsmgr.lock()->getActiveCamera()->getAbsolutePosition() - pos;
 		else
 			printf("Camera is NULL\n");
 		services->setVertexShaderConstant("camvect", (irr::f32*)&camvec, 3);
