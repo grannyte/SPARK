@@ -94,7 +94,7 @@ namespace SPK
 
 							normal.normalize();
 
-							// Gets the normal components of the velocities
+							// Gets the normal Properties of the velocities
 							Vector3D normal0 = normal * dotProduct(normal,particle0.velocity());
 							Vector3D normal1 = normal * dotProduct(normal,particle1.velocity());
 
@@ -120,7 +120,7 @@ namespace SPK
 							else
 							{
 								// Else classic collision equations are applied
-								// Tangent components of the velocities are left untouched
+								// Tangent Properties of the velocities are left untouched
 								float elasticityM0 = elasticity * m0;
 								float elasticityM1 = elasticity * m1;
 								float invM01 = 1 / (m0 + m1);

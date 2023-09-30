@@ -26,7 +26,7 @@
 
 namespace SPK
 {
-	/** @brief A class defining a 32 bits color (4 components stored in rgba) */
+	/** @brief A class defining a 32 bits color (4 Properties stored in rgba) */
 	class Color
 	{
 	public :
@@ -221,7 +221,7 @@ namespace SPK
 
 	/**
 	* @brief Checks if 2 colors are equal
-	* All components of the colors must be equal for 2 colors to be equal
+	* All Properties of the colors must be equal for 2 colors to be equal
 	* @param c0 : the first color
 	* @param c1 : the second color
 	* return true if the 2 colors are equal, false if not
