@@ -323,7 +323,7 @@
       <BufferSecurityCheck>true</BufferSecurityCheck>
       <CompileAsManaged>false</CompileAsManaged>
       <LanguageStandard>stdcpplatest</LanguageStandard>
-      <ControlFlowGuard>false</ControlFlowGuard>
+      <ControlFlowGuard>Guard</ControlFlowGuard>
       <ConformanceMode>false</ConformanceMode>
       <EnableModules>
       </EnableModules>
