@@ -84,7 +84,7 @@ namespace scene
 		pid = GetCurrentThreadId();
 		SPKSystem = SPK::SPKObject::copy(system->SPKSystem);
 
-			Parent = system->Parent;
+			rawParent = system->rawParent;
 		if (newManager == NULL)
 			newManager = system->SceneManager.lock();
 
@@ -100,8 +100,8 @@ namespace scene
 	std::shared_ptr<ISceneNode> CSPKParticleSystemNode::clone(std::shared_ptr<ISceneNode> newParent, std::shared_ptr<ISceneManager> newManager)
 	{
 		auto nb =  std::make_shared<CSPKParticleSystemNode>(std::dynamic_pointer_cast<CSPKParticleSystemNode>(shared_from_this()),  newManager);
-		if (Parent.lock() != nullptr)
-			Parent.lock()->addChild(nb);
+		if (rawParent != nullptr)
+			rawParent->addChild(nb);
 		return nb;
 	}
 
