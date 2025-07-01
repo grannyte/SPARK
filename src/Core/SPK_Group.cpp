@@ -182,7 +182,7 @@ namespace SPK
 			//std::cout << "nbBorn : " << nbBorn << " still : " << still << std::endl;
 
 
-
+#if 0
 			if (false && getNbParticles() > 50000)
 			{
 
@@ -212,7 +212,9 @@ namespace SPK
 						energies[idx] = 1.0f - age[idx] / lifeTimes[idx];
 				});
 			}
-			else if (getNbParticles() > 5000)
+			else 
+#endif
+			if (getNbParticles() > 5000)
 			{
 				memcpy(particleData.oldPositions, particleData.positions, sizeof(Vector3D)*getNbParticles());
 				Concurrency::parallel_for((size_t)0, getNbParticles(), [&](size_t i){
