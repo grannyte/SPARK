@@ -47,7 +47,7 @@
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
     <PlatformToolset>v143</PlatformToolset>
-    <EnableASAN>false</EnableASAN>
+    <EnableASAN>true</EnableASAN>
     <UseDebugLibraries>true</UseDebugLibraries>
     <EnableFuzzer>false</EnableFuzzer>
   </PropertyGroup>
@@ -64,7 +64,8 @@
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <PlatformToolset>v143</PlatformToolset>
     <CLRSupport>false</CLRSupport>
-    <EnableASAN>false</EnableASAN>
+    <EnableASAN>
+    </EnableASAN>
     <PreferredToolArchitecture>x64</PreferredToolArchitecture>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
