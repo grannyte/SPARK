@@ -1119,3 +1119,14 @@ namespace SPK
 		descriptor.getAttribute("radius")->setValues(tmpRadiuses,tmpRadiuses[0] == tmpRadiuses[1] ? 1 : 2);
 	}
 }
+
+
+bool SPK::System::isStill() const
+{
+	for (size_t i = 0; i < getNbGroups(); ++i)
+	{
+		if (!getGroup(i)->isStill())
+			return false;
+	}
+	return true;
+}

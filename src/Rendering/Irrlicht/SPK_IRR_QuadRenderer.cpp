@@ -275,7 +275,7 @@ namespace IRR
 		else
 		{
 
-		//	scaleQuadVectors(particle, scaleX, scaleY);
+			scaleQuadVectors(particle, scaleX, scaleY);
 			FillBufferColorAndVertex(particle, renderBuffer);
 		}
 	}

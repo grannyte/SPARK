@@ -177,7 +177,8 @@ namespace IRR
 		// According to Irrlicht coordinates system, quads are drawn in clockwise order
 		// Note that the quad side points towards the left as it is a left handed system
 		renderBuffer.setNextVertex(particle.position());
-		renderBuffer.setNextScale(scaleX, scaleY);
+		float size = particle.getParam(PARAM_SCALE);
+		renderBuffer.setNextScale(scaleX* size, scaleY* size);
 		renderBuffer.setNextColor(particle.getColor());
 	}
 	inline void IRRQuadRenderer::FillBufferColorAndVertex(const Particle& particle, IRRBuffer& renderBuffer, int position, bool rotateandscale, bool computeorientation) const
@@ -187,8 +188,8 @@ namespace IRR
 
 		
 
-
-		renderBuffer.setScale(scaleX, scaleY,position);
+		float size = particle.getParam(PARAM_SCALE);
+		renderBuffer.setScale(scaleX* size, scaleY* size,position);
 
 		renderBuffer.setVertex(particle.position(), position);
 

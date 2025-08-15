@@ -40,14 +40,10 @@ namespace scene
 			worldTransformed(worldTransformed),
 			onlyWhenVisible(false),
 			alive(true),
-			lastUpdatedTime(0)
+			lastUpdatedTime(0),
+		renderPass(irr::scene::ESNRP_TRANSPARENT_EFFECT)
 	{
-		Gate.lock();
-		pid = GetCurrentThreadId();
 		SPKSystem->enableAABBComputation(true); // as culling is enabled by default in Irrlicht
-
-
-		Gate.unlock();
 	}
 
 	CSPKParticleSystemNode::CSPKParticleSystemNode(
@@ -60,15 +56,13 @@ namespace scene
 			worldTransformed(worldTransformed),
 			onlyWhenVisible(false),
 			alive(true),
-			lastUpdatedTime(0)
+			lastUpdatedTime(0),
+		renderPass(irr::scene::ESNRP_TRANSPARENT_EFFECT)
 	{
-		Gate.lock();
-		pid = GetCurrentThreadId();
 		if (SPKSystem == NULL)
 		{
 			SPK_LOG_ERROR("CSPKParticleSystemNode(const Ref<System>&,ISceneNode*,ISceneManager*,bool,s32) - The underlying system must not be NULL");
 		}
-		Gate.unlock();
 	}
 
 	CSPKParticleSystemNode::CSPKParticleSystemNode(
@@ -78,10 +72,9 @@ namespace scene
 			worldTransformed(system->worldTransformed),
 			onlyWhenVisible(system->onlyWhenVisible),
 			alive(system->alive),
-			lastUpdatedTime(0)
+			lastUpdatedTime(0),
+		renderPass(irr::scene::ESNRP_TRANSPARENT_EFFECT)
 	{
-		Gate.lock();
-		pid = GetCurrentThreadId();
 		SPKSystem = SPK::SPKObject::copy(system->SPKSystem);
 
 			rawParent = system->rawParent;
@@ -94,7 +87,6 @@ namespace scene
 		
 		cloneMembers(std::const_pointer_cast<CSPKParticleSystemNode>(system),newManager);
 
-		Gate.unlock();
 	}
 
 	std::shared_ptr<ISceneNode> CSPKParticleSystemNode::clone(std::shared_ptr<ISceneNode> newParent, std::shared_ptr<ISceneManager> newManager)
@@ -117,16 +109,13 @@ namespace scene
 		const SPK::Ref<SPK::Renderer>* renderer = &SPKSystem->getGroup(0)->getRenderer();
 		((const SPK::Ref<SPK::IRR::IRRRenderer>*)(renderer))->operator->()->callback->pos = getAbsolutePosition();
 		SceneManager.lock()->getVideoDriver()->setTransform(video::ETS_WORLD, AbsoluteTransformation);
-		//tasks.wait();
-		Gate.lock();
         SPKSystem->renderParticles();
-		Gate.unlock();
 	}
 
 	void CSPKParticleSystemNode::OnRegisterSceneNode()
 	{
 		if (IsVisible && alive)
-			SceneManager.lock()->registerNodeForRendering(std::dynamic_pointer_cast<ISceneNode>(shared_from_this()), irr::scene::ESNRP_TRANSPARENT_EFFECT); // Draws in transparent effect pass (may be optimized)
+			SceneManager.lock()->registerNodeForRendering(std::dynamic_pointer_cast<ISceneNode>(shared_from_this()), renderPass); // Draws in transparent effect pass (may be optimized)
 
        ISceneNode::OnRegisterSceneNode();
 	}
@@ -134,8 +123,6 @@ namespace scene
 	void CSPKParticleSystemNode::OnAnimate(u32 timeMs)
 	{
 		//tasks.run([this,timeMs] {
-			Gate.lock();
-			pid = GetCurrentThreadId();
 			ISceneNode::OnAnimate(timeMs);
 
 			if (lastUpdatedTime == 0)
@@ -153,7 +140,6 @@ namespace scene
 
 				alive = SPKSystem->updateParticles((timeMs - lastUpdatedTime) * 0.001f);
 			}
-			Gate.unlock();
 
 			lastUpdatedTime = timeMs;
 		//});

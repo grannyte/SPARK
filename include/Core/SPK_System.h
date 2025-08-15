@@ -200,6 +200,12 @@ namespace SPK
 		*/
 		const Vector3D& getCameraPosition();
 
+		/**
+		* @brief Tells whether the system needs to be animated or not
+		* @return true if the system is still (no active groups), false if it is not
+		*/
+		bool isStill() const;
+
 		///////////////
 		// Step Mode //
 		///////////////

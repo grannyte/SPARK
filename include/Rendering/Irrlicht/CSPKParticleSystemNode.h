@@ -87,8 +87,6 @@ namespace scene
 
 		~CSPKParticleSystemNode()
 		{
-
-			tasks.wait();
 		}
 
 		/**
@@ -159,11 +157,13 @@ namespace scene
 
 		/** @brief Updates the absolute transformation of this Irrlicht Node */
 		virtual void updateAbsolutePosition();
-		SPK::spk_reentran_critical_section Gate;
+
+		void setRenderPass(irr::scene::E_SCENE_NODE_RENDER_PASS pass)
+		{
+			renderPass = pass;
+		}
 	
 	private :
-		concurrency::task_group tasks;
-		unsigned long pid;
 		bool onlyWhenVisible;
 
 		const bool worldTransformed;
@@ -172,6 +172,7 @@ namespace scene
 
         mutable core::aabbox3d<f32> BBox;
 		mutable u32 lastUpdatedTime;
+		irr::scene::E_SCENE_NODE_RENDER_PASS renderPass;
 
 		// This sets the right camera position if distance computation is enabled for a group of the system
 		void updateCameraPosition() const;
