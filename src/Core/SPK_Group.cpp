@@ -307,7 +307,7 @@ namespace SPK
 
 
 
-			if (renderer.renderBuffer == NULL)
+			if (renderer.renderBuffer == NULL && renderer.obj)
 				renderer.renderBuffer = renderer.obj->attachRenderBuffer(*this);
 			// Updates the renderer data
 			if (renderer.obj && isStill() != true)

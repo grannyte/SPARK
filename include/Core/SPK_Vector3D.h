@@ -751,17 +751,17 @@ namespace SPK
 	inline void Vector3D::setMax(const Vector3D& v)
 	{
 
-		x = x < v.x ? x : v.x;
-		y = y < v.y ? y : v.y;
-		z = z < v.z ? z : v.z;
+		x = fmax(x, v.x);
+		y = fmax(y, v.y);
+		z = fmax(z, v.z);
 	}
 
 	inline void Vector3D::setMin(const Vector3D& v)
 	{
 
-		x = x > v.x ? x : v.x;
-		y = y > v.y ? y : v.y;
-		z = z > v.z ? z : v.z;
+		x = fmin(x, v.x);
+		y = fmin(y, v.y);
+		z = fmin(z, v.z);
 	}
 
 	inline float Vector3D::getMax() const

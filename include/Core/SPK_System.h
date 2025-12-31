@@ -281,7 +281,7 @@ namespace SPK
 
 		std::vector<Ref<Group> > groups; // vector containing all the groups of the system
 
-		System(bool initialize = true);
+		System(bool initialize = false);
 		System(const System& system);
 
 		virtual void propagateUpdateTransform();

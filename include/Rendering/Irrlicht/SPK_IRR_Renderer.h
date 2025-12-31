@@ -60,6 +60,15 @@ namespace SPK
 		*/
 		class SPK_IRR_PREFIX IRRRenderer : public Renderer
 		{
+				SPK_START_DESCRIPTION
+				SPK_PARENT_ATTRIBUTES(Renderer)
+				SPK_ATTRIBUTE("blend source function", ATTRIBUTE_TYPE_INT32)
+				SPK_ATTRIBUTE("blend destination function", ATTRIBUTE_TYPE_INT32)
+				SPK_ATTRIBUTE("alpha source", ATTRIBUTE_TYPE_INT32)
+				SPK_ATTRIBUTE("Z write", ATTRIBUTE_TYPE_BOOL)
+				SPK_ATTRIBUTE("Textures", ATTRIBUTE_TYPE_STRING)
+
+				SPK_END_DESCRIPTION
 		public:
 
 			////////////////
@@ -136,6 +145,58 @@ namespace SPK
 			static std::atomic< unsigned int> ShaderMaterialType;
 			static ShaderCB* callback;
 		protected:
+
+			virtual void innerImport(const IO::Descriptor& descriptor) override
+			{
+				Renderer::innerImport(descriptor);
+				const IO::Attribute* attrib = NULL;
+				if (attrib = descriptor.getAttribute("blend source function"))
+					blendSrcFunc = (irr::video::E_BLEND_FACTOR)attrib->getValue<int32>();
+				if (attrib = descriptor.getAttribute("blend destination function"))
+					blendDestFunc = (irr::video::E_BLEND_FACTOR)attrib->getValue<int32>();
+				if (attrib = descriptor.getAttribute("alpha source"))
+					alphaSource = (unsigned int)attrib->getValue<int32>();
+				if (attrib = descriptor.getAttribute("Z write"))
+					material.ZWriteEnable = attrib->getValue<bool>();
+				if (attrib = descriptor.getAttribute("Textures"))
+					{
+					std::string textureNames = attrib->getValue<std::string>();
+					size_t pos = 0;
+					size_t nextPos = 0;
+					int layer = 0;
+					while (layer < irr::video::MATERIAL_MAX_TEXTURES && pos != std::string::npos)
+					{
+						nextPos = textureNames.find(';', pos);
+						std::string textureName = textureNames.substr(pos, nextPos - pos);
+						if (textureName.size() > 0 && device && device->getVideoDriver())
+							material.setTexture(layer, device->getVideoDriver()->getTexture(textureName.c_str()));
+						pos = (nextPos == std::string::npos) ? nextPos : nextPos + 1;
+						++layer;
+					}
+				}
+
+			}
+
+			virtual void innerExport(IO::Descriptor& descriptor) const override
+			{
+				Renderer::innerExport(descriptor);
+				descriptor.getAttribute("blend source function")->setValue<int32>((int32)blendSrcFunc);
+				descriptor.getAttribute("blend destination function")->setValue<int32>((int32)blendDestFunc);
+				descriptor.getAttribute("alpha source")->setValue<int32>((int32)alphaSource);
+				descriptor.getAttribute("Z write")->setValue<bool>(material.ZWriteEnable);
+				std::string textureNames;
+				for (int i = 0; i < irr::video::MATERIAL_MAX_TEXTURES; ++i)
+				{
+					if (material.getTexture(i))
+					{
+						if (textureNames.size() > 0)
+							textureNames += ";";
+						textureNames += material.getTexture(i)->getName().getPath().c_str();
+					}
+				}
+				descriptor.getAttribute("Textures")->setValue<std::string>(textureNames);
+
+			}
 
 			irr::IrrlichtDevice* device;	// the device
 
