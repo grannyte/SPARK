@@ -48,60 +48,6 @@ namespace SPK
 			public QuadRenderBehavior,
 			public Oriented3DRenderBehavior
 		{
-			SPK_IMPLEMENT_OBJECT(IRRQuadRenderer)
-
-			SPK_START_DESCRIPTION
-			SPK_PARENT_ATTRIBUTES(IRRRenderer)
-			SPK_ATTRIBUTE("ScaleX", ATTRIBUTE_TYPE_FLOAT)
-			SPK_ATTRIBUTE("ScaleY", ATTRIBUTE_TYPE_FLOAT)
-			SPK_ATTRIBUTE("TextureAtlasDimensionX", ATTRIBUTE_TYPE_INT32)
-			SPK_ATTRIBUTE("TextureAtlasDimensionY", ATTRIBUTE_TYPE_INT32)
-			SPK_ATTRIBUTE("textureAtlasW", ATTRIBUTE_TYPE_FLOAT)
-			SPK_ATTRIBUTE("textureAtlasH", ATTRIBUTE_TYPE_FLOAT)
-			SPK_ATTRIBUTE("texturingMode", ATTRIBUTE_TYPE_INT32)
-			SPK_END_DESCRIPTION
-		protected:
-
-			virtual void innerImport(const IO::Descriptor& descriptor) override
-			{
-				IRR::IRRRenderer::innerImport(descriptor);
-				const IO::Attribute* attrib = NULL;
-				if (attrib = descriptor.getAttribute("ScaleX"))
-					 scaleX =(attrib->getValue<float>());
-				if (attrib = descriptor.getAttribute("ScaleY"))
-					scaleY = (attrib->getValue<float>());
-				if (attrib = descriptor.getAttribute("TextureAtlasDimensionX"))
-					textureAtlasNbX = (attrib->getValue<int32>());
-				if (attrib = descriptor.getAttribute("TextureAtlasDimensionY"))
-					textureAtlasNbY = (attrib->getValue<int32>());
-				if (attrib = descriptor.getAttribute("textureAtlasW"))
-					textureAtlasW = (attrib->getValue<float>());
-				if (attrib = descriptor.getAttribute("textureAtlasH"))
-					textureAtlasH = (attrib->getValue<float>());
-				if (attrib = descriptor.getAttribute("texturingMode"))
-					setTexturingMode((TextureMode)(attrib->getValue<int32>()));
-
-
-			}
-			virtual void innerExport(IO::Descriptor& descriptor) const override
-			{
-				IRR::IRRRenderer::innerExport(descriptor);
-				IO::Attribute* attrib = NULL;
-				attrib = descriptor.getAttribute("ScaleX");
-				if (attrib) attrib->setValue(scaleX);
-				attrib = descriptor.getAttribute("ScaleY");
-				if (attrib) attrib->setValue(scaleY);
-				attrib = descriptor.getAttribute("TextureAtlasDimensionX");
-				if (attrib) attrib->setValue((int32)textureAtlasNbX);
-				attrib = descriptor.getAttribute("TextureAtlasDimensionY");
-				if (attrib) attrib->setValue((int32)textureAtlasNbY);
-				attrib = descriptor.getAttribute("textureAtlasW");
-				if (attrib) attrib->setValue(textureAtlasW);
-				attrib = descriptor.getAttribute("textureAtlasH");
-				if (attrib) attrib->setValue(textureAtlasH);
-				attrib = descriptor.getAttribute("texturingMode");
-				if (attrib) attrib->setValue((int32)texturingMode);
-			}
 		public:
 
 			/**
@@ -161,6 +107,11 @@ namespace SPK
 			* @return the material texture layer
 			*/
 			const irr::video::SMaterialLayer& getMaterialLayer() const;
+
+		public :
+			spark_description(IRRQuadRenderer, IRRRenderer)
+			(
+			);
 
 		private:
 
