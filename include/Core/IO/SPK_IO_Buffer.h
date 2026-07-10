@@ -76,9 +76,14 @@ namespace SPK
 			void put32(int32 i)
 			{
 				if (USE_LITTLE_ENDIANS)
+				{
 					put(reinterpret_cast<char*>(&i), 4);
+				}
 				else
-					put(reinterpret_cast<char*>(swap32(i)), 4);
+				{
+					int32 swapped = swap32(i);
+					put(reinterpret_cast<char*>(&swapped), 4);
+				}
 			}
 
 			////////////////////////////
@@ -91,7 +96,7 @@ namespace SPK
 			void put(int32 i) { put32(i); }
 			void put(std::string s) { put(s.data(), s.size()); put('\0'); }
 			void put(const Vector3D& v) { put(v.x); put(v.y); put(v.z); }
-			void put(const Color& c) { put(reinterpret_cast<const char*>(&c), 4); }
+			void put(const Color& c) { put32(*reinterpret_cast<const int32*>(&c)); }
 			void put(bool b) { put(static_cast<char>(b ? 0x01 : 0x00)); }
 
 			template<class T>
