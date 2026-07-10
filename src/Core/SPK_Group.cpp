@@ -326,9 +326,9 @@ namespace SPK
 		}
 	}
 
-	void Group::reallocate(size_t capacity)
+	void Group::reallocate(unsigned int capacity)
 	{
-		SPK_ASSERT(capacity != 0,"Group::reallocate(size_t) - Group capacity must not be 0");
+		SPK_ASSERT(capacity != 0,"Group::reallocate(unsigned int) - Group capacity must not be 0");
 
 		if (isInitialized() && (!particleData.initialized || capacity != particleData.maxParticles))
 		{
