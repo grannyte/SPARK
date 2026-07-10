@@ -94,12 +94,12 @@ namespace SPK
 		bool isEnabled(Param param) const;
 
 		size_t getNbParticles() const;
-		unsigned int getCapacity() const;
+		size_t getCapacity() const;
 
 		Particle getParticle(size_t index);
 		const Particle getParticle(size_t index) const;
 
-		void reallocate(unsigned int capacity);
+		void reallocate(size_t capacity);
 		void empty();
 
 		void addEmitter(const Ref<Emitter>& emitter);
@@ -391,10 +391,19 @@ namespace SPK
 			}
 		}
 
+	private :
+		// The reflection/serialization system only supports its fixed set of
+		// BaseType attribute types (32-bit TYPE_UINT included, no 64-bit or
+		// size_t type) -- capacity's real API stays size_t so it can't
+		// truncate at the 32-bit boundary, and these two just narrow/widen
+		// at the reflection boundary only.
+		unsigned int getCapacityAttr() const { return static_cast<unsigned int>(getCapacity()); }
+		void setCapacityAttr(unsigned int capacity) { reallocate(capacity); }
+
 	public :
 		spark_description(Group, Transformable)
 		(
-			spk_attribute(unsigned int, capacity, reallocate, getCapacity);
+			spk_attribute(unsigned int, capacity, setCapacityAttr, getCapacityAttr);
 			spk_attribute(Pair<float>, lifeTime, setLifeTime, getMinLifeTime, getMaxLifeTime);
 			spk_attribute(bool, immortal, setImmortal, isImmortal);
 			spk_attribute(bool, still, setStill, isStill);
@@ -763,9 +772,9 @@ namespace SPK
 		return particleData.nbParticles;
 	}
 
-	inline unsigned int Group::getCapacity() const
+	inline size_t Group::getCapacity() const
 	{
-		return static_cast<unsigned int>(particleData.maxParticles);
+		return particleData.maxParticles;
 	}
 
 	inline void Group::empty()
