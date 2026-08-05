@@ -114,7 +114,7 @@ namespace scene
 
 	void CSPKParticleSystemNode::OnRegisterSceneNode()
 	{
-		if (IsVisible && alive)
+		if (IsVisible && alive && !culled)
 			SceneManager.lock()->registerNodeForRendering(std::dynamic_pointer_cast<ISceneNode>(shared_from_this()), renderPass); // Draws in transparent effect pass (may be optimized)
 
        ISceneNode::OnRegisterSceneNode();
@@ -129,7 +129,22 @@ namespace scene
 				lastUpdatedTime = timeMs - 10;
 			if (worldTransformed)
 				updateAbsolutePosition();
-			if (!onlyWhenVisible || IsVisible)
+
+			culled = false;
+			if (cullWhenOutOfFrustum || maxUpdateDistanceSq >= 0.0f)
+			{
+				auto smgr = SceneManager.lock();
+				const auto cam = smgr ? smgr->getActiveCamera() : nullptr;
+				if (cam)
+				{
+					if (maxUpdateDistanceSq >= 0.0f)
+						culled = (getAbsolutePosition() - cam->getAbsolutePosition()).getLengthSQ() > maxUpdateDistanceSq;
+					if (!culled && cullWhenOutOfFrustum)
+						culled = smgr->isCulled(std::dynamic_pointer_cast<ISceneNode>(shared_from_this()));
+				}
+			}
+
+			if (!culled && (!onlyWhenVisible || IsVisible))
 			{
 				updateCameraPosition();
 				if (!SPKSystem->isAABBComputationEnabled() && AutomaticCullingState != EAC_OFF)

@@ -162,13 +162,33 @@ namespace scene
 		{
 			renderPass = pass;
 		}
-	
+
+		/**
+		* @brief Skips updating and rendering this system once it is culled from the active
+		* camera's frustum (via getAutomaticCulling()/getBoundingBox(), same test isCulled()
+		* uses elsewhere). Off by default: many particle systems never enable AABB computation,
+		* which would make them appear permanently culled.
+		* @param enabled : true to cull, false (default) to always update/render
+		*/
+		void setCullWhenOutOfFrustum(bool enabled) { cullWhenOutOfFrustum = enabled; }
+
+		/**
+		* @brief Skips updating and rendering this system once farther than maxDistance from the
+		* active camera.
+		* @param maxDistance : cutoff distance, or a negative value (default) to disable
+		*/
+		void setMaxUpdateDistance(float maxDistance) { maxUpdateDistanceSq = maxDistance < 0.0f ? -1.0f : maxDistance * maxDistance; }
+
 	private :
 		bool onlyWhenVisible;
 
 		const bool worldTransformed;
 
 		bool alive;
+
+		bool cullWhenOutOfFrustum = false;
+		float maxUpdateDistanceSq = -1.0f;
+		bool culled = false;
 
         mutable core::aabbox3d<f32> BBox;
 		mutable u32 lastUpdatedTime;

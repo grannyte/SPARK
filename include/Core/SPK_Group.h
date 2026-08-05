@@ -401,6 +401,33 @@ namespace SPK
 					});
 			}
 		}
+
+		// Same as moveAllExistingParticle, but the displacement is a function of each particle's
+		// own position instead of one uniform vector - for a globally-shared group whose particles
+		// need to follow different frames depending on where they are (e.g. some riding a rotating
+		// carrier, some not).
+		template<typename DisplacementOf>
+		void moveExistingParticles(DisplacementOf displacementOf)
+		{
+			if (this->getNbParticles() < 1000)
+			{
+				for (int i = 0; i < this->getNbParticles(); i++)
+				{
+					Vector3D d = displacementOf(particleData.positions[i]);
+					particleData.oldPositions[i] += d;
+					particleData.positions[i] += d;
+				}
+			}
+			else
+			{
+				Concurrency::parallel_for(size_t(0), getNbParticles(), [this, &displacementOf](size_t i)
+					{
+						Vector3D d = displacementOf(particleData.positions[i]);
+						particleData.oldPositions[i] += d;
+						particleData.positions[i] += d;
+					});
+			}
+		}
 	protected :
 
 		virtual void innerImport(const IO::Descriptor& descriptor);
