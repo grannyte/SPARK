@@ -456,6 +456,9 @@ namespace SPK
 		static const size_t NB_PARAMETERS = 5;
 		static const float DEFAULT_VALUES[NB_PARAMETERS];
 
+		size_t nbAutoBorn;
+		size_t nbManualBorn;
+
 		// This holds the structure of arrays (SOA) containing data of particles
 		struct ParticleData
 		{
