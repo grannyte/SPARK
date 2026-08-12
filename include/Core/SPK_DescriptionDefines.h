@@ -92,41 +92,30 @@ namespace meta
 	static const bool unique ## _t_ = SPK::meta::attr_name_already_taken<					\
 		_spk_check ## _t_<typename description_root::parentDescription>::value>::value
 
-#define SPK_REGISTER_DESC_TYPE( _tag_ , _type_ )											\
-		template<bool b>																	\
-		struct spk ## _tag_<GET_COUNT(_tag_), b>											\
-		{																					\
-			static const bool isVoid = false;												\
-			typedef _type_ type;															\
-		};																					\
-		INC_COUNT(_tag_)
+/* Registers by declaring an overload rather than by partially specialising spk<tag>:
+   a partial specialisation may not take a dependent non-type argument (C2755), which
+   the index is inside a class template. Never defined -- decltype use only. */
+#define SPK_REGISTER_DESC_TYPE( _tag_ , _type_ , _index_ )									\
+		static _type_ _spk_lookup_ ## _tag_ (SPK::meta::NumOverload<_index_>)
 
 /**
 * @internal
 */
+/* Brace opened by spark_description, which captures the counter bases first. */
 #define _spk_description_body( ... )														\
-		{																					\
 		private:																			\
 			static description_base* _spk_getDescription(_spk_obj* obj)						\
 			{																				\
 				return &obj->_spk_description_obj;											\
 			}																				\
 			template<typename,typename,typename> friend class SPK::DescriptionBase;			\
-			template<int index, bool unused = true>											\
-			struct spkAttr																	\
-			{																				\
-				static const bool isVoid = true;											\
-				typedef SPK::DefaultAttribute<_spk_obj> type;								\
-			};																				\
-			MAKE_COUNTER(Attr);																\
-																							\
-			template<int index, bool unused = true>											\
-			struct spkCtrl																	\
-			{																				\
-				static const bool isVoid = true;											\
-				typedef SPK::DefaultControl<_spk_obj> type;									\
-			};																				\
-			MAKE_COUNTER(Ctrl);																\
+			/* Fallback: a template loses to any exact non-template registration. */		\
+			template<int n>																	\
+			static SPK::DefaultAttribute<_spk_obj>											\
+				_spk_lookup_Attr(SPK::meta::NumOverload<n>);								\
+			template<int n>																	\
+			static SPK::DefaultControl<_spk_obj>											\
+				_spk_lookup_Ctrl(SPK::meta::NumOverload<n>);								\
 																							\
 			/* Workaround for VS2003-2012 : the following structure (Instantiate)         */\
 			/* triggers infinite inheritance if used in class template and defined        */\
@@ -152,6 +141,22 @@ namespace meta
 		public:																				\
 			__VA_ARGS__																		\
 		private:																			\
+			/* Defined after the registrations: for a non-template class the lookup is	*/	\
+			/* bound here, so every overload above must already be visible.				*/	\
+			template<int index, bool unused = true>											\
+			struct spkAttr																	\
+			{																				\
+				typedef decltype(_spk_lookup_Attr(SPK::meta::NumOverload<index>())) type;	\
+				static const bool isVoid =													\
+					SPK::meta::IsSame<type, SPK::DefaultAttribute<_spk_obj> >::value;		\
+			};																				\
+			template<int index, bool unused = true>											\
+			struct spkCtrl																	\
+			{																				\
+				typedef decltype(_spk_lookup_Ctrl(SPK::meta::NumOverload<index>())) type;	\
+				static const bool isVoid =													\
+					SPK::meta::IsSame<type, SPK::DefaultControl<_spk_obj> >::value;			\
+			};																				\
 			Instantiate<spkAttr> _spk_attributes;											\
 			template<int n>																	\
 			typename spkAttr<n>::type* getAttributePtr()									\
@@ -208,6 +213,12 @@ namespace meta
 		typedef SPK::DescriptionBase<description_base,										\
 			_spk_obj, _parentobject_> description_root;										\
 		class description_base : public description_root									\
+		{																					\
+			/* Captured here, not in the body: a macro's arguments -- the registrations	*/	\
+			/* -- are expanded before its replacement list, so a base taken in the body	*/	\
+			/* would come out above every index and make them all negative.				*/	\
+			MAKE_PP_COUNTER(Ctrl);															\
+			MAKE_PP_COUNTER(Attr);															\
 		_spk_description_body
 
 /**
@@ -242,7 +253,8 @@ namespace meta
 										&description_base::_spk_get_ctrl_ ## _name_> _name_;\
 	private:																				\
 		_name_ _spk_control_ ## _name_;														\
-		SPK_REGISTER_DESC_TYPE(Ctrl, _name_);												\
+		static const int ctrlIndex ## _name_ = NEXT_PP_COUNT(Ctrl);								\
+		SPK_REGISTER_DESC_TYPE(Ctrl, _name_, ctrlIndex ## _name_);							\
 		SPK_CHECK_UNIQUENESS(_name_)
 
 /**
@@ -251,7 +263,7 @@ namespace meta
 #define spk_attribute( _type_ , _name_ , _setter_ , ... )									\
 	private:																				\
 		SPK_STRING(name ## _name_, _name_);													\
-		static const int index ## _name_ = GET_COUNT(Attr);									\
+		static const int index ## _name_ = NEXT_PP_COUNT(Attr);								\
 		static void* _spk_get_attr_ ## _name_(_spk_obj* obj)								\
 		{																					\
 			description_base* desc = description_base::_spk_getDescription(obj);			\
@@ -266,7 +278,7 @@ namespace meta
 							   name ## _name_,												\
 							   &description_base::_spk_get_attr_ ## _name_> _name_;			\
 	private:																				\
-		SPK_REGISTER_DESC_TYPE(Attr, _name_);												\
+		SPK_REGISTER_DESC_TYPE(Attr, _name_, index ## _name_);								\
 		SPK_CHECK_UNIQUENESS(_name_)
 
 /**
@@ -275,7 +287,7 @@ namespace meta
 #define spk_array( _type_ , _name_ , _add_ , _remove_ , _clear_ , _getat_ , _getsize_ )		\
 	private:																				\
 		SPK_STRING(name ## _name_, _name_);													\
-		static const int index ## _name_ = GET_COUNT(Attr);									\
+		static const int index ## _name_ = NEXT_PP_COUNT(Attr);								\
 		static void* _spk_get_attr_ ## _name_(_spk_obj* obj)								\
 		{																					\
 			description_base* desc = description_base::_spk_getDescription(obj);			\
@@ -292,29 +304,34 @@ namespace meta
 									name ##_name_,											\
 									&description_base::_spk_get_attr_ ## _name_> _name_;	\
 	private:																				\
-		SPK_REGISTER_DESC_TYPE(Attr, _name_);												\
+		SPK_REGISTER_DESC_TYPE(Attr, _name_, index ## _name_);								\
 		SPK_CHECK_UNIQUENESS(_name_)
 
 /**
 * @internal
 */
+/* Opened by spk_structure, which alone knows the base's arguments. */
 #define _spk_structured_attr_body( ... )													\
-	{																						\
 		private:																			\
 			template<typename,typename,typename o,void (o::*)(),							\
 				void (o::*)(unsigned int),void (o::*)(),unsigned int (o::*)() const,		\
 				unsigned int>																\
 			friend class SPK::StructuredAttributeBase;										\
 																							\
+			template<int n>																	\
+			static SPK::DefaultField<_spk_obj>												\
+				_spk_lookup_Field(SPK::meta::NumOverload<n>);								\
+																							\
+		__VA_ARGS__																			\
+																							\
+		private:																			\
 			template<int index, bool unused = true>											\
 			struct spkField																	\
 			{																				\
-				static const bool isVoid = true;											\
-				typedef SPK::DefaultField<_spk_obj> type;									\
+				typedef decltype(_spk_lookup_Field(SPK::meta::NumOverload<index>())) type;	\
+				static const bool isVoid =													\
+					SPK::meta::IsSame<type, SPK::DefaultField<_spk_obj> >::value;			\
 			};																				\
-			MAKE_COUNTER(Field);															\
-																							\
-		__VA_ARGS__																			\
 	}
 
 /**
@@ -325,7 +342,8 @@ namespace meta
 		class _name_;																		\
 	private:																				\
 		SPK_STRING(name ## _name_, _name_);													\
-		SPK_REGISTER_DESC_TYPE(Attr, _name_);												\
+		static const int index ## _name_ = NEXT_PP_COUNT(Attr);									\
+		SPK_REGISTER_DESC_TYPE(Attr, _name_, index ## _name_);								\
 		SPK_CHECK_UNIQUENESS(_name_);														\
 	public:																					\
 		class _name_																		\
@@ -337,7 +355,21 @@ namespace meta
 				&_spk_obj::_remove_,														\
 				&_spk_obj::_clear_,															\
 				&_spk_obj::_getsize_,														\
-				GET_COUNT(Attr)>															\
+				/* StructuredAttributeBase takes instantiationId - 1 as its own index. */	\
+				index ## _name_ + 1>														\
+		{																					\
+			/* The base is dependent inside a class template, so spk_field must name it	*/	\
+			/* to reach attrName/instantiation at all.									*/	\
+			typedef SPK::StructuredAttributeBase<											\
+				_name_,																		\
+				name ## _name_,																\
+				_spk_obj,																	\
+				&_spk_obj::_create_,														\
+				&_spk_obj::_remove_,														\
+				&_spk_obj::_clear_,															\
+				&_spk_obj::_getsize_,														\
+				index ## _name_ + 1> _spk_sbase;											\
+			MAKE_PP_COUNTER(Field);															\
 		_spk_structured_attr_body
 
 /**
@@ -349,8 +381,9 @@ namespace meta
 		static void* _spk_get_field_ ## _name_(_spk_obj* obj)								\
 		{																					\
 			description_base* desc = description_base::_spk_getDescription(obj);			\
-			void* attr = desc->getAttributePtr<instantiation::index>();						\
-			return &(((instantiation::type*)attr)->_spk_field_ ## _name_);					\
+			void* attr = desc->template getAttributePtr<_spk_sbase::instantiation::index>();	\
+			return &(((typename _spk_sbase::instantiation::type*)attr)						\
+						->_spk_field_ ## _name_);											\
 		}																					\
 	public:																					\
 		typedef SPK::FieldAttribute<_type_,													\
@@ -360,10 +393,11 @@ namespace meta
 									::template extra<unsigned int>							\
 									::template store<SPK_UNPACK_GETTERS_(_spk_obj,__VA_ARGS__)>,\
 									name ## _name_,											\
-									attrName,												\
+									typename _spk_sbase::attrName,							\
 									&_spk_get_field_ ## _name_> _name_;						\
 	private:																				\
 		_name_ _spk_field_ ## _name_;														\
-		SPK_REGISTER_DESC_TYPE(Field, _name_)
+		static const int fieldIndex ## _name_ = NEXT_PP_COUNT(Field);							\
+		SPK_REGISTER_DESC_TYPE(Field, _name_, fieldIndex ## _name_)
 
 #endif

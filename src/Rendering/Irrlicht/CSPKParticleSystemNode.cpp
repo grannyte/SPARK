@@ -115,7 +115,11 @@ namespace scene
 	void CSPKParticleSystemNode::OnRegisterSceneNode()
 	{
 		if (IsVisible && alive && !culled)
-			SceneManager.lock()->registerNodeForRendering(std::dynamic_pointer_cast<ISceneNode>(shared_from_this()), renderPass); // Draws in transparent effect pass (may be optimized)
+		{
+			// registerNodeForRendering takes a non-const reference, so it needs an lvalue.
+			std::shared_ptr<ISceneNode> self = std::dynamic_pointer_cast<ISceneNode>(shared_from_this());
+			SceneManager.lock()->registerNodeForRendering(self, renderPass);
+		}
 
        ISceneNode::OnRegisterSceneNode();
 	}

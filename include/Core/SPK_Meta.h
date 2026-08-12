@@ -412,6 +412,18 @@ namespace meta
 		((sizeof(_spk_count_ ## _tag_ (SPK::meta::Counter<MAX_COUNT + 1>())) / sizeof(bool)) - 1)
 #define INC_COUNT( _tag_ ) \
 		static SPK::meta::Count<GET_COUNT(_tag_) + 2> _spk_count_ ## _tag_ (SPK::meta::Counter<GET_COUNT(_tag_) + 2>)
+
+	// Preprocessor counter, for counting inside a class template. GET_COUNT resolves
+	// its overload set at instantiation time there, when every INC_COUNT is already
+	// visible, so all of a tag's registrations collapse onto one index (C2953).
+#define MAKE_PP_COUNTER( _tag_ ) \
+		static const int _spk_base_ ## _tag_ = __COUNTER__
+
+	// Consumes one __COUNTER__, so call it exactly once per registration and reuse the
+	// stored index. Indices stay contiguous only while one tag's registrations are not
+	// interleaved with another's.
+#define NEXT_PP_COUNT( _tag_ ) \
+		(__COUNTER__ - _spk_base_ ## _tag_ - 1)
 }
 }
 
