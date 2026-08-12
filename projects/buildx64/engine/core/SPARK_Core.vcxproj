@@ -705,11 +705,12 @@
     <ClInclude Include="..\..\..\..\include\Extensions\Zones\SPK_Ring.h" />
     <ClInclude Include="..\..\..\..\include\Extensions\Zones\SPK_Sphere.h" />
     <ClCompile Include="..\..\..\..\src\Core\IO\SPK_IO_Buffer.cpp" />
-    <ClCompile Include="..\..\..\..\src\Core\IO\SPK_IO_Descriptor.cpp" />
-    <ClCompile Include="..\..\..\..\src\Core\IO\SPK_IO_Loader.cpp" />
     <ClCompile Include="..\..\..\..\src\Core\IO\SPK_IO_Manager.cpp" />
-    <ClCompile Include="..\..\..\..\src\Core\IO\SPK_IO_Saver.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Connections.cpp" />
     <ClCompile Include="..\..\..\..\src\Core\SPK_DataSet.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Factory.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_MemoryTracer.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_Types.cpp" />
     <ClCompile Include="..\..\..\..\src\Core\SPK_DEF.cpp" />
     <ClCompile Include="..\..\..\..\src\Core\SPK_Emitter.cpp" />
     <ClCompile Include="..\..\..\..\src\Core\SPK_Group.cpp" />

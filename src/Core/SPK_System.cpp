@@ -1,6 +1,6 @@
 //////////////////////////////////////////////////////////////////////////////////
 // SPARK particle engine														//
-// Copyright (C) 2008-2011 - Julien Fryer - julienfryer@gmail.com				//
+// Copyright (C) 2008-2013 - Julien Fryer - julienfryer@gmail.com				//
 //																				//
 // This software is provided 'as-is', without any express or implied			//
 // warranty.  In no event will the authors be held liable for any damages		//
@@ -42,7 +42,8 @@ namespace SPK
 		AABBComputationEnabled(false),
 		AABBMin(),
 		AABBMax(),
-		initialized(initialize)
+		initialized(initialize),
+		active(true)
 	{}
 
 	System::System(const System& system) :
@@ -51,7 +52,8 @@ namespace SPK
 		AABBComputationEnabled(system.AABBComputationEnabled),
 		AABBMin(system.AABBMin),
 		AABBMax(system.AABBMax),
-		initialized(system.initialized)
+		initialized(system.initialized),
+		active(system.active)
 	{
 		for (std::vector<Ref<Group> >::const_iterator it = system.groups.begin(); it != system.groups.end(); ++it)
 		{
@@ -120,6 +122,19 @@ namespace SPK
 		}
 	}
 
+	void System::removeController(const Ref<Controller>& ctrl)
+	{
+		std::vector<Ref<Controller> >::iterator it = std::find(controllers.begin(), controllers.end(), ctrl.get());
+		if (it != controllers.end())
+		{
+			controllers.erase(it);
+		}
+		else
+		{
+			SPK_LOG_WARNING("System::removeController(Controller*) - The controller " << ctrl.get() << " was not found in the system and cannot be removed");
+		}
+	}
+
 	size_t System::getNbParticles() const
 	{
 		size_t nbParticles = 0;
@@ -138,7 +153,7 @@ namespace SPK
 
 		bool alive = true;
 
-		if ((clampStepEnabled) && (deltaTime > clampStep))
+		if (clampStepEnabled && deltaTime > clampStep)
 			deltaTime = clampStep;
 
 		if (stepMode != STEP_MODE_REAL)
@@ -221,7 +236,8 @@ namespace SPK
 			AABBMin = AABBMax = pos;
 		}
 
-		return alive;
+		active = alive;
+		return active;
 	}
 
 	void System::renderParticles() const
@@ -262,8 +278,17 @@ namespace SPK
 
 	bool System::innerUpdate(float deltaTime)
 	{
+		// Transform
 		updateTransform();
 
+		// Controllers
+		for (std::vector<Ref<Controller> >::const_iterator it = controllers.begin(); it != controllers.end(); ++it)
+		{
+			(*it)->updateValues(deltaTime);
+			(*it)->propagate();
+		}
+
+		// Particles
 		bool alive = false;
 
 #ifdef SPKUSEPARALLEL
@@ -283,26 +308,6 @@ namespace SPK
 	{
 		for (auto it :groups)
 			(it)->updateTransform(this);
-	}
-
-	void System::innerImport(const IO::Descriptor& descriptor)
-	{
-		Transformable::innerImport(descriptor);
-
-		const IO::Attribute* attrib = NULL;
-		if (attrib = descriptor.getAttributeWithValue("groups"))
-		{
-			const std::vector<Ref<Group> >& tmpGroups = attrib->getValuesRef<Group>();
-			for (size_t i = 0; i < tmpGroups.size(); ++i)
-				groups.push_back(tmpGroups[i]);
-		}
-	}
-
-	void System::innerExport(IO::Descriptor& descriptor) const
-	{
-		Transformable::innerExport(descriptor);
-		if (getNbGroups() > 0)
-			descriptor.getAttribute("groups")->setValuesRef(&groups[0],getNbGroups());
 	}
 
 	void System::setGroupSystem(const Ref<Group>& group,System* system,bool remove)
