@@ -150,6 +150,10 @@ namespace scene
 
 			if (!culled && (!onlyWhenVisible || IsVisible))
 			{
+				if (!gpuDriver && wantsGpuDriver())
+					setGpuDriver(SPK::IRR::IRRGpuGroupBackend::getDefaultRenderLock());
+				if (gpuDriver)
+					gpuDriver->apply(*SPKSystem);
 				updateCameraPosition();
 				if (!SPKSystem->isAABBComputationEnabled() && AutomaticCullingState != EAC_OFF)
 				{
@@ -162,6 +166,25 @@ namespace scene
 
 			lastUpdatedTime = timeMs;
 		//});
+	}
+
+	bool CSPKParticleSystemNode::wantsGpuDriver() const
+	{
+		if (SPK::GpuSimulationSettings::enabled)
+			return true;
+		for (size_t i = 0; i < SPKSystem->getNbGroups(); ++i)
+			if (SPKSystem->getGroup(i)->getGpuResidencyMode() == SPK::GPU_RESIDENCY_FORCE_GPU)
+				return true;
+		return false;
+	}
+
+	void CSPKParticleSystemNode::setGpuDriver(SPK::IRR::IRRGpuGroupBackend::RenderLock renderLock)
+	{
+		auto smgr = SceneManager.lock();
+		irr::video::IVideoDriver* driver = smgr ? smgr->getVideoDriver() : NULL;
+		if (!driver)
+			return;
+		gpuDriver.reset(new SPK::IRR::GpuResidencyDriver(driver, renderLock));
 	}
 
 	void CSPKParticleSystemNode::updateAbsolutePosition()

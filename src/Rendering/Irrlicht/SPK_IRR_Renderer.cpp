@@ -78,13 +78,25 @@ namespace IRR
 		
 	}
 
+	namespace
+	{
+		// The material id and its callback belong to one driver; a recreated device must not reuse them.
+		irr::video::IVideoDriver* g_shaderDriver = NULL;
+		irr::u32 g_shaderRendererCount = 0;
+	}
+
 	void GenerateShader(irr::IrrlichtDevice * device)
 	{
-		if (IRRRenderer::ShaderMaterialType == NULL)
+		irr::video::IVideoDriver* driver = device->getSceneManager()->getVideoDriver();
+		const bool stale = IRRRenderer::ShaderMaterialType != NULL
+			&& (g_shaderDriver != driver || driver->getMaterialRendererCount() < g_shaderRendererCount);
+		if (IRRRenderer::ShaderMaterialType == NULL || stale)
 		{
-			IRRRenderer::callback = new ShaderCB(device->getSceneManager()->getVideoDriver()->getDriverType(), device->getSceneManager());
-			IRRRenderer::ShaderMaterialType = (irr::video::E_MATERIAL_TYPE)device->getSceneManager()->getVideoDriver()->getGPUProgrammingServices()->addHighLevelShaderMaterialFromFiles("InstancingFVF.hlsl", "vsmain", irr::video::EVST_VS_3_0,
+			IRRRenderer::callback = new ShaderCB(driver->getDriverType(), device->getSceneManager());
+			IRRRenderer::ShaderMaterialType = (irr::video::E_MATERIAL_TYPE)driver->getGPUProgrammingServices()->addHighLevelShaderMaterialFromFiles("InstancingFVF.hlsl", "vsmain", irr::video::EVST_VS_3_0,
 				"InstancingFVF.hlsl", "psmain", irr::video::EPST_PS_3_0, IRRRenderer::callback, irr::video::EMT_ONETEXTURE_BLEND);
+			g_shaderDriver = driver;
+			g_shaderRendererCount = driver->getMaterialRendererCount();
 		}
 	}
 

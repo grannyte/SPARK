@@ -28,6 +28,12 @@
     <ClCompile Include="..\..\..\..\src\Core\SPK_Group.cpp">
       <Filter>Sources\Core</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\SPK_GpuSimulationSettings.cpp">
+      <Filter>Sources\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\SPK_DisplacementField.cpp">
+      <Filter>Sources\Core</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\..\..\src\Core\SPK_Logger.cpp">
       <Filter>Sources\Core</Filter>
     </ClCompile>
@@ -184,6 +190,15 @@
       <Filter>Headers\Core</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\..\include\Core\SPK_Group.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_GroupGpuBackend.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_GpuSimulationSettings.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_DisplacementField.h">
       <Filter>Headers\Core</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\..\include\Core\SPK_Interpolator.h">

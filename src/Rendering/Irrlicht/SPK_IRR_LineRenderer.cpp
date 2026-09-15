@@ -51,7 +51,15 @@ namespace IRR
 		for (size_t i = 0; i <  NB_INDICES_PER_PARTICLE; ++i)
 			buffer->setNextIndex(i);
 
-		buffer->getMeshBuffer().setDirty(irr::scene::EBT_INDEX);
+		// set_used() does not construct, so the base vertices must be written: InstancingFVF.hlsl
+		// offsets by (texCoord - 0.25) * scale, and 0.25 keeps an endpoint on its own centre.
+		for (size_t i = 0; i < NB_VERTICES_PER_PARTICLE; ++i)
+		{
+			buffer->setNextBasePosition(Vector3D(0, 0, 0));
+			buffer->setNextBaseTexCoords(0.25f, 0.25f);
+		}
+
+		buffer->getMeshBuffer().setDirty(irr::scene::EBT_VERTEX_AND_INDEX);
 
 		return buffer;
 	}

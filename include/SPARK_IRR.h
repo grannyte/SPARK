@@ -38,6 +38,11 @@
 #include "Rendering/Irrlicht/SPK_IRR_LineRenderer.h"
 #include "Rendering/Irrlicht/SPK_IRR_QuadRenderer.h"
 
+// GPU simulation
+#include "Rendering/Irrlicht/SPK_IRR_GpuDescriptors.h"
+#include "Rendering/Irrlicht/SPK_IRR_GpuDescriptorCompiler.h"
+#include "Rendering/Irrlicht/SPK_IRR_GpuGroupBackend.h"
+
 // System
 #include "Rendering/Irrlicht/CSPKParticleSystemNode.h"
 #include "Rendering/Irrlicht/CSPKObjectNode.h"

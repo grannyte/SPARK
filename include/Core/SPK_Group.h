@@ -28,6 +28,7 @@
 #include <deque>
 #include "Core\SPK_Transformable.h"
 #include "Core\SPK_Emitter.h"
+#include "Core\SPK_GroupGpuBackend.h"
 
 namespace SPK
 {
@@ -363,6 +364,67 @@ namespace SPK
 		*/
 		Octree* getOctree();
 
+		///////////////////
+		// GPU residency //
+		///////////////////
+
+		/** @brief A buffered manual birth request (see addParticles) */
+		struct CreationData
+		{
+			unsigned int nb;
+			Vector3D position;
+			Vector3D velocity;
+			Ref<Zone> zone;
+			Ref<Emitter> emitter;
+			bool full;
+		};
+
+		/**
+		* @brief Attaches a GPU backend (NULL detaches) - the caller keeps ownership of the backend
+		* @return true if the group is now in the requested state
+		*/
+		bool setGpuBackend(IGroupGpuBackend* backend);
+		IGroupGpuBackend* getGpuBackend() const;
+		bool isGpuResident() const;
+
+		void setGpuResidencyMode(GpuResidencyMode mode);
+		GpuResidencyMode getGpuResidencyMode() const;
+
+		void setGpuShadowReadback(bool enabled);
+		bool isGpuShadowReadbackEnabled() const;
+
+		/** @brief Raw access to the particle arrays, for a backend to pack/unpack */
+		GroupParticleView acquireParticleView();
+		void setNbParticles(size_t nb);
+
+		/** @brief Applies a displacement field on the CPU arrays or, while resident, on the GPU */
+		void applyDisplacementField(const DisplacementField& field);
+
+		/** @brief Blocking GPU to CPU download of the particles; the group stays resident */
+		void syncFromGpu();
+
+		/** @brief Marks the CPU arrays authoritative so the backend re-uploads them before its next step */
+		void markCpuWrite();
+		bool consumeCpuWriteFlag();
+
+		/** @brief Bumped by every structural mutator (emitters, modifiers, interpolators, renderer, actions, capacity) */
+		unsigned int getStructureRevision() const;
+
+		unsigned int getFramesSinceResidencySwitch() const;
+		void tickResidencyFrame();
+
+		const std::deque<CreationData>& getCreationBuffer() const;
+
+		/** @brief Modifiers in the priority order the CPU path applies them (empty until the system is initialized) */
+		size_t getNbSortedModifiers() const;
+		Modifier* getSortedModifier(size_t index) const;
+
+		/** @brief Runs the CPU renderer update from the current arrays (used by a backend that draws from a CPU shadow) */
+		void updateRendererFromCpuData();
+
+		/** @brief Draws from the CPU render buffer, regardless of residency */
+		void renderParticlesFromCpuBuffer();
+
 		///////////////////////
 		// Virtual interface //
 		///////////////////////
@@ -371,6 +433,9 @@ namespace SPK
 
 		void moveAllExistingParticle(Vector3D Displacement)
 		{
+			if (gpuBackend && !gpuDirtyFromCpu)
+				syncFromGpu();
+			markCpuWrite();
 			if (this->getNbParticles() < 1000)
 			{
 				for (int i = 0; i < this->getNbParticles(); i++)
@@ -398,6 +463,9 @@ namespace SPK
 		template<typename DisplacementOf>
 		void moveExistingParticles(DisplacementOf displacementOf)
 		{
+			if (gpuBackend && !gpuDirtyFromCpu)
+				syncFromGpu();
+			markCpuWrite();
 			if (this->getNbParticles() < 1000)
 			{
 				for (int i = 0; i < this->getNbParticles(); i++)
@@ -426,11 +494,14 @@ namespace SPK
 		// at the reflection boundary only.
 		unsigned int getCapacityAttr() const { return static_cast<unsigned int>(getCapacity()); }
 		void setCapacityAttr(unsigned int capacity) { reallocate(capacity); }
+		int getGpuResidencyModeAttr() const { return static_cast<int>(gpuResidencyMode); }
+		void setGpuResidencyModeAttr(int mode) { setGpuResidencyMode(static_cast<GpuResidencyMode>(mode)); }
 
 	public :
 		spark_description(Group, Transformable)
 		(
 			spk_attribute(unsigned int, capacity, setCapacityAttr, getCapacityAttr);
+			spk_attribute(int, gpuResidency, setGpuResidencyModeAttr, getGpuResidencyModeAttr);
 			spk_attribute(Pair<float>, lifeTime, setLifeTime, getMinLifeTime, getMaxLifeTime);
 			spk_attribute(bool, immortal, setImmortal, isImmortal);
 			spk_attribute(bool, still, setStill, isStill);
@@ -584,17 +655,16 @@ namespace SPK
 			}
 		};
 
-		struct CreationData
-		{
-			unsigned int nb;
-			Vector3D position;
-			Vector3D velocity;
-			Ref<Zone> zone;
-			Ref<Emitter> emitter;
-			bool full;
-		};
-
 		System* system;
+
+		IGroupGpuBackend* gpuBackend;
+		GpuResidencyMode gpuResidencyMode;
+		bool gpuShadowReadback;
+		bool gpuDirtyFromCpu;
+		unsigned int structureRevision;
+		unsigned int framesSinceResidencySwitch;
+		std::vector<const Emitter*> planEmitters;
+		std::vector<size_t> planNbBorn;
 
 		ParticleData particleData;
 		size_t enabledParamIndices[NB_PARAMETERS];
@@ -710,6 +780,85 @@ namespace SPK
 	inline void Group::removeAllEmitters()
 	{
 		emitters.clear();
+		++structureRevision;
+	}
+
+	inline IGroupGpuBackend* Group::getGpuBackend() const
+	{
+		return gpuBackend;
+	}
+
+	inline bool Group::isGpuResident() const
+	{
+		return gpuBackend != NULL;
+	}
+
+	inline void Group::setGpuResidencyMode(GpuResidencyMode mode)
+	{
+		gpuResidencyMode = mode;
+	}
+
+	inline GpuResidencyMode Group::getGpuResidencyMode() const
+	{
+		return gpuResidencyMode;
+	}
+
+	inline void Group::setGpuShadowReadback(bool enabled)
+	{
+		gpuShadowReadback = enabled;
+	}
+
+	inline bool Group::isGpuShadowReadbackEnabled() const
+	{
+		return gpuShadowReadback;
+	}
+
+	inline void Group::markCpuWrite()
+	{
+		if (gpuBackend)
+			gpuDirtyFromCpu = true;
+	}
+
+	inline bool Group::consumeCpuWriteFlag()
+	{
+		bool dirty = gpuDirtyFromCpu;
+		gpuDirtyFromCpu = false;
+		return dirty;
+	}
+
+	inline unsigned int Group::getStructureRevision() const
+	{
+		return structureRevision;
+	}
+
+	inline unsigned int Group::getFramesSinceResidencySwitch() const
+	{
+		return framesSinceResidencySwitch;
+	}
+
+	inline void Group::tickResidencyFrame()
+	{
+		++framesSinceResidencySwitch;
+	}
+
+	inline const std::deque<Group::CreationData>& Group::getCreationBuffer() const
+	{
+		return creationBuffer;
+	}
+
+	inline size_t Group::getNbSortedModifiers() const
+	{
+		return sortedModifiers.size();
+	}
+
+	inline Modifier* Group::getSortedModifier(size_t index) const
+	{
+		return sortedModifiers[index].obj;
+	}
+
+	inline void Group::setNbParticles(size_t nb)
+	{
+		particleData.nbParticles = nb < particleData.maxParticles ? nb : particleData.maxParticles;
 	}
 
 	inline void Group::setScaleInterpolator(const Ref<FloatInterpolator>& interpolator)
@@ -810,6 +959,7 @@ namespace SPK
 	inline void Group::empty()
 	{
 		particleData.nbParticles = 0;
+		markCpuWrite();
 	}
 
 	inline const Ref<Emitter>& Group::getEmitter(size_t index) const
@@ -842,6 +992,7 @@ namespace SPK
 	inline void Group::enableDistanceComputation(bool distanceComputation)
 	{
 		distanceComputationEnabled = distanceComputation;
+		++structureRevision;
 	}
 
 	inline bool Group::isDistanceComputationEnabled() const
@@ -852,6 +1003,7 @@ namespace SPK
 	inline void Group::enableSorting(bool sorting)
 	{
 		sortingEnabled = distanceComputationEnabled = sorting;
+		++structureRevision;
 	}
 
 	inline bool Group::isSortingEnabled() const

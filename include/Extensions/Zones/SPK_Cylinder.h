@@ -42,6 +42,8 @@ namespace SPK
 		void setAxis(const Vector3D& axis);
 		const Vector3D& getAxis() const				{ return axis; }
 		const Vector3D& getTransformedAxis() const	{ return tAxis; }
+		const Vector3D& getTransformedNormal() const	{ return tNormal; }
+		const Vector3D& getTransformedCoNormal() const	{ return tCoNormal; }
 
 		virtual void generatePosition(Vector3D& v,bool full,float radius = 0.0f) const;
 		virtual bool contains(const Vector3D& v,float radius = 0.0f) const;

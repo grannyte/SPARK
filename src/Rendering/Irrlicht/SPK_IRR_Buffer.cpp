@@ -23,11 +23,43 @@
 
 #include <SPARK_Core.h>
 #include "Rendering/Irrlicht/SPK_IRR_Buffer.h"
+#include <map>
+#include <mutex>
 
 namespace SPK
 {
 	namespace IRR
 	{
+		namespace
+		{
+			// One fully built "stdpcloud" descriptor per driver. Groups update on parallel workers, so the
+			// build is serialised here; the driver's own reader/writer lock guards its descriptor table.
+			irr::video::IVertexDescriptor* pointCloudDescriptor(irr::video::IVideoDriver* driver)
+			{
+				static std::mutex section;
+				static std::map<irr::video::IVideoDriver*, irr::video::IVertexDescriptor*> cache;
+				std::lock_guard<std::mutex> guard(section);
+				irr::video::IVertexDescriptor* existing = driver->getVertexDescriptor("stdpcloud");
+				auto cached = cache.find(driver);
+				if (cached != cache.end() && cached->second == existing)
+					return existing;
+				if (!existing)
+				{
+					existing = driver->addVertexDescriptor("stdpcloud");
+					existing->addAttribute("inPosition", 3, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_POSITION, irr::video::EVAT_FLOAT, 0);
+					existing->addAttribute("inNormal", 3, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_NORMAL, irr::video::EVAT_FLOAT, 0);
+					existing->addAttribute("inTexCoord0", 2, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD0, irr::video::EVAT_FLOAT, 0);
+					existing->addAttribute("Center", 3, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD1, irr::video::EVAT_FLOAT, 1);
+					existing->addAttribute("scale", 2, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD2, irr::video::EVAT_FLOAT, 1);
+					existing->addAttribute("inColor", 4, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_COLOR, irr::video::EVAT_UBYTE, 1);
+					existing->addAttribute("inTexCoord1", 2, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD3, irr::video::EVAT_FLOAT, 1);
+					existing->setInstanceDataStepRate(irr::video::E_INSTANCE_DATA_STEP_RATE::EIDSR_PER_INSTANCE, 1, 1);
+				}
+				cache[driver] = existing;
+				return existing;
+			}
+		}
+
 		IRRBuffer::IRRBuffer(irr::IrrlichtDevice* device, size_t nbParticles, size_t nbVerticesPerParticle, size_t nbIndicesPerParticle) :
 			RenderBuffer(),
 			device(device),
@@ -44,24 +76,7 @@ namespace SPK
 			SPK_ASSERT(nbVerticesPerParticle > 0, "IRRBuffer::IRRBuffer(irr::IrrlichtDevice*,irr::scene::E_PRIMITIVE_TYPE,size_t) - The number of vertices per particle cannot be 0");
 			SPK_ASSERT(nbIndicesPerParticle > 0, "IRRBuffer::IRRBuffer(irr::IrrlichtDevice*,irr::scene::E_PRIMITIVE_TYPE,size_t) - The number of indices per particle cannot be 0");
 
-			irr::video::IVertexDescriptor* Psizedesc = 0;
-			Psizedesc = device->getVideoDriver()->getVertexDescriptor("stdpcloud");
-			if (!Psizedesc)
-			{
-				device->getVideoDriver()->addVertexDescriptor("stdpcloud");
-				Psizedesc = device->getVideoDriver()->getVertexDescriptor("stdpcloud");
-				Psizedesc->addAttribute("inPosition", 3, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_POSITION, irr::video::EVAT_FLOAT, 0);
-				Psizedesc->addAttribute("inNormal", 3, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_NORMAL, irr::video::EVAT_FLOAT, 0);
-				Psizedesc->addAttribute("inTexCoord0", 2, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD0, irr::video::EVAT_FLOAT, 0);
-
-
-				Psizedesc->addAttribute("Center", 3, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD1, irr::video::EVAT_FLOAT, 1);
-				Psizedesc->addAttribute("scale", 2, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD2, irr::video::EVAT_FLOAT, 1);
-				Psizedesc->addAttribute("inColor", 4, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_COLOR, irr::video::EVAT_UBYTE, 1);
-				Psizedesc->addAttribute("inTexCoord1", 2, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD3, irr::video::EVAT_FLOAT, 1);
-				Psizedesc->setInstanceDataStepRate(irr::video::E_INSTANCE_DATA_STEP_RATE::EIDSR_PER_INSTANCE, 1,1);
-
-			}
+			irr::video::IVertexDescriptor* Psizedesc = pointCloudDescriptor(device->getVideoDriver());
 			meshBuffer = new irr::scene::CMeshBuffer<QuadVertice>(Psizedesc, getIndiceType());
 			vertexBuffer = (irr::scene::CVertexBuffer<QuadVertice>*)meshBuffer->getVertexBuffer();
 			ParticleBuffer = new irr::scene::CVertexBuffer<PartiCleVertice>();

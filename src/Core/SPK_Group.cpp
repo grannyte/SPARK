@@ -52,7 +52,13 @@ namespace SPK
 		nbBufferedParticles(0),
 		birthAction(),
 		deathAction(),
-		octree(NULL)
+		octree(NULL),
+		gpuBackend(NULL),
+		gpuResidencyMode(GPU_RESIDENCY_AUTO),
+		gpuShadowReadback(true),
+		gpuDirtyFromCpu(false),
+		structureRevision(0),
+		framesSinceResidencySwitch(0)
 	{
 		reallocate(capacity);
 	}
@@ -72,7 +78,13 @@ namespace SPK
 		graphicalRadius(group.graphicalRadius),
 		physicalRadius(group.physicalRadius),
 		nbBufferedParticles(0),
-		octree(NULL)
+		octree(NULL),
+		gpuBackend(NULL),
+		gpuResidencyMode(group.gpuResidencyMode),
+		gpuShadowReadback(group.gpuShadowReadback),
+		gpuDirtyFromCpu(false),
+		structureRevision(0),
+		framesSinceResidencySwitch(0)
 	{
 		reallocate(group.getCapacity());
 
@@ -99,6 +111,11 @@ namespace SPK
 
 	Group::~Group()
 	{
+		if (gpuBackend)
+		{
+			gpuBackend->onGroupDestroyed(*this);
+			gpuBackend = NULL;
+		}
 		destroyAllAdditionnalData();
 
 		SPK_DELETE_ARRAY(particleData.positions);
@@ -121,6 +138,10 @@ namespace SPK
 	Particle Group::getParticle(size_t index)
 	{
 		SPK_ASSERT(index < particleData.nbParticles,"Group::getParticle(size_t) - Particle index is out of bounds : " << index);
+		// Non-const access may write: pull the GPU state first, then let the CPU arrays win until the next step.
+		if (gpuBackend && !gpuDirtyFromCpu)
+			syncFromGpu();
+		markCpuWrite();
 		return Particle(*this,index);
 	}
 
@@ -173,6 +194,32 @@ namespace SPK
 
 		size_t emitterIndex = 0;
 		size_t nbBorn = nbAutoBorn + nbManualBorn;
+
+		if (gpuBackend)
+		{
+			planEmitters.resize(activeEmitters.size());
+			planNbBorn.resize(activeEmitters.size());
+			for (size_t i = 0; i < activeEmitters.size(); ++i)
+			{
+				planEmitters[i] = activeEmitters[i].obj;
+				planNbBorn[i] = activeEmitters[i].nbBorn;
+			}
+			GroupBirthPlan plan;
+			plan.emitters = planEmitters.empty() ? NULL : &planEmitters[0];
+			plan.nbBorn = planNbBorn.empty() ? NULL : &planNbBorn[0];
+			plan.nbEmitters = activeEmitters.size();
+			plan.nbAutoBorn = nbAutoBorn;
+			plan.nbManualBorn = nbManualBorn;
+
+			bool gpuAlive = false;
+			if (gpuBackend->update(*this,deltaTime,plan,gpuAlive))
+			{
+				emptyBufferedParticles();
+				return hasAliveEmitters || gpuAlive;
+			}
+			SPK_LOG_WARNING("Group::updateParticles(float) - GPU backend failed to step, falling back to the CPU path");
+			setGpuBackend(NULL);
+		}
 
 		// Updates the position of particles function of their velocity
 		if (isStill() != true)
@@ -316,6 +363,19 @@ namespace SPK
 
 	void Group::renderParticles()
 	{
+		if (gpuBackend && renderer.obj && renderer.obj->isActive())
+		{
+			renderer.obj->prepareData(*this,renderer.dataSet);
+			if (renderer.renderBuffer == NULL)
+				renderer.renderBuffer = renderer.obj->attachRenderBuffer(*this);
+			gpuBackend->render(*this);
+			return;
+		}
+		renderParticlesFromCpuBuffer();
+	}
+
+	void Group::renderParticlesFromCpuBuffer()
+	{
 		if (renderer.obj && renderer.obj->isActive()&& particleData.nbParticles > 0)
 		{
 
@@ -326,12 +386,103 @@ namespace SPK
 		}
 	}
 
+	void Group::updateRendererFromCpuData()
+	{
+		if (renderer.renderBuffer == NULL && renderer.obj)
+			renderer.renderBuffer = renderer.obj->attachRenderBuffer(*this);
+		if (renderer.obj)
+			renderer.obj->update(*this,renderer.dataSet);
+	}
+
+	bool Group::setGpuBackend(IGroupGpuBackend* backend)
+	{
+		if (backend == gpuBackend)
+			return true;
+
+		if (gpuBackend)
+		{
+			gpuBackend->onDetach(*this);
+			gpuBackend = NULL;
+			gpuDirtyFromCpu = false;
+			framesSinceResidencySwitch = 0;
+		}
+
+		if (backend)
+		{
+			if (!backend->onAttach(*this))
+				return false;
+			gpuBackend = backend;
+			gpuDirtyFromCpu = false;
+			framesSinceResidencySwitch = 0;
+		}
+		return true;
+	}
+
+	GroupParticleView Group::acquireParticleView()
+	{
+		GroupParticleView view;
+		view.nbParticles = particleData.nbParticles;
+		view.capacity = particleData.maxParticles;
+		view.positions = particleData.positions;
+		view.velocities = particleData.velocities;
+		view.oldPositions = particleData.oldPositions;
+		view.ages = particleData.ages;
+		view.energies = particleData.energies;
+		view.lifeTimes = particleData.lifeTimes;
+		view.sqrDists = particleData.sqrDists;
+		view.colors = particleData.colors;
+		for (size_t i = 0; i < NB_PARAMETERS; ++i)
+			view.parameters[i] = particleData.parameters[i];
+		return view;
+	}
+
+	void Group::syncFromGpu()
+	{
+		if (gpuBackend)
+			gpuBackend->syncFromGpu(*this);
+	}
+
+	void Group::applyDisplacementField(const DisplacementField& field)
+	{
+		if (field.isIdentity())
+			return;
+
+		if (gpuBackend && !gpuDirtyFromCpu)
+		{
+			gpuBackend->applyDisplacementField(*this,field);
+			return;
+		}
+
+		markCpuWrite();
+		const size_t nb = getNbParticles();
+		if (nb < 1000)
+		{
+			for (size_t i = 0; i < nb; ++i)
+			{
+				const Vector3D d = field.evaluate(particleData.positions[i]);
+				particleData.oldPositions[i] += d;
+				particleData.positions[i] += d;
+			}
+		}
+		else
+		{
+			Concurrency::parallel_for(size_t(0),nb,[this,&field](size_t i)
+			{
+				const Vector3D d = field.evaluate(particleData.positions[i]);
+				particleData.oldPositions[i] += d;
+				particleData.positions[i] += d;
+			});
+		}
+	}
+
 	void Group::reallocate(size_t capacity)
 	{
 		SPK_ASSERT(capacity != 0,"Group::reallocate(size_t) - Group capacity must not be 0");
 
 		if (isInitialized() && (!particleData.initialized || capacity != particleData.maxParticles))
 		{
+			setGpuBackend(NULL);
+			++structureRevision;
 			destroyAllAdditionnalData();
 
 			size_t copySize = particleData.nbParticles;
@@ -360,6 +511,7 @@ namespace SPK
 	{
 		if (colorInterpolator.obj != interpolator)
 		{
+			++structureRevision;
 			detachDataSet(colorInterpolator.dataSet);
 			colorInterpolator.obj = interpolator;
 			colorInterpolator.dataSet = attachDataSet(interpolator.get());
@@ -370,6 +522,7 @@ namespace SPK
 	{
 		if (paramInterpolators[param].obj != interpolator)
 		{
+			++structureRevision;
 			if (!paramInterpolators[param].obj && interpolator)
 			{
 				if (particleData.parameters[param] != NULL)
@@ -416,6 +569,7 @@ namespace SPK
 		}
 
 		emitters.push_back(emitter);
+		++structureRevision;
 	}
 
 	void Group::removeEmitter(const Ref<Emitter>& emitter)
@@ -424,6 +578,7 @@ namespace SPK
 		if(it != emitters.end())
 		{
 			emitters.erase(it);
+			++structureRevision;
 			/// TODO: remove this by optimizing the data structure.
 			for(size_t e = 0; e < activeEmitters.size(); e++)
 				if(activeEmitters[e].obj == emitter.get())
@@ -453,6 +608,7 @@ namespace SPK
 
 		ModifierDef modifierDef(modifier,attachDataSet(modifier.get()));
 		modifiers.push_back(modifierDef);
+		++structureRevision;
 		if (isInitialized())
 		{
 			sortedModifiers.push_back(modifierDef);
@@ -467,6 +623,7 @@ namespace SPK
 		{
 			if (it->obj == modifier)
 			{
+				++structureRevision;
 				detachDataSet(it->dataSet);
 				if (isInitialized())
 					for (std::vector<WeakModifierDef>::iterator it2 = sortedModifiers.begin(); it2 != sortedModifiers.end(); ++it2)
@@ -500,6 +657,7 @@ namespace SPK
 	{
 		if (this->renderer.obj != renderer)
 		{
+			++structureRevision;
 			destroyRenderBuffer();
 			detachDataSet(this->renderer.dataSet);
 
@@ -661,6 +819,9 @@ namespace SPK
 
 	Octree* Group::getOctree()
 	{
+		if (gpuBackend)
+			return NULL;
+
 		bool needsOctree = false;
 		for (std::vector<WeakModifierDef>::const_iterator it = sortedModifiers.begin(); it != sortedModifiers.end(); ++it)
 			needsOctree |= it->obj->NEEDS_OCTREE;
@@ -671,7 +832,7 @@ namespace SPK
 
 	void Group::sortParticles()
 	{
-		if (sortingEnabled)
+		if (sortingEnabled && !gpuBackend)
 			sortParticles(0,particleData.nbParticles - 1);
 	}
 
@@ -683,7 +844,9 @@ namespace SPK
 			AABBMin.set(maxFloat, maxFloat, maxFloat);
 			AABBMax.set(-maxFloat, -maxFloat, -maxFloat);
 
-			if (renderer.obj && renderer.obj->isActive())
+			if (gpuBackend && !gpuShadowReadback)
+				gpuBackend->computeAABB(*this, AABBMin, AABBMax);
+			else if (renderer.obj && renderer.obj->isActive())
 			{
 				renderer.obj->prepareData(*this, renderer.dataSet);
 				renderer.obj->computeAABB(AABBMin, AABBMax, *this, renderer.dataSet);
@@ -845,6 +1008,13 @@ namespace SPK
 
 		prepareAdditionnalData();
 
+		if (gpuBackend)
+		{
+			gpuBackend->pushManualBirths(*this);
+			emptyBufferedParticles();
+			return;
+		}
+
 		size_t nbManualBorn = nbBufferedParticles;
 
 		size_t dummy;
@@ -920,11 +1090,13 @@ namespace SPK
 	void Group::setBirthAction(const Ref<Action>& action)
 	{
 		birthAction = action;
+		++structureRevision;
 	}
 
 	void Group::setDeathAction(const Ref<Action>& action)
 	{
 		deathAction = action;
+		++structureRevision;
 	}
 
 	DataSet* Group::getModifierDataSet(const Ref<Modifier>& modifier)

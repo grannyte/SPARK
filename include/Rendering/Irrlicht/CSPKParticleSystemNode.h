@@ -25,7 +25,9 @@
 #define H_SPK_IRR_SYSTEM
 
 #include "Rendering/Irrlicht/SPK_IRR_DEF.h"
+#include "Rendering/Irrlicht/SPK_IRR_GpuGroupBackend.h"
 #include <atomic>
+#include <memory>
 #include <windows.h>
 #include <ppl.h>
 namespace irr
@@ -179,7 +181,20 @@ namespace scene
 		*/
 		void setMaxUpdateDistance(float maxDistance) { maxUpdateDistanceSq = maxDistance < 0.0f ? -1.0f : maxDistance * maxDistance; }
 
+		/**
+		* @brief Enables GPU residency for this system's groups, per SPK::GpuSimulationSettings
+		* @param renderLock : called with true/false around driver access made from the animate thread
+		*/
+		void setGpuDriver(SPK::IRR::IRRGpuGroupBackend::RenderLock renderLock);
+
+		/** @brief The residency driver, or NULL until GPU simulation is enabled for a group of this system */
+		SPK::IRR::GpuResidencyDriver* getGpuDriver() const { return gpuDriver.get(); }
+
 	private :
+		std::unique_ptr<SPK::IRR::GpuResidencyDriver> gpuDriver;
+
+		// True once the global switch is on or a group is forced to the GPU; the driver is created lazily.
+		bool wantsGpuDriver() const;
 		bool onlyWhenVisible;
 
 		const bool worldTransformed;

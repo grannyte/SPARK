@@ -651,6 +651,9 @@
     <ClInclude Include="..\..\..\..\include\Core\SPK_Emitter.h" />
     <ClInclude Include="..\..\..\..\include\Core\SPK_Enum.h" />
     <ClInclude Include="..\..\..\..\include\Core\SPK_Group.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_GroupGpuBackend.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_GpuSimulationSettings.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_DisplacementField.h" />
     <ClInclude Include="..\..\..\..\include\Core\SPK_Interpolator.h" />
     <ClInclude Include="..\..\..\..\include\Core\SPK_Iterator.h" />
     <ClInclude Include="..\..\..\..\include\Core\SPK_Logger.h" />
@@ -714,6 +717,8 @@
     <ClCompile Include="..\..\..\..\src\Core\SPK_DEF.cpp" />
     <ClCompile Include="..\..\..\..\src\Core\SPK_Emitter.cpp" />
     <ClCompile Include="..\..\..\..\src\Core\SPK_Group.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_GpuSimulationSettings.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_DisplacementField.cpp" />
     <ClCompile Include="..\..\..\..\src\Core\SPK_Logger.cpp" />
     <ClCompile Include="..\..\..\..\src\Core\SPK_Object.cpp" />
     <ClCompile Include="..\..\..\..\src\Core\SPK_Octree.cpp" />

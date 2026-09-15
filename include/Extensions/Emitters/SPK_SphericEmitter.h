@@ -108,6 +108,15 @@ namespace SPK
 		*/
 		float getAngleMax() const;
 
+		/** @brief Gets the precomputed cosine of half the minimum angle */
+		float getCosAngleMin() const { return cosAngleMin; }
+
+		/** @brief Gets the precomputed cosine of half the maximum angle */
+		float getCosAngleMax() const { return cosAngleMax; }
+
+		/** @brief Gets the precomputed 3x3 rotation matrix (row-major, 9 floats) aligning the emission cone to the transformed direction */
+		const float* getMatrix() const { return matrix; }
+
 	public :
 		spark_description(SphericEmitter, Emitter)
 		(
