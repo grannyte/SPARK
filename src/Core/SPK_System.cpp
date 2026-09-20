@@ -20,6 +20,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 #include <algorithm>
+#include <atomic>
 #include <limits> // for max float value
 
 #include <SPARK_Core.h>
@@ -288,18 +289,22 @@ namespace SPK
 			(*it)->propagate();
 		}
 
-		// Particles
-		bool alive = false;
+		// Particles. Atomic, not a plain bool: |= across parallel_for lost "true" and killed a live
+		// system for one frame (a 6-group explosion going invisible mid-burst).
+		std::atomic<bool> alive(false);
 
 #ifdef SPKUSEPARALLEL
 		if (groups.size()<3)
 #endif
 			for (std::vector<Ref<Group> >::const_iterator it = groups.begin(); it != groups.end(); ++it)
-				alive |= (*it)->updateParticles(deltaTime);
+			{
+				if ((*it)->updateParticles(deltaTime))
+					alive = true;
+			}
 
 #ifdef SPKUSEPARALLEL
 		else
-			concurrency::parallel_for(0, (int)groups.size(), [&](int i){alive|= groups[i]->updateParticles(deltaTime); });
+			concurrency::parallel_for(0, (int)groups.size(), [&](int i){ if (groups[i]->updateParticles(deltaTime)) alive = true; });
 #endif
 		return alive;
 	}
