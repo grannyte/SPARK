@@ -134,6 +134,7 @@ namespace SPK
 		void resetPool();
 
 		virtual void apply(Particle& particle) const;
+		virtual bool writesOtherGroups() const { return true; }
 		virtual Ref<SPKObject> findByName(const std::string& name);
 
 	public :

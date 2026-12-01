@@ -62,6 +62,11 @@
 #include "Extensions/Actions/SPK_ActionSet.h"
 #include "Extensions/Actions/SPK_SpawnParticlesAction.h"
 
+// Controllers
+#include "Extensions/Controllers/SPK_LinearFunctionController.h"
+#include "Extensions/Controllers/SPK_PeriodicLinearFunctionController.h"
+#include "Extensions/Controllers/SPK_SineController.h"
+
 // Renderers
 #include "Extensions/Renderers/SPK_PointRenderBehavior.h"
 #include "Extensions/Renderers/SPK_LineRenderBehavior.h"

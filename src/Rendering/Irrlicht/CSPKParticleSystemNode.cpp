@@ -170,6 +170,8 @@ namespace scene
 
 	bool CSPKParticleSystemNode::wantsGpuDriver() const
 	{
+		if (!gpuSimulationAllowed)
+			return false;
 		if (SPK::GpuSimulationSettings::enabled)
 			return true;
 		for (size_t i = 0; i < SPKSystem->getNbGroups(); ++i)

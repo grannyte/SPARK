@@ -98,6 +98,16 @@ namespace meta
 #define SPK_REGISTER_DESC_TYPE( _tag_ , _type_ , _index_ )									\
 		static _type_ _spk_lookup_ ## _tag_ (SPK::meta::NumOverload<_index_>)
 
+/* Controls are numbered by probing which control overloads are already declared: __COUNTER__
+   is shared with the attribute indices, so it cannot number controls contiguously from 0. */
+#define SPK_CTRL_TAKEN_( _n_ )																\
+	(!SPK::meta::IsSame<decltype(_spk_lookup_Ctrl(SPK::meta::NumOverload<_n_>())),			\
+		SPK::DefaultControl<_spk_obj> >::value)
+#define SPK_NEXT_CTRL_INDEX_																\
+	(!SPK_CTRL_TAKEN_(0) ? 0 : !SPK_CTRL_TAKEN_(1) ? 1 : !SPK_CTRL_TAKEN_(2) ? 2 :			\
+	 !SPK_CTRL_TAKEN_(3) ? 3 : !SPK_CTRL_TAKEN_(4) ? 4 : !SPK_CTRL_TAKEN_(5) ? 5 :			\
+	 !SPK_CTRL_TAKEN_(6) ? 6 : !SPK_CTRL_TAKEN_(7) ? 7 : 8)
+
 /**
 * @internal
 */
@@ -217,7 +227,6 @@ namespace meta
 			/* Captured here, not in the body: a macro's arguments -- the registrations	*/	\
 			/* -- are expanded before its replacement list, so a base taken in the body	*/	\
 			/* would come out above every index and make them all negative.				*/	\
-			MAKE_PP_COUNTER(Ctrl);															\
 			MAKE_PP_COUNTER(Attr);															\
 		_spk_description_body
 
@@ -253,7 +262,8 @@ namespace meta
 										&description_base::_spk_get_ctrl_ ## _name_> _name_;\
 	private:																				\
 		_name_ _spk_control_ ## _name_;														\
-		static const int ctrlIndex ## _name_ = NEXT_PP_COUNT(Ctrl);								\
+		static_assert(SPK_NEXT_CTRL_INDEX_ < 8, "spark_description supports at most 8 controls");	\
+		static const int ctrlIndex ## _name_ = SPK_NEXT_CTRL_INDEX_;							\
 		SPK_REGISTER_DESC_TYPE(Ctrl, _name_, ctrlIndex ## _name_);							\
 		SPK_CHECK_UNIQUENESS(_name_)
 

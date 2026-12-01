@@ -294,7 +294,11 @@ namespace SPK
 		std::atomic<bool> alive(false);
 
 #ifdef SPKUSEPARALLEL
-		if (groups.size()<3)
+		// A spawn action pushes into another group's creation buffer while that group updates on another worker.
+		bool serial = groups.size() < 3;
+		for (size_t i = 0; !serial && i < groups.size(); ++i)
+			serial = groups[i]->hasCrossGroupAction();
+		if (serial)
 #endif
 			for (std::vector<Ref<Group> >::const_iterator it = groups.begin(); it != groups.end(); ++it)
 			{

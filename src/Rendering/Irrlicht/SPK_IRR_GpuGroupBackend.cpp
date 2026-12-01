@@ -108,44 +108,12 @@ namespace IRR
 			return Color((argb >> 16) & 0xFF, (argb >> 8) & 0xFF, argb & 0xFF, (argb >> 24) & 0xFF);
 		}
 
-		class SparkTickCallback : public irr::video::IShaderConstantSetCallBack
+		// One callback class per distinct set of cbuffer members a kernel's compiled code actually
+		// reads (fxc strips the rest, so setting them by name would just log "not found" every tick).
+		// Kernels sharing an identical read set share a class; a kernel reading none gets NULL instead.
+		class SparkKernelCallback : public irr::video::IShaderConstantSetCallBack
 		{
-		public :
-			virtual void OnSetConstants(irr::video::IMaterialRendererServices* services, irr::s32 userData)
-			{
-				const IRRGpuGroupBackend::TickConstants* c = g_currentConstants;
-				if (!c) return;
-				setF(services, "DeltaTime", &c->deltaTime, 1);
-				setU(services, "Capacity", &c->capacity, 1);
-				setU(services, "Tick", &c->tick, 1);
-				setU(services, "NbBorn", &c->nbBorn, 1);
-				setU(services, "NbEmitters", &c->nbEmitters, 1);
-				setU(services, "NbModifiers", &c->nbModifiers, 1);
-				setU(services, "Flags", &c->flags, 1);
-				setU(services, "GroupSeed", &c->groupSeed, 1);
-				setF(services, "LifeTimeRange", c->lifeTimeRange, 2);
-				setF(services, "Radii", c->radii, 2);
-				setF(services, "CameraPosition", c->cameraPosition, 3);
-				setF(services, "QuadScaleAtlas", c->quadScaleAtlas, 4);
-				setU(services, "EnabledParamMask", &c->enabledParamMask, 1);
-				setU(services, "NbManualBirths", &c->nbManualBirths, 1);
-				setU(services, "IndicesPerInstance", &c->indicesPerInstance, 1);
-				setF(services, "LineLength", &c->lineLength, 1);
-				setU(services, "SortSize", &c->sortSize, 1);
-				setU(services, "SortK", &c->sortK, 1);
-				setU(services, "SortJ", &c->sortJ, 1);
-				setF(services, "FieldOffset", c->fieldOffset, 3);
-				setU(services, "NbDomains", &c->nbDomains, 1);
-				setF(services, "FieldPreviousOffset", c->fieldPreviousOffset, 3);
-				setU(services, "NbEmissions", &c->nbEmissions, 1);
-				setU(services, "RequestCapacity", &c->requestCapacity, 1);
-				setU(services, "NbPreModifiers", &c->nbPreModifiers, 1);
-				setF(services, "Elasticity", &c->elasticity, 1);
-				setF(services, "CellSize", &c->cellSize, 1);
-			}
-
-		private :
-			// A kernel that never reads a constant has it stripped; -1 means skip, not error.
+		protected :
 			static void setF(irr::video::IMaterialRendererServices* s, const char* name, const float* v, int n)
 			{
 				irr::s32 id = s->getComputeShaderConstantID(name);
@@ -157,6 +125,250 @@ namespace IRR
 				if (id >= 0) s->setComputeShaderConstant(id, (const irr::u32*)v, n);
 			}
 		};
+
+		// csReset (SparkParticles.hlsl)
+		class SparkResetCallback : public SparkKernelCallback
+		{
+		public :
+			virtual void OnSetConstants(irr::video::IMaterialRendererServices* s, irr::s32)
+			{
+				const IRRGpuGroupBackend::TickConstants* c = g_currentConstants;
+				if (!c) return;
+				setU(s, "IndicesPerInstance", &c->indicesPerInstance, 1);
+			}
+		};
+
+		// csCompactPoint (SparkParticles.hlsl)
+		class SparkCompactPointCallback : public SparkKernelCallback
+		{
+		public :
+			virtual void OnSetConstants(irr::video::IMaterialRendererServices* s, irr::s32)
+			{
+				const IRRGpuGroupBackend::TickConstants* c = g_currentConstants;
+				if (!c) return;
+				setU(s, "Capacity", &c->capacity, 1);
+				setU(s, "Flags", &c->flags, 1);
+			}
+		};
+
+		// csCompactQuad (SparkParticles.hlsl)
+		class SparkCompactQuadCallback : public SparkKernelCallback
+		{
+		public :
+			virtual void OnSetConstants(irr::video::IMaterialRendererServices* s, irr::s32)
+			{
+				const IRRGpuGroupBackend::TickConstants* c = g_currentConstants;
+				if (!c) return;
+				setU(s, "Capacity", &c->capacity, 1);
+				setU(s, "Flags", &c->flags, 1);
+				setF(s, "QuadScaleAtlas", c->quadScaleAtlas, 4);
+			}
+		};
+
+		// csCompactLine (SparkParticles.hlsl)
+		class SparkCompactLineCallback : public SparkKernelCallback
+		{
+		public :
+			virtual void OnSetConstants(irr::video::IMaterialRendererServices* s, irr::s32)
+			{
+				const IRRGpuGroupBackend::TickConstants* c = g_currentConstants;
+				if (!c) return;
+				setU(s, "Capacity", &c->capacity, 1);
+				setU(s, "Flags", &c->flags, 1);
+				setF(s, "LineLength", &c->lineLength, 1);
+			}
+		};
+
+		// csUpdatePreCollision (SparkParticles.hlsl); GroupSeed/Tick reached via applyModifier's RandomForce branch.
+		class SparkUpdatePreCallback : public SparkKernelCallback
+		{
+		public :
+			virtual void OnSetConstants(irr::video::IMaterialRendererServices* s, irr::s32)
+			{
+				const IRRGpuGroupBackend::TickConstants* c = g_currentConstants;
+				if (!c) return;
+				setF(s, "DeltaTime", &c->deltaTime, 1);
+				setU(s, "Capacity", &c->capacity, 1);
+				setU(s, "Flags", &c->flags, 1);
+				setU(s, "NbPreModifiers", &c->nbPreModifiers, 1);
+				setU(s, "EnabledParamMask", &c->enabledParamMask, 1);
+				setF(s, "Radii", c->radii, 2);
+				setU(s, "GroupSeed", &c->groupSeed, 1);
+				setU(s, "Tick", &c->tick, 1);
+			}
+		};
+
+		// csUpdatePostCollision (SparkParticles.hlsl)
+		class SparkUpdatePostCallback : public SparkKernelCallback
+		{
+		public :
+			virtual void OnSetConstants(irr::video::IMaterialRendererServices* s, irr::s32)
+			{
+				const IRRGpuGroupBackend::TickConstants* c = g_currentConstants;
+				if (!c) return;
+				setU(s, "Capacity", &c->capacity, 1);
+				setU(s, "Flags", &c->flags, 1);
+				setU(s, "NbPreModifiers", &c->nbPreModifiers, 1);
+				setU(s, "NbModifiers", &c->nbModifiers, 1);
+				setF(s, "DeltaTime", &c->deltaTime, 1);
+				setF(s, "Radii", c->radii, 2);
+				setU(s, "EnabledParamMask", &c->enabledParamMask, 1);
+				setU(s, "GroupSeed", &c->groupSeed, 1);
+				setU(s, "Tick", &c->tick, 1);
+				setF(s, "CameraPosition", c->cameraPosition, 3);
+			}
+		};
+
+		// csBirth (SparkParticles.hlsl)
+		class SparkBirthCallback : public SparkKernelCallback
+		{
+		public :
+			virtual void OnSetConstants(irr::video::IMaterialRendererServices* s, irr::s32)
+			{
+				const IRRGpuGroupBackend::TickConstants* c = g_currentConstants;
+				if (!c) return;
+				setU(s, "NbBorn", &c->nbBorn, 1);
+				setU(s, "NbManualBirths", &c->nbManualBirths, 1);
+				setU(s, "Capacity", &c->capacity, 1);
+				setU(s, "GroupSeed", &c->groupSeed, 1);
+				setU(s, "Tick", &c->tick, 1);
+				setF(s, "LifeTimeRange", c->lifeTimeRange, 2);
+				setU(s, "EnabledParamMask", &c->enabledParamMask, 1);
+				setU(s, "NbEmitters", &c->nbEmitters, 1);
+				setF(s, "Radii", c->radii, 2);
+				setU(s, "Flags", &c->flags, 1);
+				setU(s, "NbModifiers", &c->nbModifiers, 1);
+			}
+		};
+
+		// csEmitRequests (SparkBirthRequests.hlsl); csResetRequests reads none of SparkTick, gets NULL.
+		class SparkEmitRequestsCallback : public SparkKernelCallback
+		{
+		public :
+			virtual void OnSetConstants(irr::video::IMaterialRendererServices* s, irr::s32)
+			{
+				const IRRGpuGroupBackend::TickConstants* c = g_currentConstants;
+				if (!c) return;
+				setU(s, "Capacity", &c->capacity, 1);
+				setU(s, "GroupSeed", &c->groupSeed, 1);
+				setU(s, "Tick", &c->tick, 1);
+				setU(s, "NbEmissions", &c->nbEmissions, 1);
+				setF(s, "DeltaTime", &c->deltaTime, 1);
+				setF(s, "Radii", c->radii, 2);
+				setU(s, "RequestCapacity", &c->requestCapacity, 1);
+			}
+		};
+
+		// csSortInit (SparkSort.hlsl)
+		class SparkSortInitCallback : public SparkKernelCallback
+		{
+		public :
+			virtual void OnSetConstants(irr::video::IMaterialRendererServices* s, irr::s32)
+			{
+				const IRRGpuGroupBackend::TickConstants* c = g_currentConstants;
+				if (!c) return;
+				setU(s, "SortSize", &c->sortSize, 1);
+			}
+		};
+
+		// csSortStep (SparkSort.hlsl)
+		class SparkSortStepCallback : public SparkKernelCallback
+		{
+		public :
+			virtual void OnSetConstants(irr::video::IMaterialRendererServices* s, irr::s32)
+			{
+				const IRRGpuGroupBackend::TickConstants* c = g_currentConstants;
+				if (!c) return;
+				setU(s, "SortSize", &c->sortSize, 1);
+				setU(s, "SortK", &c->sortK, 1);
+				setU(s, "SortJ", &c->sortJ, 1);
+			}
+		};
+
+		// csRecentre (SparkRecentre.hlsl); Capacity is SparkTick(b0), the rest SparkField(b1) -- same
+		// by-name lookup either way.
+		class SparkRecentreCallback : public SparkKernelCallback
+		{
+		public :
+			virtual void OnSetConstants(irr::video::IMaterialRendererServices* s, irr::s32)
+			{
+				const IRRGpuGroupBackend::TickConstants* c = g_currentConstants;
+				if (!c) return;
+				setU(s, "Capacity", &c->capacity, 1);
+				setF(s, "FieldOffset", c->fieldOffset, 3);
+				setU(s, "NbDomains", &c->nbDomains, 1);
+				setF(s, "FieldPreviousOffset", c->fieldPreviousOffset, 3);
+			}
+		};
+
+		// csGridCount/csGridScatter (SparkCollide.hlsl); csGridClear/csGridPrefixBlock/csGridPrefixFinal
+		// read no SparkCollideTick member and get NULL.
+		class SparkGridSlotCallback : public SparkKernelCallback
+		{
+		public :
+			virtual void OnSetConstants(irr::video::IMaterialRendererServices* s, irr::s32)
+			{
+				const IRRGpuGroupBackend::TickConstants* c = g_currentConstants;
+				if (!c) return;
+				setU(s, "Capacity", &c->capacity, 1);
+				setF(s, "CellSize", &c->cellSize, 1);
+			}
+		};
+
+		// csCollide (SparkCollide.hlsl)
+		class SparkCollideCallback : public SparkKernelCallback
+		{
+		public :
+			virtual void OnSetConstants(irr::video::IMaterialRendererServices* s, irr::s32)
+			{
+				const IRRGpuGroupBackend::TickConstants* c = g_currentConstants;
+				if (!c) return;
+				setU(s, "Capacity", &c->capacity, 1);
+				setF(s, "Radii", c->radii, 2);
+				setF(s, "Elasticity", &c->elasticity, 1);
+				setF(s, "CellSize", &c->cellSize, 1);
+			}
+		};
+
+		// Fast kernels of setFastKernels (on by default), compiled per driver on first use; a failure only disables them.
+		struct FastKernels
+		{
+			irr::s32 sortLocal;
+			irr::s32 sortMerge;
+			irr::s32 gridPrefixBlock;
+			irr::s32 gridPrefixFinal;
+			irr::u32 rendererCount;
+			bool tried;
+			FastKernels() : sortLocal(-1), sortMerge(-1), gridPrefixBlock(-1), gridPrefixFinal(-1), rendererCount(0), tried(false) {}
+			bool ok() const { return sortLocal >= 0 && sortMerge >= 0 && gridPrefixBlock >= 0 && gridPrefixFinal >= 0; }
+		};
+
+		std::map<irr::video::IVideoDriver*, FastKernels> g_fastKernels;
+		bool g_fastKernelsEnabled = true;
+
+		const FastKernels* ensureFastKernels(irr::video::IVideoDriver* driver)
+		{
+			FastKernels& k = g_fastKernels[driver];
+			if (!k.tried || driver->getMaterialRendererCount() < k.rendererCount)
+			{
+				k = FastKernels();
+				k.tried = true;
+				irr::video::IGPUProgrammingServices* gpu = driver->getGPUProgrammingServices();
+				if (gpu)
+				{
+					const irr::io::path sortFile = "media/shaders/SparkSortFused.hlsl";
+					k.sortLocal = gpu->addComputeShaderFromFile(sortFile, "csSortLocal", irr::video::ECST_CS_5_0, new SparkSortStepCallback());
+					k.sortMerge = gpu->addComputeShaderFromFile(sortFile, "csSortLocalMerge", irr::video::ECST_CS_5_0, new SparkSortStepCallback());
+					const irr::io::path scanFile = "media/shaders/SparkGridScan.hlsl";
+					k.gridPrefixBlock = gpu->addComputeShaderFromFile(scanFile, "csGridPrefixBlockMulti", irr::video::ECST_CS_5_0, NULL);
+					k.gridPrefixFinal = gpu->addComputeShaderFromFile(scanFile, "csGridPrefixFinalMulti", irr::video::ECST_CS_5_0, NULL);
+				}
+				k.rendererCount = driver->getMaterialRendererCount();
+				if (!k.ok())
+					SPK_LOG_ERROR("IRRGpuGroupBackend - SparkSortFused.hlsl/SparkGridScan.hlsl failed to compile, fast kernels disabled for this driver");
+			}
+			return k.ok() ? &k : NULL;
+		}
 
 		struct LockScope
 		{
@@ -308,6 +520,7 @@ namespace IRR
 		driver(driver),
 		renderLock(renderLock),
 		attached(NULL),
+		discarding(false),
 		rendererKind(RENDERER_QUAD),
 		instancesPerParticle(1),
 		indicesPerInstance(6),
@@ -325,7 +538,7 @@ namespace IRR
 		graphKeyBuffer(NULL), bornPrefixBuffer(NULL), manualBirthBuffer(NULL),
 		emissionBuffer(NULL), emissionRequests(NULL), emissionCounter(NULL),
 		cellCounts(NULL), cellStarts(NULL), cellList(NULL), gridBlockSums(NULL),
-		emissionCapacity(0), emissionReadbackPending(false), hostCopiesReleased(false), aabbValid(false), countStaleTicks(0)
+		emissionCapacity(0), emissionReadbackPending(false), emissionShadowReady(false), hostCopiesReleased(false), aabbValid(false), countStaleTicks(0)
 	{
 		std::memset(countShadow, 0, sizeof(countShadow));
 		std::memset(emissionCountShadow, 0, sizeof(emissionCountShadow));
@@ -334,6 +547,8 @@ namespace IRR
 
 	IRRGpuGroupBackend::~IRRGpuGroupBackend()
 	{
+		// Teardown can run on any thread holding its own locks : never block on the render lock here
+		discarding = true;
 		if (attached)
 			attached->setGpuBackend(NULL);
 		releaseBuffers();
@@ -350,6 +565,20 @@ namespace IRR
 		const unsigned int maxInstances = capacity * instancesPerParticle;
 		const unsigned int n = count < maxInstances ? count : maxInstances;
 		out.assign((const PartiCleVertice*)stream->getBufferPointer(), (const PartiCleVertice*)stream->getBufferPointer() + n);
+		return true;
+	}
+
+	bool IRRGpuGroupBackend::debugReadGrid(std::vector<unsigned int>& starts, std::vector<unsigned int>& cursors) const
+	{
+		if (!attached || !cellStarts || !cellCounts) return false;
+		LockScope scope(renderLock);
+		cellStarts->downloadFromGPU();
+		cellCounts->downloadFromGPU();
+		const unsigned int* s = (const unsigned int*)cellStarts->getBufferPointer();
+		const unsigned int* c = (const unsigned int*)cellCounts->getBufferPointer();
+		if (!s || !c) return false;
+		starts.assign(s, s + GPU_GRID_CELLS);
+		cursors.assign(c, c + GPU_GRID_CELLS);
 		return true;
 	}
 
@@ -386,6 +615,16 @@ namespace IRR
 		return g_defaultRenderLock;
 	}
 
+	void IRRGpuGroupBackend::setFastKernels(bool enable)
+	{
+		g_fastKernelsEnabled = enable;
+	}
+
+	bool IRRGpuGroupBackend::getFastKernels()
+	{
+		return g_fastKernelsEnabled;
+	}
+
 	bool IRRGpuGroupBackend::ensureKernels(irr::video::IVideoDriver* driver)
 	{
 		if (!driver) return false;
@@ -399,29 +638,29 @@ namespace IRR
 			return false;
 		irr::video::IGPUProgrammingServices* gpu = driver->getGPUProgrammingServices();
 		const irr::io::path file = "media/shaders/SparkParticles.hlsl";
-		k.reset = gpu->addComputeShaderFromFile(file, "csReset", irr::video::ECST_CS_5_0, new SparkTickCallback());
-		k.updatePre = gpu->addComputeShaderFromFile(file, "csUpdatePreCollision", irr::video::ECST_CS_5_0, new SparkTickCallback());
-		k.updatePost = gpu->addComputeShaderFromFile(file, "csUpdatePostCollision", irr::video::ECST_CS_5_0, new SparkTickCallback());
-		k.birth = gpu->addComputeShaderFromFile(file, "csBirth", irr::video::ECST_CS_5_0, new SparkTickCallback());
-		k.compactQuad = gpu->addComputeShaderFromFile(file, "csCompactQuad", irr::video::ECST_CS_5_0, new SparkTickCallback());
-		k.compactPoint = gpu->addComputeShaderFromFile(file, "csCompactPoint", irr::video::ECST_CS_5_0, new SparkTickCallback());
-		k.compactLine = gpu->addComputeShaderFromFile(file, "csCompactLine", irr::video::ECST_CS_5_0, new SparkTickCallback());
-		k.finalizeArgs = gpu->addComputeShaderFromFile(file, "csFinalizeArgs", irr::video::ECST_CS_5_0, new SparkTickCallback());
+		k.reset = gpu->addComputeShaderFromFile(file, "csReset", irr::video::ECST_CS_5_0, new SparkResetCallback());
+		k.updatePre = gpu->addComputeShaderFromFile(file, "csUpdatePreCollision", irr::video::ECST_CS_5_0, new SparkUpdatePreCallback());
+		k.updatePost = gpu->addComputeShaderFromFile(file, "csUpdatePostCollision", irr::video::ECST_CS_5_0, new SparkUpdatePostCallback());
+		k.birth = gpu->addComputeShaderFromFile(file, "csBirth", irr::video::ECST_CS_5_0, new SparkBirthCallback());
+		k.compactQuad = gpu->addComputeShaderFromFile(file, "csCompactQuad", irr::video::ECST_CS_5_0, new SparkCompactQuadCallback());
+		k.compactPoint = gpu->addComputeShaderFromFile(file, "csCompactPoint", irr::video::ECST_CS_5_0, new SparkCompactPointCallback());
+		k.compactLine = gpu->addComputeShaderFromFile(file, "csCompactLine", irr::video::ECST_CS_5_0, new SparkCompactLineCallback());
+		k.finalizeArgs = gpu->addComputeShaderFromFile(file, "csFinalizeArgs", irr::video::ECST_CS_5_0, NULL); // reads no SparkTick member
 		const irr::io::path birthFile = "media/shaders/SparkBirthRequests.hlsl";
-		k.resetRequests = gpu->addComputeShaderFromFile(birthFile, "csResetRequests", irr::video::ECST_CS_5_0, new SparkTickCallback());
-		k.emitRequests = gpu->addComputeShaderFromFile(birthFile, "csEmitRequests", irr::video::ECST_CS_5_0, new SparkTickCallback());
+		k.resetRequests = gpu->addComputeShaderFromFile(birthFile, "csResetRequests", irr::video::ECST_CS_5_0, NULL); // reads no SparkTick member
+		k.emitRequests = gpu->addComputeShaderFromFile(birthFile, "csEmitRequests", irr::video::ECST_CS_5_0, new SparkEmitRequestsCallback());
 		const irr::io::path sortFile = "media/shaders/SparkSort.hlsl";
-		k.sortInit = gpu->addComputeShaderFromFile(sortFile, "csSortInit", irr::video::ECST_CS_5_0, new SparkTickCallback());
-		k.sortStep = gpu->addComputeShaderFromFile(sortFile, "csSortStep", irr::video::ECST_CS_5_0, new SparkTickCallback());
-		k.sortScatter = gpu->addComputeShaderFromFile("media/shaders/SparkSortScatter.hlsl", "csSortScatter", irr::video::ECST_CS_5_0, new SparkTickCallback());
-		k.recentre = gpu->addComputeShaderFromFile("media/shaders/SparkRecentre.hlsl", "csRecentre", irr::video::ECST_CS_5_0, new SparkTickCallback());
+		k.sortInit = gpu->addComputeShaderFromFile(sortFile, "csSortInit", irr::video::ECST_CS_5_0, new SparkSortInitCallback());
+		k.sortStep = gpu->addComputeShaderFromFile(sortFile, "csSortStep", irr::video::ECST_CS_5_0, new SparkSortStepCallback());
+		k.sortScatter = gpu->addComputeShaderFromFile("media/shaders/SparkSortScatter.hlsl", "csSortScatter", irr::video::ECST_CS_5_0, NULL); // no SparkTick cbuffer at all
+		k.recentre = gpu->addComputeShaderFromFile("media/shaders/SparkRecentre.hlsl", "csRecentre", irr::video::ECST_CS_5_0, new SparkRecentreCallback());
 		const irr::io::path collideFile = "media/shaders/SparkCollide.hlsl";
-		k.gridClear = gpu->addComputeShaderFromFile(collideFile, "csGridClear", irr::video::ECST_CS_5_0, new SparkTickCallback());
-		k.gridCount = gpu->addComputeShaderFromFile(collideFile, "csGridCount", irr::video::ECST_CS_5_0, new SparkTickCallback());
-		k.gridPrefixBlock = gpu->addComputeShaderFromFile(collideFile, "csGridPrefixBlock", irr::video::ECST_CS_5_0, new SparkTickCallback());
-		k.gridPrefixFinal = gpu->addComputeShaderFromFile(collideFile, "csGridPrefixFinal", irr::video::ECST_CS_5_0, new SparkTickCallback());
-		k.gridScatter = gpu->addComputeShaderFromFile(collideFile, "csGridScatter", irr::video::ECST_CS_5_0, new SparkTickCallback());
-		k.collide = gpu->addComputeShaderFromFile(collideFile, "csCollide", irr::video::ECST_CS_5_0, new SparkTickCallback());
+		k.gridClear = gpu->addComputeShaderFromFile(collideFile, "csGridClear", irr::video::ECST_CS_5_0, NULL); // reads no SparkCollideTick member
+		k.gridCount = gpu->addComputeShaderFromFile(collideFile, "csGridCount", irr::video::ECST_CS_5_0, new SparkGridSlotCallback());
+		k.gridPrefixBlock = gpu->addComputeShaderFromFile(collideFile, "csGridPrefixBlock", irr::video::ECST_CS_5_0, NULL); // reads no SparkCollideTick member
+		k.gridPrefixFinal = gpu->addComputeShaderFromFile(collideFile, "csGridPrefixFinal", irr::video::ECST_CS_5_0, NULL); // reads no SparkCollideTick member
+		k.gridScatter = gpu->addComputeShaderFromFile(collideFile, "csGridScatter", irr::video::ECST_CS_5_0, new SparkGridSlotCallback());
+		k.collide = gpu->addComputeShaderFromFile(collideFile, "csCollide", irr::video::ECST_CS_5_0, new SparkCollideCallback());
 		k.rendererCount = driver->getMaterialRendererCount();
 		if (!k.ok())
 			SPK_LOG_ERROR("IRRGpuGroupBackend - SparkParticles.hlsl failed to compile, GPU simulation disabled for this driver");
@@ -439,7 +678,7 @@ namespace IRR
 		dropBuffer(cellCounts); dropBuffer(cellStarts); dropBuffer(cellList); dropBuffer(gridBlockSums);
 		emissionCapacity = 0;
 		emissionTargets.clear();
-		countReadbackPending = shadowReadbackPending = emissionReadbackPending = false;
+		countReadbackPending = shadowReadbackPending = emissionReadbackPending = emissionShadowReady = false;
 	}
 
 	template<typename T>
@@ -819,6 +1058,7 @@ namespace IRR
 	void IRRGpuGroupBackend::onDetach(Group& group)
 	{
 		if (attached != &group) return;
+		if (!discarding)
 		{
 			LockScope scope(renderLock);
 			blockingDownload(group);
@@ -974,14 +1214,15 @@ namespace IRR
 	}
 
 	void IRRGpuGroupBackend::dispatchCollide(irr::s32 clearKernel, irr::s32 countKernel, irr::s32 prefixBlockKernel,
-		irr::s32 prefixFinalKernel, irr::s32 scatterKernel, irr::s32 collideKernel)
+		irr::s32 prefixFinalKernel, irr::s32 scatterKernel, irr::s32 collideKernel, bool multiGroupScan)
 	{
 		if (!cellCounts) return;
 		const irr::core::vector3d<irr::u32> perCell(GPU_GRID_CELLS / UPDATE_THREADS, 1, 1);
 		const irr::core::vector3d<irr::u32> perSlot((capacity + UPDATE_THREADS - 1) / UPDATE_THREADS, 1, 1);
 		const irr::core::vector3d<irr::u32> one(1, 1, 1);
+		const irr::core::vector3d<irr::u32> scan = multiGroupScan ? irr::core::vector3d<irr::u32>(GPU_GRID_BLOCKS, 1, 1) : one;
 		const irr::s32 kernels[6] = { clearKernel, countKernel, prefixBlockKernel, prefixFinalKernel, scatterKernel, collideKernel };
-		const irr::core::vector3d<irr::u32> groups[6] = { perCell, perSlot, one, one, perSlot, perSlot };
+		const irr::core::vector3d<irr::u32> groups[6] = { perCell, perSlot, scan, scan, perSlot, perSlot };
 
 		irr::video::SMaterial mat;
 		for (int i = 0; i < 6; ++i)
@@ -1071,6 +1312,41 @@ namespace IRR
 		emissionCountShadow[0] = 0;
 	}
 
+	void IRRGpuGroupBackend::collectEmissions()
+	{
+		if (!emissionReadbackPending)
+			return;
+		// Births are discrete events, not a resampled count: wait rather than drop a tick's requests.
+		const irr::u32 doneSlot = (tick + 1) & 1;
+		emissionShadowReady = driver->tryReadComputeBuffer(emissionCounter, doneSlot, emissionCountShadow, sizeof(emissionCountShadow), true)
+			&& emissionCountShadow[0] > 0
+			&& driver->tryReadComputeBuffer(emissionRequests, doneSlot, &emissionShadow[0], emissionCapacity * sizeof(GpuBirthEmission), true);
+		emissionReadbackPending = false;
+	}
+
+	void IRRGpuGroupBackend::displacePendingBirths(Group& group, const DisplacementField& field)
+	{
+		if (attached != &group) return;
+		for (size_t i = 0; i < pendingBirths.size(); ++i)
+			if (!pendingBirths[i].zone)
+				pendingBirths[i].position += field.evaluate(pendingBirths[i].position);
+
+		// Requests are read now, not at delivery, so they move with the field they would otherwise miss.
+		if (emissionReadbackPending)
+		{
+			LockScope scope(renderLock);
+			collectEmissions();
+		}
+		if (!emissionShadowReady) return;
+		const unsigned int count = emissionCountShadow[0] < emissionCapacity ? emissionCountShadow[0] : emissionCapacity;
+		for (unsigned int i = 0; i < count; ++i)
+		{
+			float* p = emissionShadow[i].posSlot;
+			const Vector3D d = field.evaluate(Vector3D(p[0], p[1], p[2]));
+			p[0] += d.x; p[1] += d.y; p[2] += d.z;
+		}
+	}
+
 	bool IRRGpuGroupBackend::update(Group& group, float deltaTime, const GroupBirthPlan& births, bool& alive)
 	{
 		if (attached != &group || !particles) return false;
@@ -1098,15 +1374,11 @@ namespace IRR
 
 		// Last tick's cross-group requests, delivered before this tick's own descriptors overwrite
 		// the target table they were compiled against.
-		if (emissionReadbackPending)
+		collectEmissions();
+		if (emissionShadowReady)
 		{
-			// Births are discrete events, not a resampled count: wait rather than drop a tick's requests.
-			const irr::u32 doneSlot = (tick + 1) & 1;
-			if (driver->tryReadComputeBuffer(emissionCounter, doneSlot, emissionCountShadow, sizeof(emissionCountShadow), true)
-				&& emissionCountShadow[0] > 0
-				&& driver->tryReadComputeBuffer(emissionRequests, doneSlot, &emissionShadow[0], emissionCapacity * sizeof(GpuBirthEmission), true))
-				deliverEmissions(group);
-			emissionReadbackPending = false;
+			deliverEmissions(group);
+			emissionShadowReady = false;
 		}
 
 		unsigned int nbManual = 0;
@@ -1140,8 +1412,14 @@ namespace IRR
 		driver->dispatchComputeShaderBound(perSlot);
 		driver->computeBarrierAll();
 
+		const FastKernels* fast = g_fastKernelsEnabled ? ensureFastKernels(driver) : NULL;
 		if (descriptors.hasCollider)
-			dispatchCollide(k.gridClear, k.gridCount, k.gridPrefixBlock, k.gridPrefixFinal, k.gridScatter, k.collide);
+		{
+			if (fast)
+				dispatchCollide(k.gridClear, k.gridCount, fast->gridPrefixBlock, fast->gridPrefixFinal, k.gridScatter, k.collide, true);
+			else
+				dispatchCollide(k.gridClear, k.gridCount, k.gridPrefixBlock, k.gridPrefixFinal, k.gridScatter, k.collide);
+		}
 
 		bindCommon(driver);
 		mat.MaterialType = (irr::video::E_MATERIAL_TYPE)k.updatePost;
@@ -1188,17 +1466,42 @@ namespace IRR
 			driver->dispatchComputeShaderBound(perKey);
 			driver->computeBarrierAll();
 			bindCommon(driver);
-			mat.MaterialType = (irr::video::E_MATERIAL_TYPE)k.sortStep;
-			driver->setMaterial(mat);
-			for (unsigned int kk = 2; kk <= sortSize; kk <<= 1)
-				for (unsigned int j = kk >> 1; j > 0; j >>= 1)
+			if (fast)
+			{
+				// Every stage with j < 256 stays inside one 256-key tile: csSortLocal runs all of k <= 256, csSortLocalMerge each k's tail.
+				const irr::s32 kernels[3] = { fast->sortLocal, k.sortStep, fast->sortMerge };
+				const auto stage = [&](int kernel, unsigned int kk, unsigned int j)
 				{
+					mat.MaterialType = (irr::video::E_MATERIAL_TYPE)kernels[kernel];
+					driver->setMaterial(mat);
 					constants.sortK = kk;
 					constants.sortJ = j;
 					driver->dispatchComputeShaderBound(perKey);
 					driver->computeBarrierAll();
 					bindCommon(driver);
+				};
+				stage(0, 0, 0);
+				for (unsigned int kk = 512; kk <= sortSize; kk <<= 1)
+				{
+					for (unsigned int j = kk >> 1; j >= 256; j >>= 1)
+						stage(1, kk, j);
+					stage(2, kk, 0);
 				}
+			}
+			else
+			{
+				mat.MaterialType = (irr::video::E_MATERIAL_TYPE)k.sortStep;
+				driver->setMaterial(mat);
+				for (unsigned int kk = 2; kk <= sortSize; kk <<= 1)
+					for (unsigned int j = kk >> 1; j > 0; j >>= 1)
+					{
+						constants.sortK = kk;
+						constants.sortJ = j;
+						driver->dispatchComputeShaderBound(perKey);
+						driver->computeBarrierAll();
+						bindCommon(driver);
+					}
+			}
 			// The scatter kernel reads u4 and writes u3 (deadStack's slot, unused there): 8 UAV slots total.
 			driver->bindComputeBuffer(3, instancesSorted, irr::video::EHBT_COMPUTE);
 			mat.MaterialType = (irr::video::E_MATERIAL_TYPE)k.sortScatter;
@@ -1387,6 +1690,8 @@ namespace IRR
 		if (mode == GPU_RESIDENCY_FORCE_CPU) return false;
 		if (mode == GPU_RESIDENCY_FORCE_GPU) return true;
 		if (!GpuSimulationSettings::enabled) return false;
+		// A still group is never stepped, so a GPU copy would stay empty and draw nothing.
+		if (group.isStill()) return false;
 		if (GpuSimulationSettings::forceAll) return true;
 		const size_t cap = group.getCapacity();
 		return resident ? cap >= GpuSimulationSettings::downgradeCapacity : cap >= GpuSimulationSettings::upgradeCapacity;

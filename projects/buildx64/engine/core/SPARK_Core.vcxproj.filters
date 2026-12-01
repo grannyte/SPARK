@@ -342,6 +342,15 @@
     <ClInclude Include="..\..\..\..\include\Extensions\Renderers\SPK_QuadRenderBehavior.h">
       <Filter>Headers\Extensions\Renderers</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Controllers\SPK_LinearFunctionController.h">
+      <Filter>Headers\Extensions\Controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Controllers\SPK_PeriodicLinearFunctionController.h">
+      <Filter>Headers\Extensions\Controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Controllers\SPK_SineController.h">
+      <Filter>Headers\Extensions\Controllers</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\..\..\include\Extensions\Zones\SPK_Box.h">
       <Filter>Headers\Extensions\Zones</Filter>
     </ClInclude>
@@ -388,6 +397,9 @@
     </Filter>
     <Filter Include="Headers\Extensions\Actions">
       <UniqueIdentifier>{E506A446-88A2-4CE7-B590-8990A8DDD481}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Headers\Extensions\Controllers">
+      <UniqueIdentifier>{2C6F4A8E-5B1D-4E7A-9C3F-8D0B7A6E1F42}</UniqueIdentifier>
     </Filter>
     <Filter Include="Headers\Extensions\Emitters">
       <UniqueIdentifier>{48014FD1-75B2-447A-898C-33127A11A920}</UniqueIdentifier>

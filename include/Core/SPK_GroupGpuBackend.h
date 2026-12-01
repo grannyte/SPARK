@@ -96,6 +96,9 @@ namespace SPK
 		/** @brief Applies a displacement field to every live particle on the GPU */
 		virtual void applyDisplacementField(Group& group, const DisplacementField& field) = 0;
 
+		/** @brief Moves the positioned births the backend holds between steps (manual births, cross-group requests in flight) */
+		virtual void displacePendingBirths(Group& group, const DisplacementField& field) {}
+
 		/** @brief Queues the group's buffered manual births for the next step */
 		virtual void pushManualBirths(Group& group) = 0;
 

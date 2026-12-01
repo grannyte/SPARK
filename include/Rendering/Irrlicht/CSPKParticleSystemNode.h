@@ -182,6 +182,14 @@ namespace scene
 		void setMaxUpdateDistance(float maxDistance) { maxUpdateDistanceSq = maxDistance < 0.0f ? -1.0f : maxDistance * maxDistance; }
 
 		/**
+		* @brief Keeps this node's groups on the CPU without touching their own gpuResidency mode.
+		* Only consulted before the residency driver is created; set it before the first animate.
+		* @param allowed : false to never create a residency driver for this node
+		*/
+		void setGpuSimulationAllowed(bool allowed) { gpuSimulationAllowed = allowed; }
+		bool isGpuSimulationAllowed() const { return gpuSimulationAllowed; }
+
+		/**
 		* @brief Enables GPU residency for this system's groups, per SPK::GpuSimulationSettings
 		* @param renderLock : called with true/false around driver access made from the animate thread
 		*/
@@ -204,6 +212,7 @@ namespace scene
 		bool cullWhenOutOfFrustum = false;
 		float maxUpdateDistanceSq = -1.0f;
 		bool culled = false;
+		bool gpuSimulationAllowed = true;
 
         mutable core::aabbox3d<f32> BBox;
 		mutable u32 lastUpdatedTime;

@@ -87,6 +87,11 @@ namespace SPK
 		// Actions
 		registerType<ActionSet>();
 		registerType<SpawnParticlesAction>();
+
+		// Controllers
+		registerType<LinearFunctionController>();
+		registerType<PeriodicLinearFunctionController>();
+		registerType<SineController>();
 	}
 
 	Ref<SPKObject> Factory::createObject(const std::string& className) const

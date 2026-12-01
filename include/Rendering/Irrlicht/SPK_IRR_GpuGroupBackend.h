@@ -75,6 +75,7 @@ namespace IRR
 		virtual void render(Group& group);
 		virtual void computeAABB(const Group& group, Vector3D& AABBMin, Vector3D& AABBMax);
 		virtual void applyDisplacementField(Group& group, const DisplacementField& field);
+		virtual void displacePendingBirths(Group& group, const DisplacementField& field);
 		virtual void pushManualBirths(Group& group);
 		virtual void syncFromGpu(Group& group);
 
@@ -83,6 +84,9 @@ namespace IRR
 
 		/** @brief Blocking read of the instance stream drawn last tick (sorted one when sorting is on); for tests */
 		bool debugReadInstances(std::vector<PartiCleVertice>& out) const;
+
+		/** @brief Blocking read of the collider grid after the last tick: cell starts and scatter cursors (start + count); for tests */
+		bool debugReadGrid(std::vector<unsigned int>& starts, std::vector<unsigned int>& cursors) const;
 
 		/** @brief Host bytes still held for the per-particle buffers and shadow vectors; for tests */
 		size_t debugHostBytes() const;
@@ -93,6 +97,10 @@ namespace IRR
 		/** @brief Lock every backend created without an explicit one uses (the engine's renderer mutex) */
 		static void setDefaultRenderLock(const RenderLock& lock);
 		static const RenderLock& getDefaultRenderLock();
+
+		/** @brief Fused bitonic inner stages and multi-group grid scan (SparkSortFused/SparkGridScan.hlsl); same network, same integer sums. On by default */
+		static void setFastKernels(bool enable);
+		static bool getFastKernels();
 
 		/** @brief Tick constants of the dispatch currently being issued (read by the shader callback) */
 		struct TickConstants
@@ -148,6 +156,7 @@ namespace IRR
 		irr::video::IVideoDriver* driver;
 		RenderLock renderLock;
 		Group* attached;
+		bool discarding; // set by the destructor : detach without the blocking download
 		unsigned int rendererKind;
 		unsigned int instancesPerParticle;
 		unsigned int indicesPerInstance;
@@ -188,6 +197,7 @@ namespace IRR
 		irr::scene::ComputeBuffer<unsigned int>* gridBlockSums;
 		unsigned int emissionCapacity;
 		bool emissionReadbackPending;
+		bool emissionShadowReady;	/**< @brief emissionShadow holds read-back requests not yet delivered */
 		std::vector<GpuBirthEmission> emissionShadow;
 		std::vector<Group*> emissionTargets;	/**< @brief the targets the readback in flight was compiled against */
 
@@ -221,9 +231,11 @@ namespace IRR
 		void bindCommon(irr::video::IVideoDriver* driver);
 		void bindCollide();
 		void dispatchCollide(irr::s32 clearKernel, irr::s32 countKernel, irr::s32 prefixBlockKernel,
-			irr::s32 prefixFinalKernel, irr::s32 scatterKernel, irr::s32 collideKernel);
+			irr::s32 prefixFinalKernel, irr::s32 scatterKernel, irr::s32 collideKernel, bool multiGroupScan = false);
 		void dispatchEmissions(irr::s32 resetKernel, irr::s32 emitKernel);
 		void deliverEmissions(Group& group);
+		/** @brief Blocking read of last tick's cross-group requests into emissionShadow; caller holds the render lock */
+		void collectEmissions();
 		bool blockingDownload(Group& group);
 		template<typename T> static void setBufferData(irr::scene::ComputeBuffer<T>* buffer, const std::vector<T>& data);
 		bool datasetModifierSlot(Group& group, const Modifier* modifier, unsigned int& slot) const;

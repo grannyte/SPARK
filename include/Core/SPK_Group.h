@@ -311,6 +311,12 @@ namespace SPK
 		void setDeathAction(const Ref<Action>& action);
 		const Ref<Action>& getDeathAction() const;
 
+		/**
+		* @brief Tells whether the birth or death action writes to another group
+		* @return true if the system must not update this group in parallel with its siblings
+		*/
+		bool hasCrossGroupAction() const;
+
 		//////////////////////
 		// Advanced methods //
 		//////////////////////

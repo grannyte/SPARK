@@ -59,6 +59,12 @@ namespace SPK
 		*/
 		virtual void apply(Particle& particle) const = 0;
 
+		/**
+		* @brief Tells whether applying the action writes to a group other than the particle's own
+		* @return true if the groups of the system must not update in parallel
+		*/
+		virtual bool writesOtherGroups() const { return false; }
+
 	public :
 		spark_description(Action, SPKObject)
 		(

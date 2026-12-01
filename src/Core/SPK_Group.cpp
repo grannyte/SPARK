@@ -447,6 +447,13 @@ namespace SPK
 		if (field.isIdentity())
 			return;
 
+		// Buffered positioned births (cross-group spawns) are in the space the field leaves; zone births are live.
+		for (std::deque<CreationData>::iterator it = creationBuffer.begin(); it != creationBuffer.end(); ++it)
+			if (!it->zone)
+				it->position += field.evaluate(it->position);
+		if (gpuBackend)
+			gpuBackend->displacePendingBirths(*this,field);
+
 		if (gpuBackend && !gpuDirtyFromCpu)
 		{
 			gpuBackend->applyDisplacementField(*this,field);
@@ -481,6 +488,16 @@ namespace SPK
 
 		if (isInitialized() && (!particleData.initialized || capacity != particleData.maxParticles))
 		{
+			// Shrinking below the live count: kill the excess first, else the next update overruns the new arrays/datasets.
+			if (particleData.initialized && capacity < particleData.nbParticles)
+			{
+				const size_t oldNbParticles = particleData.nbParticles;
+				if (deathAction && deathAction->isActive())
+					for (size_t i = capacity; i < oldNbParticles; ++i)
+						deathAction->apply(getParticle(i));
+				particleData.nbParticles = capacity;
+			}
+
 			setGpuBackend(NULL);
 			++structureRevision;
 			destroyAllAdditionnalData();
@@ -1097,6 +1114,12 @@ namespace SPK
 	{
 		deathAction = action;
 		++structureRevision;
+	}
+
+	bool Group::hasCrossGroupAction() const
+	{
+		return (birthAction && birthAction->writesOtherGroups())
+			|| (deathAction && deathAction->writesOtherGroups());
 	}
 
 	DataSet* Group::getModifierDataSet(const Ref<Modifier>& modifier)
