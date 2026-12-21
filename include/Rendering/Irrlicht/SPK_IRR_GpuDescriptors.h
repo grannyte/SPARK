@@ -223,15 +223,19 @@ namespace SPK
 		};
 		static_assert(sizeof(GpuBirthEmission) == 32, "GpuBirthEmission layout mismatch");
 
-		/** @brief Mirrors HLSL GpuDomain (t6, SparkRecentre.hlsl), 64 bytes: one DisplacementField::Domain */
+		/** @brief Mirrors HLSL GpuDomain (t6, SparkRecentre.hlsl), 128 bytes: one DisplacementField::Domain */
 		struct GpuDomain
 		{
 			float originRadiusSq[4];
 			float row0[4];
 			float row1[4];
 			float row2[4];
+			float axisShape[4];		// xyz band axis, w shape
+			float radialRadius[4];	// xyz band radial, w originRadius
+			float bandEdges[4];		// innerOffset, outerOffset, lowHeight, highHeight
+			float pad[4];
 		};
-		static_assert(sizeof(GpuDomain) == 64, "GpuDomain layout mismatch");
+		static_assert(sizeof(GpuDomain) == 128, "GpuDomain layout mismatch");
 
 		/** @brief Mirrors HLSL sortKeys entry (u7, SparkSort.hlsl): x asuint(sqrDist), y instance index */
 		struct GpuSortKey

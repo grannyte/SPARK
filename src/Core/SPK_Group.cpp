@@ -58,6 +58,7 @@ namespace SPK
 		gpuShadowReadback(true),
 		gpuDirtyFromCpu(false),
 		structureRevision(0),
+		emitterRevision(0),
 		framesSinceResidencySwitch(0)
 	{
 		reallocate(capacity);
@@ -84,6 +85,7 @@ namespace SPK
 		gpuShadowReadback(group.gpuShadowReadback),
 		gpuDirtyFromCpu(false),
 		structureRevision(0),
+		emitterRevision(0),
 		framesSinceResidencySwitch(0)
 	{
 		reallocate(group.getCapacity());
@@ -586,7 +588,7 @@ namespace SPK
 		}
 
 		emitters.push_back(emitter);
-		++structureRevision;
+		++emitterRevision;
 	}
 
 	void Group::removeEmitter(const Ref<Emitter>& emitter)
@@ -595,7 +597,7 @@ namespace SPK
 		if(it != emitters.end())
 		{
 			emitters.erase(it);
-			++structureRevision;
+			++emitterRevision;
 			/// TODO: remove this by optimizing the data structure.
 			for(size_t e = 0; e < activeEmitters.size(); e++)
 				if(activeEmitters[e].obj == emitter.get())
@@ -903,19 +905,33 @@ namespace SPK
 
 	void Group::propagateUpdateTransform()
 	{
-		if (emitters.size() < 100)
+		// One reference for the whole walk : a temporary per emitter makes every worker contend for the group's counter
+		const Ref<Transformable> self(this);
+		const size_t nbEmitters = emitters.size();
+		const size_t rangeSize = 256;
+
+		// An inactive emitter is skipped : its first update once active again recomputes its transform
+		if (nbEmitters < 2 * rangeSize)
 		{
 			for (auto& it : emitters)
-				if (!it->isShared())
-					it->updateTransform(this);
+				if (it->isActive() && !it->isShared())
+					it->updateTransform(self);
 		}
 		else
 		{
-			concurrency::parallel_for_each(emitters.begin(), emitters.end(), [this](auto& it) {
-				if (!it->isShared())
-					it->updateTransform(this);
+			concurrency::parallel_for(size_t(0), (nbEmitters + rangeSize - 1) / rangeSize, [this, &self, nbEmitters, rangeSize](size_t range) {
+				const size_t last = (range + 1) * rangeSize < nbEmitters ? (range + 1) * rangeSize : nbEmitters;
+				for (size_t i = range * rangeSize; i < last; ++i)
+					if (emitters[i]->isActive() && !emitters[i]->isShared())
+						emitters[i]->updateTransform(self);
 				});
 		}
+
+		// A buffered manual birth may name an inactive emitter of this group
+		for (auto& data : creationBuffer)
+			if (data.emitter && !data.emitter->isActive() && !data.emitter->isShared()
+				&& std::find(emitters.begin(), emitters.end(), data.emitter) != emitters.end())
+				data.emitter->updateTransform(self);
 
 		for(auto& it : modifiers)
 			if (!it.obj->isShared() && it.obj->isLocalToSystem())

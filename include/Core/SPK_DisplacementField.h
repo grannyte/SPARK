@@ -32,17 +32,32 @@ namespace SPK
 	* @brief A uniform translation plus up to MAX_DOMAINS rigid corrections applied to every particle
 	*
 	* Data-only so the same field can be evaluated on the CPU or uploaded to a GPU kernel.
-	* A particle inside several domains takes the innermost one (smallest radiusSq).
+	* A particle inside a band takes the first band holding it; otherwise the innermost sphere (smallest radiusSq).
 	*/
 	struct SPK_PREFIX DisplacementField
 	{
-		static const size_t MAX_DOMAINS = 8;
+		static const size_t MAX_DOMAINS = 16;
+
+		/** @brief The region a domain holds */
+		enum Shape
+		{
+			SHAPE_SPHERE = 0,	/**< @brief within sqrt(radiusSq) of origin */
+			SHAPE_BAND = 1,		/**< @brief an annulus of a disc: a radius range from its axis and a height range along it */
+		};
 
 		struct Domain
 		{
-			Vector3D origin;	/**< @brief domain centre in absolute space */
+			Vector3D origin;	/**< @brief domain centre in absolute space; a band's reference point */
 			float rigid[12];	/**< @brief 3x4 row-major rigid delta: rows [r00 r01 r02 tx] [r10 r11 r12 ty] [r20 r21 r22 tz] */
-			float radiusSq;		/**< @brief squared domain radius */
+			float radiusSq;		/**< @brief squared domain radius (sphere) */
+			int shape = SHAPE_SPHERE;	/**< @brief SHAPE_SPHERE or SHAPE_BAND */
+			Vector3D axis;				/**< @brief band: the disc's unit axis */
+			Vector3D radial;			/**< @brief band: unit direction from the axis toward origin, normal to the axis */
+			float originRadius = 0.0f;	/**< @brief band: distance of origin from the axis */
+			float innerOffset = 0.0f;	/**< @brief band: inner edge radius minus originRadius */
+			float outerOffset = 0.0f;	/**< @brief band: outer edge radius minus originRadius */
+			float lowHeight = 0.0f;		/**< @brief band: lowest height along axis, from origin (exclusive) */
+			float highHeight = 0.0f;	/**< @brief band: highest height along axis, from origin (exclusive) */
 		};
 
 		Vector3D offset;			/**< @brief subtracted from every particle after the domain correction */
@@ -57,6 +72,22 @@ namespace SPK
 
 		/** @brief Tells whether evaluating this field would move nothing */
 		bool isIdentity() const;
+
+		/**
+		* @brief Distance of a point from a band's axis, minus the band's originRadius
+		* @param domain : a band domain
+		* @param r : the point relative to the domain's origin
+		* @return the difference; only origin-sized terms are rounded, whatever originRadius is
+		*/
+		static float bandRadialOffset(const Domain& domain, const Vector3D& r);
+
+		/**
+		* @brief Tells whether a point lies in a band domain: inner <= radius < outer, low < height < high
+		* @param domain : a band domain
+		* @param r : the point relative to the domain's origin
+		* @return true inside the band
+		*/
+		static bool isInBand(const Domain& domain, const Vector3D& r);
 
 		/**
 		* @brief Computes the displacement to add to a particle at the given position
