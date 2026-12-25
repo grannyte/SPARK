@@ -48,19 +48,49 @@ namespace SPK
 		return offset.getSqrNorm() < 0.0001f && nbDomains == 0;
 	}
 
+	float DisplacementField::bandRadialOffset(const Domain& d, const Vector3D& r)
+	{
+		const float y = dotProduct(r, d.axis);
+		const float x = dotProduct(r, d.radial);
+		const Vector3D w = r - d.axis * y - d.radial * x;
+		const float w2 = w.getSqrNorm();
+		const float s = d.originRadius + x;
+		// sqrt(s*s + w2) - originRadius, without the difference of two axis-sized terms when s > 0
+		return s > 0.0f ? x + w2 / (s + std::sqrt(s * s + w2)) : std::sqrt(s * s + w2) - d.originRadius;
+	}
+
+	bool DisplacementField::isInBand(const Domain& d, const Vector3D& r)
+	{
+		const float y = dotProduct(r, d.axis);
+		if (!(y > d.lowHeight && y < d.highHeight)) return false;
+		const float radial = bandRadialOffset(d, r);
+		return radial >= d.innerOffset && radial < d.outerOffset;
+	}
+
 	Vector3D DisplacementField::evaluate(const Vector3D& particlePos) const
 	{
 		const Vector3D absPos = particlePos + previousOffset;
-		Vector3D carrierDisplacement;
+		const Domain* chosen = NULL;
 		float bestRadiusSq = -1.0f;
 		for (size_t i = 0; i < nbDomains && i < MAX_DOMAINS; ++i)
 		{
 			const Domain& d = domains[i];
 			const Vector3D r = absPos - d.origin;
+			if (d.shape == SHAPE_BAND)
+			{
+				if (!isInBand(d, r)) continue;
+				chosen = &d;
+				break;
+			}
 			if (r.getSqrNorm() > d.radiusSq) continue;
 			if (bestRadiusSq >= 0.0f && d.radiusSq >= bestRadiusSq) continue;
 			bestRadiusSq = d.radiusSq;
-			const float* m = d.rigid;
+			chosen = &d;
+		}
+		Vector3D carrierDisplacement;
+		if (chosen)
+		{
+			const float* m = chosen->rigid;
 			carrierDisplacement.set(
 				m[0] * absPos.x + m[1] * absPos.y + m[2] * absPos.z + m[3] - absPos.x,
 				m[4] * absPos.x + m[5] * absPos.y + m[6] * absPos.z + m[7] - absPos.y,

@@ -413,8 +413,11 @@ namespace SPK
 		void markCpuWrite();
 		bool consumeCpuWriteFlag();
 
-		/** @brief Bumped by every structural mutator (emitters, modifiers, interpolators, renderer, actions, capacity) */
+		/** @brief Bumped by every structural mutator (modifiers, interpolators, renderer, actions, capacity); emitters have their own revision */
 		unsigned int getStructureRevision() const;
+
+		/** @brief Bumped by addEmitter, removeEmitter and removeAllEmitters; a GPU backend only has to re-check eligibility on it */
+		unsigned int getEmitterRevision() const;
 
 		unsigned int getFramesSinceResidencySwitch() const;
 		void tickResidencyFrame();
@@ -668,6 +671,7 @@ namespace SPK
 		bool gpuShadowReadback;
 		bool gpuDirtyFromCpu;
 		unsigned int structureRevision;
+		unsigned int emitterRevision;
 		unsigned int framesSinceResidencySwitch;
 		std::vector<const Emitter*> planEmitters;
 		std::vector<size_t> planNbBorn;
@@ -786,7 +790,7 @@ namespace SPK
 	inline void Group::removeAllEmitters()
 	{
 		emitters.clear();
-		++structureRevision;
+		++emitterRevision;
 	}
 
 	inline IGroupGpuBackend* Group::getGpuBackend() const
@@ -835,6 +839,11 @@ namespace SPK
 	inline unsigned int Group::getStructureRevision() const
 	{
 		return structureRevision;
+	}
+
+	inline unsigned int Group::getEmitterRevision() const
+	{
+		return emitterRevision;
 	}
 
 	inline unsigned int Group::getFramesSinceResidencySwitch() const

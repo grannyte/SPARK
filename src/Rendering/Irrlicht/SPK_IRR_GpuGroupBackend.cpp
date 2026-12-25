@@ -20,6 +20,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 #include <SPARK.h>
+#include <algorithm>
 #include <cstring>
 #include <sstream>
 #include "Rendering/Irrlicht/SPK_IRR_GpuGroupBackend.h"
@@ -527,6 +528,7 @@ namespace IRR
 		capacity(0),
 		tick(0),
 		lastStructureRevision(0),
+		lastEmitterRevision(0),
 		groupSeed(0),
 		hasInterpData(false),
 		hasModData(false),
@@ -1050,6 +1052,7 @@ namespace IRR
 		attached = &group;
 		tick = 0;
 		lastStructureRevision = group.getStructureRevision();
+		lastEmitterRevision = group.getEmitterRevision();
 		pendingBirths.clear();
 		if (!uploadFromGroup(group)) { attached = NULL; releaseBuffers(); return false; }
 		return true;
@@ -1363,13 +1366,25 @@ namespace IRR
 				return false;
 			}
 			lastStructureRevision = group.getStructureRevision();
+			lastEmitterRevision = group.getEmitterRevision();
 			blockingDownload(group);
 			group.consumeCpuWriteFlag();
 			if (!allocateBuffers(group) || !uploadFromGroup(group)) return false;
 		}
-		else if (group.consumeCpuWriteFlag())
+		else
 		{
-			if (!uploadFromGroup(group)) return false;
+			// The emitter table is recompiled every tick and no buffer is sized from it: only eligibility can change.
+			if (group.getEmitterRevision() != lastEmitterRevision)
+			{
+				GpuEligibility::Result r = GpuEligibility::check(group, driver);
+				if (!r.ok)
+				{
+					SPK_LOG_WARNING("IRRGpuGroupBackend - group no longer GPU eligible: " << r.reason);
+					return false;
+				}
+				lastEmitterRevision = group.getEmitterRevision();
+			}
+			if (group.consumeCpuWriteFlag() && !uploadFromGroup(group)) return false;
 		}
 
 		// Last tick's cross-group requests, delivered before this tick's own descriptors overwrite
@@ -1629,6 +1644,10 @@ namespace IRR
 			GpuDomain& d = domains[i];
 			d.originRadiusSq[0] = s.origin.x; d.originRadiusSq[1] = s.origin.y; d.originRadiusSq[2] = s.origin.z; d.originRadiusSq[3] = s.radiusSq;
 			for (int c = 0; c < 4; ++c) { d.row0[c] = s.rigid[c]; d.row1[c] = s.rigid[4 + c]; d.row2[c] = s.rigid[8 + c]; }
+			d.axisShape[0] = s.axis.x; d.axisShape[1] = s.axis.y; d.axisShape[2] = s.axis.z; d.axisShape[3] = (float)s.shape;
+			d.radialRadius[0] = s.radial.x; d.radialRadius[1] = s.radial.y; d.radialRadius[2] = s.radial.z; d.radialRadius[3] = s.originRadius;
+			d.bandEdges[0] = s.innerOffset; d.bandEdges[1] = s.outerOffset; d.bandEdges[2] = s.lowHeight; d.bandEdges[3] = s.highHeight;
+			d.pad[0] = d.pad[1] = d.pad[2] = d.pad[3] = 0.0f;
 		}
 		setBufferData(domainBuffer, domains);
 		constants.capacity = capacity;
@@ -1722,8 +1741,12 @@ namespace IRR
 			GpuEligibility::Result r = GpuEligibility::check(*g, driver);
 			if (!r.ok)
 			{
-				if (g->getGpuResidencyMode() == GPU_RESIDENCY_FORCE_GPU)
-					SPK_LOG_WARNING("GpuResidencyDriver - group forced to GPU but not eligible: " << r.reason);
+				if (g->getGpuResidencyMode() == GPU_RESIDENCY_FORCE_GPU
+					&& std::find(warnedIneligible.begin(), warnedIneligible.end(), g) == warnedIneligible.end())
+				{
+					warnedIneligible.push_back(g);
+					SPK_LOG_WARNING("GpuResidencyDriver - group forced to GPU but not eligible: " << r.reason << " (logged once per group)");
+				}
 				continue;
 			}
 			IRRGpuGroupBackend*& backend = backends[g];
@@ -1740,6 +1763,12 @@ namespace IRR
 			if (alive) { ++it; continue; }
 			delete it->second;
 			it = backends.erase(it);
+		}
+		for (size_t i = 0; i < warnedIneligible.size();)
+		{
+			if (std::find(seen.begin(), seen.end(), warnedIneligible[i]) != seen.end()) { ++i; continue; }
+			warnedIneligible[i] = warnedIneligible.back();
+			warnedIneligible.pop_back();
 		}
 	}
 }}

@@ -163,6 +163,7 @@ namespace IRR
 		unsigned int capacity;
 		unsigned int tick;
 		unsigned int lastStructureRevision;
+		unsigned int lastEmitterRevision;
 		unsigned int groupSeed;
 		bool hasInterpData;
 		bool hasModData;
@@ -268,6 +269,7 @@ namespace IRR
 		IRRGpuGroupBackend::RenderLock renderLock;
 		std::map<const Group*, IRRGpuGroupBackend*> backends;
 		std::vector<const Group*> seen;
+		std::vector<const Group*> warnedIneligible; // forced-GPU groups already warned about
 
 		bool wantsGpu(Group& group, bool resident) const;
 	};
