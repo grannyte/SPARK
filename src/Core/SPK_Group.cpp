@@ -229,38 +229,6 @@ namespace SPK
 			//std::cout << "nbBorn : " << nbBorn << " still : " << still << std::endl;
 
 
-#if 0
-			if (false && getNbParticles() > 50000)
-			{
-
-				// Create C++ AMP objects.
-				memcpy(particleData.oldPositions,particleData.positions,sizeof(Vector3D)*getNbParticles());
-				concurrency::array_view<float, 1> age(getNbParticles(), particleData.ages);
-				concurrency::array_view<SPK::Vector3D, 1> positions(getNbParticles(), particleData.positions);
-				concurrency::array_view<SPK::Vector3D, 1> velocities(getNbParticles(), particleData.velocities);
-				concurrency::array_view<float, 1> energies(getNbParticles(), particleData.energies);
-				concurrency::array_view<float, 1> lifeTimes(getNbParticles(), particleData.lifeTimes);
-				double ddeltatime = deltaTime;
-				bool imo = immortal;
-				float fdeltatime = deltaTime;
-				parallel_for_each(
-					// Define the compute domain, which is the set of threads that are created.
-					age.extent,
-					// Define the code to run on each thread on the accelerator.
-					[=](concurrency::index<1> idx) restrict(amp)
-				{
-					// Updates the age of the particles function of the delta time
-					age[idx] += fdeltatime;
-					positions[idx].x += velocities[idx].x * ddeltatime;
-					positions[idx].y += velocities[idx].y * ddeltatime;
-					positions[idx].z += velocities[idx].z * ddeltatime;
-					// Computes the energy of the particles (if they are not immortal)
-					if (!imo)
-						energies[idx] = 1.0f - age[idx] / lifeTimes[idx];
-				});
-			}
-			else 
-#endif
 			if (getNbParticles() > 5000)
 			{
 				memcpy(particleData.oldPositions, particleData.positions, sizeof(Vector3D)*getNbParticles());
