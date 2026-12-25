@@ -22,6 +22,8 @@
 #ifndef H_SPK_ENUM
 #define H_SPK_ENUM
 
+#include <sstream>
+
 #include "Core/SPK_Logger.h"
 
 // macros for enum declarations

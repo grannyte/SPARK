@@ -494,7 +494,10 @@ namespace SPK
 				const size_t oldNbParticles = particleData.nbParticles;
 				if (deathAction && deathAction->isActive())
 					for (size_t i = capacity; i < oldNbParticles; ++i)
-						deathAction->apply(getParticle(i));
+					{
+						Particle particle = getParticle(i);
+						deathAction->apply(particle);
+					}
 				particleData.nbParticles = capacity;
 			}
 
