@@ -130,8 +130,8 @@ namespace SPK
 
 		virtual void innerUpdateTransform();
 
-		// Protected, as before the reflection rewrite: GalacticHalo subclasses Ring and
-		// overrides generatePosition using these.
+		// Protected, as before the reflection rewrite: subclasses of Ring
+		// override generatePosition using these.
 		Vector3D normal;	// normal
 		Vector3D tNormal;	// transformed normal
 
