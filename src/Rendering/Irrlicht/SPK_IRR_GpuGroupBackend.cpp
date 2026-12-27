@@ -666,6 +666,8 @@ namespace IRR
 		k.rendererCount = driver->getMaterialRendererCount();
 		if (!k.ok())
 			SPK_LOG_ERROR("IRRGpuGroupBackend - SparkParticles.hlsl failed to compile, GPU simulation disabled for this driver");
+		if (k.ok() && g_fastKernelsEnabled)
+			ensureFastKernels(driver); // now, not at the first dispatch
 		return k.ok();
 	}
 
