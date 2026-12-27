@@ -109,7 +109,7 @@
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
     <Link>
-      <AdditionalOptions> /machinD:x64 /debug %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalOptions> /machine:x64 /debug %(AdditionalOptions)</AdditionalOptions>
       <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;-lglew_d.lib;-lSPARK_debug.lib;-lopengl32.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/glew;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/glew/$(Configuration);;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>true</GenerateDebugInformation>
@@ -150,7 +150,7 @@
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
     <Link>
-      <AdditionalOptions> /machinD:x64 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalOptions> /machine:x64 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;-lglew.lib;-lSPARK.lib;-lopengl32.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/glew;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/glew/$(Configuration);;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>false</GenerateDebugInformation>
@@ -194,7 +194,7 @@
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
     <Link>
-      <AdditionalOptions> /machinD:x64 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalOptions> /machine:x64 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;-lglew.lib;-lSPARK.lib;-lopengl32.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/glew;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/glew/$(Configuration);;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>false</GenerateDebugInformation>
@@ -238,7 +238,7 @@
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
     <Link>
-      <AdditionalOptions> /machinD:x64 /debug %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalOptions> /machine:x64 /debug %(AdditionalOptions)</AdditionalOptions>
       <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;-lglew.lib;-lSPARK.lib;-lopengl32.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/glew;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/external/glew/$(Configuration);;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic;D:/Users/David/Documents/Visual Studio 2010/Projects/sparkengine/spark2/lib/(Windows@Visual Studio 10 Win64)/dynamic/$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>true</GenerateDebugInformation>
