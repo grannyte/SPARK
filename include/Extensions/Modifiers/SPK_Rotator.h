@@ -56,6 +56,7 @@ namespace SPK
 		Rotator(const Rotator& rotator);
 
 		virtual void modify(Group& group,DataSet* dataSet,float deltaTime) const;
+		virtual bool applyFromBirth(Group& group,DataSet* dataSet) const;
 	};
 
 	inline Rotator::Rotator() :

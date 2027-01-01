@@ -78,11 +78,21 @@ namespace IRR
 		}
 	};
 
+	/**
+	* @brief Gets a vertex layout of QuadVertice plus a per-instance record, built once per driver
+	* @param driver : the driver
+	* @param name : the name of the layout
+	* @param addRecord : adds the attributes of the record, all in vertex buffer 1
+	* @return the layout
+	*/
+	SPK_IRR_PREFIX irr::video::IVertexDescriptor* recordDescriptor(irr::video::IVideoDriver* driver,const char* name,void (*addRecord)(irr::video::IVertexDescriptor&));
+
 	class SPK_IRR_PREFIX IRRBuffer : public RenderBuffer
 	{
 	public :
 
-		IRRBuffer(irr::IrrlichtDevice* device,size_t nbParticles,size_t nbVerticesPerParticle,size_t nbIndicesPerParticle);
+		/** @brief Constructor; descriptor NULL is the layout of QuadVertice plus PartiCleVertice */
+		IRRBuffer(irr::IrrlichtDevice* device,size_t nbParticles,size_t nbVerticesPerParticle,size_t nbIndicesPerParticle,irr::video::IVertexDescriptor* descriptor = NULL);
 		~IRRBuffer();
 
 		irr::video::E_INDEX_TYPE getIndiceType() const;

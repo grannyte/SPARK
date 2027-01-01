@@ -29,6 +29,8 @@
 #include "Rendering/Irrlicht/SPK_IRR_DEF.h"
 #include "Rendering/Irrlicht/SPK_IRR_GpuDescriptors.h"
 #include "Rendering/Irrlicht/SPK_IRR_GpuDescriptorCompiler.h"
+#include "Rendering/Irrlicht/SPK_IRR_GpuDraw.h"
+#include "Rendering/Irrlicht/SPK_IRR_GpuField.h"
 #include "Rendering/Irrlicht/SPK_IRR_Buffer.h"
 #include "ComputeBuffer.h"
 
@@ -36,6 +38,8 @@ namespace SPK
 {
 namespace IRR
 {
+	class TrailData;
+
 	/** @brief Decides whether a Group can be simulated by IRRGpuGroupBackend */
 	struct SPK_IRR_PREFIX GpuEligibility
 	{
@@ -73,16 +77,30 @@ namespace IRR
 		virtual void onGroupDestroyed(Group& group);
 		virtual bool update(Group& group, float deltaTime, const GroupBirthPlan& births, bool& alive);
 		virtual void render(Group& group);
+		virtual bool fillsFields() const { return true; }
 		virtual void computeAABB(const Group& group, Vector3D& AABBMin, Vector3D& AABBMax);
 		virtual void applyDisplacementField(Group& group, const DisplacementField& field);
 		virtual void displacePendingBirths(Group& group, const DisplacementField& field);
 		virtual void pushManualBirths(Group& group);
 		virtual void syncFromGpu(Group& group);
 
+		/**
+		* @brief Describes csLattice, for a field that only lists its own layers and so needs no kernel of its own
+		* @param field : the field, which must outlive the description
+		* @param desc : filled in
+		*/
+		static void describeLattice(const LatticeField& field, GpuFieldDesc& desc);
+
+		/** @brief Why the last step sent the group back to the CPU, already logged; empty after an attachment */
+		const std::string& getRefusal() const { return refusal; }
+
 		/** @brief Compiles the kernels once per driver; false when the driver cannot run them */
 		static bool ensureKernels(irr::video::IVideoDriver* driver);
 
-		/** @brief Blocking read of the instance stream drawn last tick (sorted one when sorting is on); for tests */
+		/** @brief Blocking read of the records drawn last tick (sorted when sorting is on), GpuRecordDesc::stride bytes each; for tests */
+		bool debugReadRecords(std::vector<unsigned char>& out) const;
+
+		/** @brief debugReadRecords for a renderer whose records are PartiCleVertice; false for any other */
 		bool debugReadInstances(std::vector<PartiCleVertice>& out) const;
 
 		/** @brief Blocking read of the collider grid after the last tick: cell starts and scatter cursors (start + count); for tests */
@@ -120,7 +138,12 @@ namespace IRR
 			unsigned int nbEmissions, requestCapacity;
 			unsigned int nbPreModifiers;
 			float elasticity, cellSize;
+			unsigned int nbTrailEmitters;
+			float trailClock, maxPieceLength;
 		};
+
+		/** @brief The constants of the dispatch being issued on this thread, NULL outside one; for the callback of a GpuRecordDesc::compactKernel */
+		static const TickConstants* getCurrentTick();
 
 		enum FlagBits
 		{
@@ -131,14 +154,6 @@ namespace IRR
 			FLAG_ATLAS = 16,
 			FLAG_HAS_MODDATA = 32,
 			FLAG_SORTING = 64,
-		};
-
-		/** @brief Which compaction kernel and draw topology the group's renderer maps to */
-		enum RendererKind
-		{
-			RENDERER_QUAD = 0,
-			RENDERER_POINT = 1,
-			RENDERER_LINE = 2,
 		};
 
 	private :
@@ -157,13 +172,13 @@ namespace IRR
 		RenderLock renderLock;
 		Group* attached;
 		bool discarding; // set by the destructor : detach without the blocking download
-		unsigned int rendererKind;
-		unsigned int instancesPerParticle;
-		unsigned int indicesPerInstance;
+		GpuRecordDesc records;
+		GpuFieldDesc fieldDesc;		/**< @brief makes the particles of a group with a field */
 		unsigned int capacity;
 		unsigned int tick;
 		unsigned int lastStructureRevision;
 		unsigned int lastEmitterRevision;
+		std::string refusal;
 		unsigned int groupSeed;
 		bool hasInterpData;
 		bool hasModData;
@@ -175,11 +190,12 @@ namespace IRR
 		irr::scene::ComputeBuffer<GpuModifierData>* modData;
 		irr::scene::ComputeBuffer<unsigned int>* deadStack;
 		irr::scene::ComputeBuffer<unsigned int>* counters;
-		irr::scene::ComputeBuffer<PartiCleVertice>* instances;
+		irr::scene::ComputeBuffer<unsigned int>* instances;	/**< @brief records.stride bytes per record */
 		irr::scene::ComputeBuffer<unsigned int>* indirectArgs;
 		irr::scene::ComputeBuffer<GpuSortKey>* sortKeys;
-		irr::scene::ComputeBuffer<PartiCleVertice>* instancesSorted;
+		irr::scene::ComputeBuffer<unsigned int>* instancesSorted;
 		irr::scene::ComputeBuffer<GpuDomain>* domainBuffer;
+		irr::scene::ComputeBuffer<GpuForceDomain>* forceDomainBuffer;	/**< @brief only for a group with a DomainForce */
 		unsigned int sortSize;
 		irr::scene::ComputeBuffer<GpuEmitterDesc>* emitterBuffer;
 		irr::scene::ComputeBuffer<GpuZoneDesc>* zoneBuffer;
@@ -196,6 +212,12 @@ namespace IRR
 		irr::scene::ComputeBuffer<unsigned int>* cellStarts;
 		irr::scene::ComputeBuffer<unsigned int>* cellList;
 		irr::scene::ComputeBuffer<unsigned int>* gridBlockSums;
+		// Trails, allocated only for a group drawn by an IRRTrailRenderer.
+		irr::scene::ComputeBuffer<GpuTrailLink>* trailLinks;
+		irr::scene::ComputeBuffer<unsigned int>* trailNext;
+		irr::scene::ComputeBuffer<unsigned int>* trailHeads;
+		irr::scene::ComputeBuffer<GpuTrailRow>* trailRowBuffer;
+		irr::scene::ComputeBuffer<unsigned int>* trailEmitterBuffer;
 		unsigned int emissionCapacity;
 		bool emissionReadbackPending;
 		bool emissionShadowReady;	/**< @brief emissionShadow holds read-back requests not yet delivered */
@@ -222,15 +244,22 @@ namespace IRR
 		bool uploadFromGroup(Group& group);
 		bool shadowActive(const Group& group) const;
 		void releaseHostCopies();
-		void unpackToGroup(Group& group, const GpuParticle* p, size_t np, const GpuInterpSlots* s, size_t ns, const GpuModifierData* m, size_t nm);
+		void unpackToGroup(Group& group, const GpuParticle* p, size_t np, const GpuInterpSlots* s, size_t ns, const GpuModifierData* m, size_t nm, std::vector<unsigned int>* moved = NULL);
 		void packInterpSlot(Group& group, size_t particle, GpuInterpSlots& slots) const;
 		void unpackInterpSlot(Group& group, size_t particle, const GpuInterpSlots& slots) const;
 		void packModData(Group& group, size_t particle, GpuModifierData& data) const;
 		void unpackModData(Group& group, size_t particle, const GpuModifierData& data) const;
 		bool compileDescriptors(Group& group, const GroupBirthPlan& births, unsigned int& nbManual);
 		void fillConstants(Group& group, float deltaTime, const GroupBirthPlan& births, unsigned int nbManual);
+		/** @brief The trails of a group drawn by an IRRTrailRenderer, else NULL */
+		TrailData* trailsOf(Group& group) const;
+		void uploadTrails(Group& group);
+		void compileTrailBirths(Group& group, std::vector<Vector3D>& lastPoints);
+		void bindTrails();
 		void bindCommon(irr::video::IVideoDriver* driver);
 		void bindCollide();
+		/** @brief Makes the particles of the group's field; false when its frame cannot be made here */
+		bool dispatchField();
 		void dispatchCollide(irr::s32 clearKernel, irr::s32 countKernel, irr::s32 prefixBlockKernel,
 			irr::s32 prefixFinalKernel, irr::s32 scatterKernel, irr::s32 collideKernel, bool multiGroupScan = false);
 		void dispatchEmissions(irr::s32 resetKernel, irr::s32 emitKernel);
@@ -239,6 +268,7 @@ namespace IRR
 		void collectEmissions();
 		bool blockingDownload(Group& group);
 		template<typename T> static void setBufferData(irr::scene::ComputeBuffer<T>* buffer, const std::vector<T>& data);
+		template<typename T> static void setBufferData(irr::scene::ComputeBuffer<T>* buffer, const T* data, size_t nb);
 		bool datasetModifierSlot(Group& group, const Modifier* modifier, unsigned int& slot) const;
 	};
 

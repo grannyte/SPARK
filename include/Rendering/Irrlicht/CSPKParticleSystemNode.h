@@ -157,6 +157,16 @@ namespace scene
 		**/
         virtual void OnAnimate(u32 timeMs);
 
+		/**
+		* @brief Culls and updates the system by an exact time, what OnAnimate does with whole milliseconds
+		* @param seconds : the time to step
+		*/
+		void step(float seconds);
+
+		/** @brief Whether the owner calls step(float) itself; OnAnimate then leaves the system alone */
+		void setSteppedByOwner(bool owner) { steppedByOwner = owner; }
+		bool isSteppedByOwner() const { return steppedByOwner; }
+
 		/** @brief Updates the absolute transformation of this Irrlicht Node */
 		virtual void updateAbsolutePosition();
 
@@ -213,6 +223,7 @@ namespace scene
 		float maxUpdateDistanceSq = -1.0f;
 		bool culled = false;
 		bool gpuSimulationAllowed = true;
+		bool steppedByOwner = false;
 
         mutable core::aabbox3d<f32> BBox;
 		mutable u32 lastUpdatedTime;

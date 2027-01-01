@@ -48,6 +48,7 @@
 
 // Modifiers
 #include "Extensions/Modifiers/SPK_BasicModifiers.h"
+#include "Extensions/Modifiers/SPK_DomainForce.h"
 #include "Extensions/Modifiers/SPK_Obstacle.h"
 #include "Extensions/Modifiers/SPK_Rotator.h"
 #include "Extensions/Modifiers/SPK_Collider.h"
@@ -57,6 +58,9 @@
 #include "Extensions/Modifiers/SPK_PointMass.h"
 #include "Extensions/Modifiers/SPK_RandomForce.h"
 #include "Extensions/Modifiers/SPK_LinearForce.h"
+
+// Fields
+#include "Extensions/Fields/SPK_LatticeField.h"
 
 // Actions
 #include "Extensions/Actions/SPK_ActionSet.h"

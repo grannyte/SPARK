@@ -27,12 +27,20 @@
 #include "Rendering/Irrlicht/SPK_IRR_DEF.h"
 
 // Binary contract shared with SparkParticlesCommon.hlsli: keep both sides byte-identical.
-// modData[particle].a/.b = dataSlot 0/1 (RandomForce); graph key y-bits are asuint(float) or ARGB by slot.
+// modData[particle].a/.b = dataSlot 0/1 (RandomForce's force and time, DomainForce's tag in x); graph key y-bits are asuint(float) or ARGB by slot.
 
 namespace SPK
 {
 	namespace IRR
 	{
+		/** @brief Mirrors pcgHash in SparkParticlesShared.hlsli */
+		inline unsigned int pcgHash(unsigned int s)
+		{
+			s = s * 747796405u + 2891336453u;
+			unsigned int w = ((s >> ((s >> 28u) + 4u)) ^ s) * 277803737u;
+			return (w >> 22u) ^ w;
+		}
+
 		/** @brief Emitter type codes written into GpuEmitterDesc.forceTypeZone.z */
 		enum GpuEmitterType
 		{
@@ -68,6 +76,7 @@ namespace SPK
 			GPU_MODIFIER_RANDOM_FORCE = 8,
 			GPU_MODIFIER_COLLIDER = 9,
 			GPU_MODIFIER_EMITTER_ATTACHER = 10,
+			GPU_MODIFIER_DOMAIN_FORCE = 11,
 		};
 
 		/** @brief Emission kind codes written into GpuEmissionDesc.kindFlowNb.x */
@@ -237,6 +246,21 @@ namespace SPK
 		};
 		static_assert(sizeof(GpuDomain) == 128, "GpuDomain layout mismatch");
 
+		/** @brief Mirrors HLSL GpuForceDomain (t11, SparkDomainForce.hlsli), 144 bytes: one DomainForceTable::Domain */
+		struct GpuForceDomain
+		{
+			float originRadiusSq[4];
+			float axisShape[4];
+			float radialRadius[4];
+			float bandEdges[4];
+			float pullAir[4];		// strength, coreRadius, airDensity, airRadius
+			float air[4];			// polarRadius, scaleHeight, airTop, densityCap
+			float motionTag[4];
+			float spin[4];
+			float turn[4];
+		};
+		static_assert(sizeof(GpuForceDomain) == 144, "GpuForceDomain layout mismatch");
+
 		/** @brief Mirrors HLSL sortKeys entry (u7, SparkSort.hlsl): x asuint(sqrDist), y instance index */
 		struct GpuSortKey
 		{
@@ -244,6 +268,52 @@ namespace SPK
 			unsigned int index;
 		};
 		static_assert(sizeof(GpuSortKey) == 8, "GpuSortKey layout mismatch");
+
+		/** @brief Mirrors HLSL GpuTrailLink (SparkTrailShared.hlsli), 32 bytes: a particle's place in its trail */
+		struct GpuTrailLink
+		{
+			unsigned int prev;	/**< @brief slot + 1 of the particle born before it, 0 for the first */
+			unsigned int uid;	/**< @brief 0 = in no trail */
+			unsigned int row;
+			float size;
+			float strength;
+			float born;
+			float pad[2];
+		};
+		static_assert(sizeof(GpuTrailLink) == 32, "GpuTrailLink layout mismatch");
+
+		/** @brief Mirrors HLSL GpuTrailRow (SparkTrailShared.hlsli), 32 bytes: one emitting emitter */
+		struct GpuTrailRow
+		{
+			float position[3];
+			float size;
+			unsigned int uid;	/**< @brief 0 = unused row */
+			float strength;
+			float life;
+			float pad;
+		};
+		static_assert(sizeof(GpuTrailRow) == 32, "GpuTrailRow layout mismatch");
+
+		/** @brief GpuTrailRecord.widthsFlagsSeed[2] bits */
+		enum GpuTrailFlag
+		{
+			GPU_TRAIL_STARTS = 1,	/**< @brief nothing was born before the older end */
+			GPU_TRAIL_ENDS = 2,		/**< @brief nothing follows the newer end */
+			GPU_TRAIL_HELD = 4,		/**< @brief the newer end is the emitter itself */
+		};
+
+		/** @brief One piece of a trail, 96 bytes per instance: all a shader drawing an IRRTrailRenderer group reads */
+		struct GpuTrailRecord
+		{
+			float older[4];				/**< @brief position, share of its life 0..1 */
+			float newer[4];
+			float olderTangent[4];		/**< @brief the curve's derivative there over the whole piece, strength */
+			float newerTangent[4];
+			float widthsFlagsSeed[4];	/**< @brief half width at each end, GpuTrailFlag bits, a number 0..1 per trail */
+			float born[2];				/**< @brief when each end was born, s on a clock that wraps at 4096 */
+			unsigned int colors[2];		/**< @brief ARGB at each end */
+		};
+		static_assert(sizeof(GpuTrailRecord) == 96, "GpuTrailRecord layout mismatch");
 
 		/** @brief sourceTag value meaning literal posMass/velTag, no emitter/zone lookup */
 		static const unsigned int GPU_BIRTH_SOURCE_LITERAL = 0xFFFFFFFFu;

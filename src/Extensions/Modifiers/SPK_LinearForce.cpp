@@ -130,20 +130,36 @@ namespace SPK
 		return discreteFactor;
 	}
 
-	void LinearForce::modify(Group& group,DataSet* dataSet,float deltaTime) const
+	bool LinearForce::isFactorByParticle(const Group& group) const
 	{
-		// Optimization to compute the factor only if needed
-		bool factorByParticle = true;
 		if ((factor == FACTOR_CONSTANT || !group.isEnabled(param)) && !group.isEnabled(PARAM_MASS)) // no factor, no mass
-			factorByParticle = false;
-		if (param == PARAM_MASS && factor == FACTOR_LINEAR) // gravity type force
-			factorByParticle = false;
+			return false;
+		return !(param == PARAM_MASS && factor == FACTOR_LINEAR); // gravity type force
+	}
 
+	float LinearForce::getGroupCoef(const Group& group) const
+	{
 		// if the param is scale, it is assumed that it is the size that matters, therefore the coef is multiplied by the physical radius
 		float realCoef = coef;
 		if (param == PARAM_SCALE)
 			for (int i = 0; i < factor; ++i)
 				realCoef *= group.getPhysicalRadius();
+		return realCoef;
+	}
+
+	bool LinearForce::applyFromBirth(Group& group,DataSet* dataSet) const
+	{
+		// Only a force that is the same everywhere, for all and at any time has one answer for the whole way.
+		if (relative || getZoneTest() != ZONE_TEST_ALWAYS || isFactorByParticle(group))
+			return false;
+		return group.accelerateFromBirth(tValue * getGroupCoef(group));
+	}
+
+	void LinearForce::modify(Group& group,DataSet* dataSet,float deltaTime) const
+	{
+		// Optimization to compute the factor only if needed
+		const bool factorByParticle = isFactorByParticle(group);
+		const float realCoef = getGroupCoef(group);
 
 		if (!relative)
 		{

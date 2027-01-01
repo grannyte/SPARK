@@ -420,11 +420,12 @@ namespace SPK
 	template<>
 	inline Color SPKContext::generateRandom(const Color& c0,const Color& c1)
 	{
-		return Color(
-			generateRandom(c0.getR(),c1.getR()),
-			generateRandom(c0.getG(),c1.getG()),
-			generateRandom(c0.getB(),c1.getB()),
-			generateRandom(c0.getA(),c1.getA()));
+		// One by one : the order of a call's arguments is the compiler's choice
+		const unsigned char r = generateRandom(c0.getR(),c1.getR());
+		const unsigned char g = generateRandom(c0.getG(),c1.getG());
+		const unsigned char b = generateRandom(c0.getB(),c1.getB());
+		const unsigned char a = generateRandom(c0.getA(),c1.getA());
+		return Color(r,g,b,a);
 	}
 }
 

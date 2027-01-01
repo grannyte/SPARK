@@ -24,6 +24,7 @@
 
 #include <cstdlib>
 #include <climits>
+#include <cstdint>
 
 // for windows platform only
 #if defined(WIN32) || defined(_WIN32)
@@ -217,6 +218,13 @@ namespace SPK
 		const Ref<Zone>& getDefaultZone();
 
 		/**
+		* @brief Gets a random number from 0 to below 1, from the thread's own numbers or from the RandomScope it is in
+		*
+		* Each thread has its own, started differently and written by no one else, so groups can draw in parallel.
+		*/
+		static double drawRandom();
+
+		/**
 		* @brief Gets a random value within the interval [min,max[
 		* @param min : the minimum bound of the interval (inclusive)
 		* @param max : the maximum bound of the interval (exclusive)
@@ -228,7 +236,6 @@ namespace SPK
 	private :
 
 		Ref<Zone> defaultZone;
-		unsigned int randomSeed;
 
 		SPKContext();
 		~SPKContext();
@@ -240,21 +247,55 @@ namespace SPK
 	template<typename T>
 	inline T SPKContext::generateRandom(const T& min,const T& max)
 	{
-		// optimized standard minimal
-		long tmp0 = 16807L * (randomSeed & 0xFFFFL);
-		long tmp1 = 16807L * (randomSeed >> 16);
-		long tmp2 = (tmp0 >> 16) + tmp1;
-		tmp0 = ((tmp0 & 0xFFFF)|((tmp2 & 0x7FFF) << 16)) + (tmp2 >> 15);
-
-		// correction of the error
-		if ((tmp0 & 0x80000000L) != 0)
-			tmp0 = (tmp0 + 1) & 0x7FFFFFFFL;
-
-		randomSeed = tmp0;
-
 		// find a random number in the interval
-		return static_cast<T>(min + ((randomSeed - 1) / 2147483646.0) * (max - min));
+		return static_cast<T>(min + drawRandom() * (max - min));
 	}
+
+	/**
+	* @brief While it lives, SPK_RANDOM on its thread draws from a particle's key : the same particle gets the same numbers each time
+	*
+	* A draw is named by the key, the module that draws and its place among that module's draws, so modules do not move each other's numbers and
+	* a shader can take the same ones (latticeDraw in SPK_LatticeLaw.hlsli).<br>
+	* Scopes nest, and the one before is back at the end. Do not wait for parallel work inside : the thread may run another task meanwhile.
+	*/
+	class SPK_PREFIX RandomScope
+	{
+	public :
+
+		/** @brief Who draws. A parameter has its number whether or not others are enabled */
+		enum Module
+		{
+			MODULE_FIELD = 0,
+			MODULE_LIFE_TIME = 1,
+			MODULE_COLOR = 2,
+			MODULE_PARAM = 3,			/**< @brief plus the Param */
+			MODULE_USER = 16,			/**< @brief from here on free for custom modules */
+		};
+
+		static const unsigned int DRAWS_PER_MODULE = 1 << 16;
+
+		/**
+		* @brief Starts drawing for a particle, as MODULE_FIELD
+		* @param key : the particle's key
+		*/
+		explicit RandomScope(std::uint64_t key);
+		~RandomScope();
+
+		/**
+		* @brief Starts the draws of another module
+		* @param module : the module, below 65536
+		*/
+		void setModule(unsigned int module);
+
+	private :
+
+		bool keyed;
+		unsigned int key;
+		unsigned int draw;
+
+		RandomScope(const RandomScope&); // Not used
+		RandomScope& operator=(const RandomScope&); // Not used
+	};
 }
 
 #endif

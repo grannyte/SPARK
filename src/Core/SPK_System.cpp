@@ -185,6 +185,8 @@ namespace SPK
 		else
 			alive = innerUpdate(deltaTime);
 
+		fillFields();
+
 #ifdef SPKUSEPARALLEL
 		if (groups.size()<5)
 		{
@@ -277,6 +279,24 @@ namespace SPK
 		return SPK_NULL_REF;
 	}
 
+	template<typename F>
+	void System::forEachGroup(const F& update)
+	{
+#ifdef SPKUSEPARALLEL
+		// A spawn action pushes into another group's creation buffer while that group updates on another worker.
+		bool serial = groups.size() < 3;
+		for (size_t i = 0; !serial && i < groups.size(); ++i)
+			serial = groups[i]->hasCrossGroupAction();
+		if (!serial)
+		{
+			concurrency::parallel_for(0, (int)groups.size(), [&](int i) { update(*groups[i]); });
+			return;
+		}
+#endif
+		for (size_t i = 0; i < groups.size(); ++i)
+			update(*groups[i]);
+	}
+
 	bool System::innerUpdate(float deltaTime)
 	{
 		// Transform
@@ -293,24 +313,17 @@ namespace SPK
 		// system for one frame (a 6-group explosion going invisible mid-burst).
 		std::atomic<bool> alive(false);
 
-#ifdef SPKUSEPARALLEL
-		// A spawn action pushes into another group's creation buffer while that group updates on another worker.
-		bool serial = groups.size() < 3;
-		for (size_t i = 0; !serial && i < groups.size(); ++i)
-			serial = groups[i]->hasCrossGroupAction();
-		if (serial)
-#endif
-			for (std::vector<Ref<Group> >::const_iterator it = groups.begin(); it != groups.end(); ++it)
-			{
-				if ((*it)->updateParticles(deltaTime))
-					alive = true;
-			}
-
-#ifdef SPKUSEPARALLEL
-		else
-			concurrency::parallel_for(0, (int)groups.size(), [&](int i){ if (groups[i]->updateParticles(deltaTime)) alive = true; });
-#endif
+		forEachGroup([&](Group& group) { if (group.updateParticles(deltaTime)) alive = true; });
 		return alive;
+	}
+
+	void System::fillFields()
+	{
+		bool any = false;
+		for (size_t i = 0; !any && i < groups.size(); ++i)
+			any = static_cast<bool>(groups[i]->getParticleField());
+		if (any)
+			forEachGroup([](Group& group) { if (group.getParticleField()) group.fillFromField(); });
 	}
 
 	void System::propagateUpdateTransform()

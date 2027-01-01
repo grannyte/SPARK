@@ -49,6 +49,7 @@ namespace SPK
 
 		virtual void init(Particle& particle,DataSet* dataSet) const;
 		virtual  void modify(Group& group,DataSet* dataSet,float deltaTime) const;
+		virtual bool applyFromBirth(Group& group,DataSet* dataSet) const;
 	};
 
 	inline Ref<Destroyer> Destroyer::create(const Ref<Zone>& zone,ZoneTest zoneTest)
@@ -75,6 +76,15 @@ namespace SPK
 		for (GroupIterator particleIt(group); !particleIt.end(); ++particleIt)
 			if (checkZone(*particleIt))
 				particleIt->kill();
+	}
+
+	/** Hides what is in the zone now; the other tests need the step that crossed the border. */
+	inline bool Destroyer::applyFromBirth(Group& group,DataSet* dataSet) const
+	{
+		if (getZoneTest() != ZONE_TEST_INSIDE && getZoneTest() != ZONE_TEST_OUTSIDE)
+			return false;
+		modify(group,dataSet,0.0f);
+		return true;
 	}
 }
 

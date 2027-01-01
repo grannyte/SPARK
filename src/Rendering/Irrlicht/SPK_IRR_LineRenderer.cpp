@@ -40,6 +40,17 @@ namespace IRR
 		LineRenderBehavior(renderer)
 	{}
 
+	bool IRRLineRenderer::describeRecords(const Group&,GpuRecordDesc& desc,std::string&) const
+	{
+		// One record per endpoint, one index each
+		desc.kind = GPU_RECORD_LINE;
+		desc.recordsPerParticle = 2;
+		desc.indicesPerRecord = 1;
+		desc.sortable = false;
+		desc.primitive = irr::scene::EPT_LINES;
+		return true;
+	}
+
 	RenderBuffer* IRRLineRenderer::attachRenderBuffer(const Group& group) const
 	{
 		// Creates the render buffer

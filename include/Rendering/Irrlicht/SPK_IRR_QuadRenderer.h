@@ -25,6 +25,7 @@
 #define H_SPK_IRR_QUADRENDERER
 
 #include "Rendering/Irrlicht/SPK_IRR_Renderer.h"
+#include "Rendering/Irrlicht/SPK_IRR_GpuDraw.h"
 #include "Extensions/Renderers/SPK_QuadRenderBehavior.h"
 #include "Extensions/Renderers/SPK_Oriented3DRenderBehavior.h"
 
@@ -46,7 +47,8 @@ namespace SPK
 		*/
 		class SPK_IRR_PREFIX IRRQuadRenderer : public IRRRenderer,
 			public QuadRenderBehavior,
-			public Oriented3DRenderBehavior
+			public Oriented3DRenderBehavior,
+			public IGpuRecordRenderer
 		{
 		public:
 
@@ -107,6 +109,8 @@ namespace SPK
 			* @return the material texture layer
 			*/
 			const irr::video::SMaterialLayer& getMaterialLayer() const;
+
+			virtual bool describeRecords(const Group& group,GpuRecordDesc& desc,std::string& reason) const;
 
 		public :
 			spark_description(IRRQuadRenderer, IRRRenderer)

@@ -359,6 +359,13 @@ namespace SPK
 
 		bool innerUpdate(float deltaTime);
 
+		/** @brief Makes this frame of the groups that have a ParticleField */
+		void fillFields();
+
+		/** @brief Runs something for every group, in parallel unless one writes into another */
+		template<typename F>
+		void forEachGroup(const F& update);
+
 		static void setGroupSystem(const Ref<Group>& group,System* system,bool remove = true);
 	};
 

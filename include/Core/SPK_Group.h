@@ -26,9 +26,11 @@
 #include <vector>
 #include <list>
 #include <deque>
+#include <unordered_map>
 #include "Core\SPK_Transformable.h"
 #include "Core\SPK_Emitter.h"
 #include "Core\SPK_GroupGpuBackend.h"
+#include "Core\SPK_ParticleField.h"
 
 namespace SPK
 {
@@ -90,6 +92,7 @@ namespace SPK
 		float getMinLifeTime() const;
 		float getMaxLifeTime() const;
 		bool isImmortal() const;
+		/** @brief Tells whether the particles never change; a group with a field is not, as it is filled anew for each frame */
 		bool isStill() const;
 
 		bool isEnabled(Param param) const;
@@ -106,6 +109,7 @@ namespace SPK
 		void addEmitter(const Ref<Emitter>& emitter);
 		void removeEmitter(const Ref<Emitter>& emitter);
 		void removeAllEmitters();
+		/** @brief Gets an emitter ; the first read after a removal closes the gaps left, so it must not run on several threads at once */
 		const Ref<Emitter>& getEmitter(size_t index) const;
 		size_t getNbEmitters() const;
 
@@ -310,6 +314,25 @@ namespace SPK
 
 		void setDeathAction(const Ref<Action>& action);
 		const Ref<Action>& getDeathAction() const;
+
+		/**
+		* @brief Sets a field the particles come from; emitters, life time and buffered particles are then not used
+		*
+		* The group is filled anew for each frame, and grows to what the field holds.
+		* @param field : the field or a NULL reference for an ordinary group
+		*/
+		void setParticleField(const Ref<ParticleField>& field);
+		const Ref<ParticleField>& getParticleField() const;
+
+		/** @brief Gets each particle's key in a group filled by a field, or NULL */
+		const std::uint64_t* getParticleKeys() const;
+
+		/**
+		* @brief Moves every particle of a field as a constant acceleration has since its birth, for a modifier's applyFromBirth
+		* @param acceleration : the acceleration
+		* @return false if the particles have no birth
+		*/
+		bool accelerateFromBirth(const Vector3D& acceleration);
 
 		/**
 		* @brief Tells whether the birth or death action writes to another group
@@ -526,6 +549,7 @@ namespace SPK
 			spk_attribute(Ref<FloatInterpolator>, rotationSpeedInterpolator, setRotationSpeedInterpolator, getRotationSpeedInterpolator);
 			spk_array(Ref<Emitter>, emitters, addEmitter, removeEmitter, removeAllEmitters, getEmitter, getNbEmitters);
 			spk_array(Ref<Modifier>, modifiers, addModifier, removeModifier, removeAllModifiers, getModifier, getNbModifiers);
+			spk_attribute(Ref<ParticleField>, field, setParticleField, getParticleField);
 			spk_attribute(Ref<Action>, birthAction, setBirthAction, getBirthAction);
 			spk_attribute(Ref<Action>, deathAction, setDeathAction, getDeathAction);
 			spk_attribute(Ref<Renderer>, renderer, setRenderer, getRenderer);
@@ -579,15 +603,11 @@ namespace SPK
 			}
 		};
 
-		struct WeakEmitterPair
+		// The next birth of the update's plan, and its emitter's place in it
+		struct BirthCursor
 		{
-			Emitter* obj;
-			size_t nbBorn;
-
-			WeakEmitterPair(const Ref<Emitter>& obj,size_t nbBorn) :
-				obj(obj.get()),
-				nbBorn(nbBorn)
-			{}
+			size_t emitter;
+			unsigned int birth;
 		};
 
 		template<class T>
@@ -673,8 +693,12 @@ namespace SPK
 		unsigned int structureRevision;
 		unsigned int emitterRevision;
 		unsigned int framesSinceResidencySwitch;
-		std::vector<const Emitter*> planEmitters;
-		std::vector<size_t> planNbBorn;
+		std::vector<unsigned int> emitterBirths;		// per emitter, what its flow and tank give at this update
+		mutable std::vector<unsigned int> emitterMarks;			// per emitter, kept for the renderer
+		std::vector<const Emitter*> bearing;			// filled during an update only
+		std::vector<unsigned int> firstBirth;			// per bearing emitter and one more
+		std::vector<Ref<Emitter> > removedWhileBearing;
+		std::vector<unsigned int> deadParticles;
 
 		ParticleData particleData;
 		size_t enabledParamIndices[NB_PARAMETERS];
@@ -683,8 +707,17 @@ namespace SPK
 		ColorInterpolatorDef colorInterpolator;
 		FloatInterpolatorDef paramInterpolators[NB_PARAMETERS];
 
-		std::vector<Ref<Emitter> > emitters;
-		mutable std::vector<WeakEmitterPair> activeEmitters;
+		// Removing an emitter leaves a gap (a null one) here, closed by the next update or the next read of one by its index
+		mutable std::vector<Ref<Emitter> > emitters;
+		mutable std::vector<unsigned int> emitterSlots;		// per emitter, its slot : a number that stays when gaps are closed
+		mutable std::vector<unsigned int> emitterPlaces;	// per slot, where its emitter is in emitters
+		mutable size_t nbEmitterGaps;
+		std::unordered_map<const Emitter*,unsigned int> emitterSlotOf;
+		std::vector<unsigned int> freeEmitterSlots;
+		/** @brief Adds an emitter at the end. @return false if it is there already */
+		bool insertEmitter(const Ref<Emitter>& emitter);
+		/** @brief Closes the gaps removed emitters left ; the others keep their order */
+		void closeEmitterGaps() const;
 
 		std::vector<ModifierDef> modifiers;
 		std::vector<WeakModifierDef> sortedModifiers;
@@ -695,6 +728,12 @@ namespace SPK
 
 		Ref<Action> birthAction;
 		Ref<Action> deathAction;
+
+		static const size_t NB_PARTICLES_FOR_PARALLEL = 5000;
+
+		Ref<ParticleField> particleField;
+		DataSet* fieldKeys;
+		bool fieldWarned;
 
 		std::list<DataSet> dataSets;
 
@@ -720,7 +759,23 @@ namespace SPK
 		bool updateParticles(float deltaTime);
 		void renderParticles();
 
-		bool initParticle(size_t index,size_t& emitterIndex,size_t& nbManualBorn);
+		bool initParticle(size_t index,BirthCursor& next,size_t& nbManualBorn);
+
+		/** @brief Fills emitterBirths, bearing and firstBirth. @return whether an emitter is still alive */
+		bool planBirths(float deltaTime);
+
+		/** @brief Makes the births of an update on several threads, where the one by one walk of finishUpdate would put them. @param firstDead receives the first dead particle left @return false if this group's have to be made one by one */
+		bool makeBirthsInParallel(size_t nbBorn,size_t& firstDead);
+		void initParameters(Particle& particle,RandomScope* random = NULL);
+		void interpolateParameters();
+
+		/** @brief Everything after the modifiers, for ordinary groups and those with a field : deaths, births, distances, renderer */
+		void finishUpdate(size_t nbBorn);
+
+		/** @brief Makes the frame of a group with a field, once after all steps */
+		void fillFromField();
+		void growForField(size_t nb);
+		void prepareParticleKeys();
 		void swapParticles(size_t index0,size_t index1);
 
 		void recomputeEnabledParamIndices();
@@ -789,7 +844,15 @@ namespace SPK
 
 	inline void Group::removeAllEmitters()
 	{
+		if (!bearing.empty())
+			removedWhileBearing.insert(removedWhileBearing.end(),emitters.begin(),emitters.end());
 		emitters.clear();
+		emitterSlots.clear();
+		emitterPlaces.clear();
+		emitterSlotOf.clear();
+		freeEmitterSlots.clear();
+		nbEmitterGaps = 0;
+		emitterMarks.clear();
 		++emitterRevision;
 	}
 
@@ -953,7 +1016,7 @@ namespace SPK
 
 	inline bool Group::isStill() const
 	{
-		return still && nbBufferedParticles == 0;
+		return still && nbBufferedParticles == 0 && !particleField;
 	}
 
 	inline bool Group::isEnabled(Param param) const
@@ -980,12 +1043,13 @@ namespace SPK
 	inline const Ref<Emitter>& Group::getEmitter(size_t index) const
 	{
 		SPK_ASSERT(index < getNbEmitters(),"Group::getEmitter(size_t) - Index of emitter is out of bounds : " << index);
+		closeEmitterGaps();
 		return emitters[index];
 	}
 
 	inline size_t Group::getNbEmitters() const
 	{
-		return emitters.size();
+		return emitters.size() - nbEmitterGaps;
 	}
 
 	inline const Ref<Modifier>& Group::getModifier(size_t index) const
@@ -1090,6 +1154,11 @@ namespace SPK
 	inline const Ref<Action>& Group::getDeathAction() const
 	{
 		return deathAction;
+	}
+
+	inline const Ref<ParticleField>& Group::getParticleField() const
+	{
+		return particleField;
 	}
 
 	inline DataSet* Group::getParamInterpolatorDataSet(Param param)

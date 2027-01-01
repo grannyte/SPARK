@@ -654,6 +654,9 @@
     <ClInclude Include="..\..\..\..\include\Core\SPK_GroupGpuBackend.h" />
     <ClInclude Include="..\..\..\..\include\Core\SPK_GpuSimulationSettings.h" />
     <ClInclude Include="..\..\..\..\include\Core\SPK_DisplacementField.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_DomainRules.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_ShaderTypes.h" />
+    <None Include="..\..\..\..\include\Core\SPK_DomainRules.hlsli" />
     <ClInclude Include="..\..\..\..\include\Core\SPK_Interpolator.h" />
     <ClInclude Include="..\..\..\..\include\Core\SPK_Iterator.h" />
     <ClInclude Include="..\..\..\..\include\Core\SPK_Logger.h" />
@@ -661,6 +664,8 @@
     <ClInclude Include="..\..\..\..\include\Core\SPK_Modifier.h" />
     <ClInclude Include="..\..\..\..\include\Core\SPK_Object.h" />
     <ClInclude Include="..\..\..\..\include\Core\SPK_Octree.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_ParallelRanges.h" />
+    <ClInclude Include="..\..\..\..\include\Core\SPK_ParticleField.h" />
     <ClInclude Include="..\..\..\..\include\Core\SPK_Particle.h" />
     <ClInclude Include="..\..\..\..\include\Core\SPK_Reference.h" />
     <ClInclude Include="..\..\..\..\include\Core\SPK_RenderBuffer.h" />
@@ -673,6 +678,8 @@
     <ClInclude Include="..\..\..\..\include\Core\SPK_ZonedModifier.h" />
     <ClInclude Include="..\..\..\..\include\Extensions\Actions\SPK_ActionSet.h" />
     <ClInclude Include="..\..\..\..\include\Extensions\Actions\SPK_SpawnParticlesAction.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Fields\SPK_LatticeField.h" />
+    <None Include="..\..\..\..\include\Extensions\Fields\SPK_LatticeLaw.hlsli" />
     <ClInclude Include="..\..\..\..\include\Extensions\Controllers\SPK_LinearFunctionController.h" />
     <ClInclude Include="..\..\..\..\include\Extensions\Controllers\SPK_PeriodicLinearFunctionController.h" />
     <ClInclude Include="..\..\..\..\include\Extensions\Controllers\SPK_SineController.h" />
@@ -699,6 +706,7 @@
     <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_PointMass.h" />
     <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_RandomForce.h" />
     <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_Rotator.h" />
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_DomainForce.h" />
     <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_Vortex.h" />
     <ClInclude Include="..\..\..\..\include\Extensions\Renderers\SPK_LineRenderBehavior.h" />
     <ClInclude Include="..\..\..\..\include\Extensions\Renderers\SPK_Oriented3DRenderBehavior.h" />
@@ -725,6 +733,8 @@
     <ClCompile Include="..\..\..\..\src\Core\SPK_Logger.cpp" />
     <ClCompile Include="..\..\..\..\src\Core\SPK_Object.cpp" />
     <ClCompile Include="..\..\..\..\src\Core\SPK_Octree.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_GroupField.cpp" />
+    <ClCompile Include="..\..\..\..\src\Core\SPK_ParticleField.cpp" />
     <ClCompile Include="..\..\..\..\src\Core\SPK_Renderer.cpp" />
     <ClCompile Include="..\..\..\..\src\Core\SPK_System.cpp" />
     <ClCompile Include="..\..\..\..\src\Core\SPK_Transform.cpp" />
@@ -733,6 +743,9 @@
     <ClCompile Include="..\..\..\..\src\Core\SPK_ZonedModifier.cpp" />
     <ClCompile Include="..\..\..\..\src\Extensions\Actions\SPK_ActionSet.cpp" />
     <ClCompile Include="..\..\..\..\src\Extensions\Actions\SPK_SpawnParticlesAction.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Fields\SPK_LatticeField.cpp">
+      <FloatingPointModel>Precise</FloatingPointModel>
+    </ClCompile>
     <ClCompile Include="..\..\..\..\src\Extensions\Emitters\SPK_NormalEmitter.cpp" />
     <ClCompile Include="..\..\..\..\src\Extensions\Emitters\SPK_RandomEmitter.cpp" />
     <ClCompile Include="..\..\..\..\src\Extensions\Emitters\SPK_SphericEmitter.cpp" />
@@ -749,6 +762,7 @@
     <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_PointMass.cpp" />
     <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_RandomForce.cpp" />
     <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_Rotator.cpp" />
+    <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_DomainForce.cpp" />
     <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_Vortex.cpp" />
     <ClCompile Include="..\..\..\..\src\Extensions\Renderers\SPK_Oriented3DRenderBehavior.cpp" />
     <ClCompile Include="..\..\..\..\src\Extensions\Renderers\SPK_QuadRenderBehavior.cpp" />

@@ -28,6 +28,15 @@
     <ClCompile Include="..\..\..\..\src\Core\SPK_Group.cpp">
       <Filter>Sources\Core</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\SPK_GroupField.cpp">
+      <Filter>Sources\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Core\SPK_ParticleField.cpp">
+      <Filter>Sources\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Fields\SPK_LatticeField.cpp">
+      <Filter>Sources\Extensions\Fields</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\..\..\src\Core\SPK_GpuSimulationSettings.cpp">
       <Filter>Sources\Core</Filter>
     </ClCompile>
@@ -118,6 +127,9 @@
     <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_Vortex.cpp">
       <Filter>Sources\Extensions\Modifiers</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Extensions\Modifiers\SPK_DomainForce.cpp">
+      <Filter>Sources\Extensions\Modifiers</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\..\..\src\Extensions\Renderers\SPK_Oriented3DRenderBehavior.cpp">
       <Filter>Sources\Extensions\Renderers</Filter>
     </ClCompile>
@@ -192,6 +204,18 @@
     <ClInclude Include="..\..\..\..\include\Core\SPK_Group.h">
       <Filter>Headers\Core</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_ParallelRanges.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_ParticleField.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Fields\SPK_LatticeField.h">
+      <Filter>Headers\Extensions\Fields</Filter>
+    </ClInclude>
+    <None Include="..\..\..\..\include\Extensions\Fields\SPK_LatticeLaw.hlsli">
+      <Filter>Headers\Extensions\Fields</Filter>
+    </None>
     <ClInclude Include="..\..\..\..\include\Core\SPK_GroupGpuBackend.h">
       <Filter>Headers\Core</Filter>
     </ClInclude>
@@ -201,6 +225,15 @@
     <ClInclude Include="..\..\..\..\include\Core\SPK_DisplacementField.h">
       <Filter>Headers\Core</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_DomainRules.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Core\SPK_ShaderTypes.h">
+      <Filter>Headers\Core</Filter>
+    </ClInclude>
+    <None Include="..\..\..\..\include\Core\SPK_DomainRules.hlsli">
+      <Filter>Headers\Core</Filter>
+    </None>
     <ClInclude Include="..\..\..\..\include\Core\SPK_Interpolator.h">
       <Filter>Headers\Core</Filter>
     </ClInclude>
@@ -330,6 +363,9 @@
     <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_Vortex.h">
       <Filter>Headers\Extensions\Modifiers</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Extensions\Modifiers\SPK_DomainForce.h">
+      <Filter>Headers\Extensions\Modifiers</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\..\..\include\Extensions\Renderers\SPK_LineRenderBehavior.h">
       <Filter>Headers\Extensions\Renderers</Filter>
     </ClInclude>
@@ -410,6 +446,9 @@
     <Filter Include="Headers\Extensions\IOConverters">
       <UniqueIdentifier>{93121FD7-5F87-457B-AF16-0A51ED990D2A}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Headers\Extensions\Fields">
+      <UniqueIdentifier>{6B1F0C52-3E0B-4C1E-9D57-2A4F7E8C1B60}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Headers\Extensions\Modifiers">
       <UniqueIdentifier>{434BB565-2513-44B9-AD2B-D0BADC72D3D3}</UniqueIdentifier>
     </Filter>
@@ -427,6 +466,9 @@
     </Filter>
     <Filter Include="Sources\Extensions\IOConverters">
       <UniqueIdentifier>{B03A255A-A786-4C46-A900-2840E8A8F6FA}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Extensions\Fields">
+      <UniqueIdentifier>{C27D4E19-85A6-4F33-B0E4-71D95C3A6F28}</UniqueIdentifier>
     </Filter>
     <Filter Include="Sources\Extensions\Modifiers">
       <UniqueIdentifier>{7BBFF3CA-08E8-4FA1-B36C-BDD04328F78D}</UniqueIdentifier>

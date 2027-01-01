@@ -53,8 +53,8 @@ namespace SPK
 	/** @brief Birth budget of one tick, already resolved by the CPU tank/flow accounting */
 	struct GroupBirthPlan
 	{
-		const Emitter* const* emitters;	/**< @brief active emitters, in the order the CPU path would serve them */
-		const size_t* nbBorn;			/**< @brief per active emitter */
+		const Emitter* const* emitters;	/**< @brief active emitters with a birth, in the order the CPU path would serve them */
+		const unsigned int* firstBirth;	/**< @brief per active emitter the births of those before it, and their sum at the end */
 		size_t nbEmitters;
 		size_t nbAutoBorn;
 		size_t nbManualBorn;
@@ -86,6 +86,9 @@ namespace SPK
 		* @return false if the step could not run; the group then detaches and runs the CPU path this tick
 		*/
 		virtual bool update(Group& group, float deltaTime, const GroupBirthPlan& births, bool& alive) = 0;
+
+		/** @brief Tells whether update() can make the particles of a group's ParticleField; a group with a field cannot attach to one that does not */
+		virtual bool fillsFields() const { return false; }
 
 		/** @brief Draws the group from GPU data */
 		virtual void render(Group& group) = 0;

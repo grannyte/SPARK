@@ -27,6 +27,8 @@ namespace SPK
 	class Particle;
 	class Group;
 	class Vector3D;
+	class Emitter;
+	struct DisplacementField;
 
 	enum BlendMode
 	{
@@ -137,6 +139,29 @@ namespace SPK
 
 		virtual  void init(const Particle& particle,DataSet* dataSet) const {};
 		virtual  void update(Group& group,DataSet* dataSet) const {};
+
+		/** @brief Whether planBirths decides which active emitters bear at an update, on the CPU and on the GPU */
+		virtual bool plansBirths() const { return false; }
+
+		/**
+		* @brief Decides the births of an update
+		* @param emitters : every emitter of the group, active or not
+		* @param nbBorn : per emitter, the births its flow and tank give it
+		* @param marks : per emitter, a number of the renderer's own kept from one update to the next ; 0 at first
+		* @param bearing : receives the emitters to bear
+		* @param firstBirth : receives per bearing emitter the births of those before it, and their sum at the end
+		*/
+		virtual void planBirths(float deltaTime,DataSet* dataSet,const std::vector<Ref<Emitter> >& emitters,const std::vector<unsigned int>& nbBorn,
+			std::vector<unsigned int>& marks,std::vector<const Emitter*>& bearing,std::vector<unsigned int>& firstBirth) const {}
+
+		/**
+		* @brief Tells where a CPU particle comes from, before the modifiers' init ; may run for several particles at once
+		* @param emitterIndex : its emitter's place in the plan, ~0 for a particle added by hand
+		*/
+		virtual void born(Particle& particle,size_t emitterIndex,DataSet* dataSet) const {}
+
+		/** @brief Tells the group's particles were moved */
+		virtual void displace(const DisplacementField& field,DataSet* dataSet) const {}
 
 		virtual void render(const Group& group,const DataSet* dataSet,RenderBuffer* renderBuffer) const = 0;
 		virtual void computeAABB(Vector3D& AABBMin,Vector3D& AABBMax,const Group& group,const DataSet* dataSet) const = 0;

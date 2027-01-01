@@ -33,6 +33,11 @@ namespace SPK
 			particleIt->velocity() += discreteGravity;
 	}
 
+	bool Gravity::applyFromBirth(Group& group,DataSet* dataSet) const
+	{
+		return group.accelerateFromBirth(tValue);
+	}
+
 	void Friction::modify(Group& group,DataSet* dataSet,float deltaTime) const
 	{
 		const float discreteFriction = value * deltaTime;

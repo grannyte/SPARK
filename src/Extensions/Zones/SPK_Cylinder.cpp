@@ -76,7 +76,12 @@ namespace SPK
 
 	void Cylinder::computePointOnDisk(Vector3D& v,float radius) const
 	{
-		do v = SPK_RANDOM(-radius,radius) * tNormal + SPK_RANDOM(-radius,radius) * tCoNormal;
+		do
+		{
+			const float x = SPK_RANDOM(-radius,radius);
+			const float y = SPK_RANDOM(-radius,radius);
+			v = x * tNormal + y * tCoNormal;
+		}
 		while (v.getSqrNorm() > radius * radius);
 	}
 

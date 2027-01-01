@@ -98,6 +98,14 @@ namespace SPK
 
 		virtual void init(Particle& particle,DataSet* dataSet) const {};
 		virtual void modify(Group& group,DataSet* dataSet,float deltaTime) const = 0;
+
+		/**
+		* @brief Does at once what modify() would have done step by step since each particle's birth, for a group with a ParticleField
+		*
+		* Such a group is filled anew for each frame and never stepped. Ages, positions and velocities are those of the field.
+		* @return false when this only works step by step; the modifier is then skipped
+		*/
+		virtual bool applyFromBirth(Group& group,DataSet* dataSet) const { return false; }
 	};
 
 	inline Modifier::Modifier(unsigned int PRIORITY,bool NEEDS_DATASET,bool CALL_INIT,bool NEEDS_OCTREE) :

@@ -319,8 +319,11 @@ namespace SPK
 		LinearForce(const LinearForce& linearForce);
 	
 		float getDiscreteFactor(const Particle& particle) const;
+		bool isFactorByParticle(const Group& group) const;
+		float getGroupCoef(const Group& group) const;
 		
 		virtual void modify(Group& group,DataSet* dataSet,float deltaTime) const;
+		virtual bool applyFromBirth(Group& group,DataSet* dataSet) const;
 	};
 
 	inline Ref<LinearForce> LinearForce::create(const Vector3D& value,const Ref<Zone>& zone,ZoneTest zoneTest)

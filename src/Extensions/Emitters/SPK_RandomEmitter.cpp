@@ -32,7 +32,7 @@ namespace SPK
 		
 		do 
 		{
-			particle.velocity().set(SPK_RANDOM(-1.0f,1.0f),SPK_RANDOM(-1.0f,1.0f),SPK_RANDOM(-1.0f,1.0f));
+			particle.velocity() = SPK_RANDOM(Vector3D(-1.0f,-1.0f,-1.0f),Vector3D(1.0f,1.0f,1.0f));
 			sqrNorm = particle.velocity().getSqrNorm();
 		}
 		while((sqrNorm > 1.0f) || (sqrNorm == 0.0f));

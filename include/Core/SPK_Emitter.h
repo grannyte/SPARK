@@ -144,6 +144,20 @@ namespace SPK
 		*/
 		float getFlow() const;
 
+		/**
+		* @brief Sets what this emitter's births multiply, in a group whose renderer reads it (IRRTrailRenderer)
+		*
+		* The particles keep the values they were born with.
+		*
+		* @param size : multiplies their radius
+		* @param life : multiplies their life time
+		* @param strength : handed to the shader
+		*/
+		void setBirthFactors(float size,float life,float strength);
+		float getBirthSize() const;
+		float getBirthLife() const;
+		float getBirthStrength() const;
+
 		///////////
 		// Force //
 		///////////
@@ -244,6 +258,10 @@ namespace SPK
 		bool full;
 
 		mutable float fraction;
+
+		float birthSize;
+		float birthLife;
+		float birthStrength;
 		
 		void emit(Particle& particle) const;
 
@@ -255,7 +273,8 @@ namespace SPK
 		*
 		* This method is called internally and must be overriden in inherited emitters.<br>
 		* The speed is derived from the force of the emitter and the mass of the particle.<br>
-		* The initial velocity of the particle has to be consistent with the given speed.
+		* The initial velocity of the particle has to be consistent with the given speed.<br>
+		* It may run for several particles at once and may write its own particle only.
 		*
 		* @param particle : the particle whose velocity has to be set
 		* @param speed : the desired speed of the particle
@@ -296,6 +315,28 @@ namespace SPK
 	inline void Emitter::resetTank()
 	{
 		currentTank = SPK_RANDOM(minTank,maxTank);
+	}
+
+	inline void Emitter::setBirthFactors(float size,float life,float strength)
+	{
+		birthSize = size;
+		birthLife = life;
+		birthStrength = strength;
+	}
+
+	inline float Emitter::getBirthSize() const
+	{
+		return birthSize;
+	}
+
+	inline float Emitter::getBirthLife() const
+	{
+		return birthLife;
+	}
+
+	inline float Emitter::getBirthStrength() const
+	{
+		return birthStrength;
 	}
 
 	inline float Emitter::getFlow() const

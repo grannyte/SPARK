@@ -56,6 +56,18 @@ namespace IRR
 		return true;
 	}
 
+	bool IRRQuadRenderer::describeRecords(const Group&,GpuRecordDesc& desc,std::string& reason) const
+	{
+		if (texturingMode == TEXTURE_MODE_3D)
+		{
+			reason = "3D texturing";
+			return false;
+		}
+		desc.kind = GPU_RECORD_QUAD;
+		desc.indicesPerRecord = NB_INDICES_PER_PARTICLE;
+		return true;
+	}
+
 	RenderBuffer* IRRQuadRenderer::attachRenderBuffer(const Group& group) const
 	{
 		// Creates the render buffer

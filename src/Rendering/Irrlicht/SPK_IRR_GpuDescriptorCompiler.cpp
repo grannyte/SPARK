@@ -32,6 +32,13 @@ namespace IRR
 {
 	namespace
 	{
+		/** @return the zone a NormalEmitter takes its directions from if it has its own, else NULL */
+		const Zone* normalZoneOf(const Emitter* emitter)
+		{
+			const NormalEmitter* normal = dynamic_cast<const NormalEmitter*>(emitter);
+			return normal ? normal->getNormalZone().get() : NULL;
+		}
+
 		inline void setV4(float* dst, float x, float y, float z, float w)
 		{
 			dst[0] = x; dst[1] = y; dst[2] = z; dst[3] = w;
@@ -85,13 +92,15 @@ namespace IRR
 	void GpuDescriptorSet::clear()
 	{
 		emitters.clear();
+		nbBearing = 0;
 		zones.clear();
 		modifiers.clear();
+		forceDomains.clear();
 		graphKeys.clear();
 		emissions.clear();
 		emissionTargets.clear();
-		zonePtrs.clear();
-		emitterPtrs.clear();
+		zoneIndices.clear();
+		emitterIndices.clear();
 		hasUnsupportedActions = false;
 		hasCollider = false;
 		collider = GpuModifierDesc();
@@ -166,13 +175,10 @@ namespace IRR
 
 	unsigned int GpuDescriptorSet::addZone(const Zone* zone)
 	{
-		for (size_t i = 0; i < zonePtrs.size(); ++i)
-			if (zonePtrs[i] == zone)
-				return (unsigned int)i;
-
-		zonePtrs.push_back(zone);
-		zones.push_back(makeZoneDesc(zone));
-		return (unsigned int)(zones.size() - 1);
+		const auto added = zoneIndices.emplace(zone, (unsigned int)zones.size());
+		if (added.second)
+			zones.push_back(makeZoneDesc(zone));
+		return added.first->second;
 	}
 
 	bool GpuDescriptorSet::isSupportedZone(const Zone* zone)
@@ -232,20 +238,62 @@ namespace IRR
 
 	unsigned int GpuDescriptorSet::addEmitter(const Emitter* emitter)
 	{
-		for (size_t i = 0; i < emitterPtrs.size(); ++i)
-			if (emitterPtrs[i] == emitter)
-				return (unsigned int)i;
+		const auto found = emitterIndices.find(emitter);
+		if (found != emitterIndices.end())
+			return found->second;
+		const unsigned int zone = addZone(emitter->getZone().get());
+		const Zone* normalZone = normalZoneOf(emitter);
+		const unsigned int normalZoneIndex = normalZone ? addZone(normalZone) : 0xFFFFFFFFu;
+		const unsigned int index = (unsigned int)emitters.size();
+		emitters.push_back(makeEmitterDesc(emitter, zone, normalZoneIndex));
+		emitterIndices[emitter] = index;
+		return index;
+	}
 
-		unsigned int zoneIndex = addZone(emitter->getZone().get());
-		unsigned int normalZoneIndex = 0xFFFFFFFFu;
+	void GpuDescriptorSet::reserveBearing(size_t nb)
+	{
+		nbBearing = nb;
+		emitters.resize(nb);
+	}
 
-		if (const NormalEmitter* norm = dynamic_cast<const NormalEmitter*>(emitter))
-			if (norm->getNormalZone())
-				normalZoneIndex = addZone(norm->getNormalZone().get());
-
-		emitterPtrs.push_back(emitter);
-		emitters.push_back(makeEmitterDesc(emitter, zoneIndex, normalZoneIndex));
-		return (unsigned int)(emitters.size() - 1);
+	void GpuDescriptorSet::setBearing(const Emitter* const* bearing, const std::vector<Vector3D>& points)
+	{
+		const size_t firstPoint = nbBearing - points.size();
+		const size_t firstZone = zones.size();
+		forEachRangeCounted<size_t>(nbBearing,
+			[&](size_t first, size_t last)
+			{
+				size_t nb = 0;
+				for (size_t i = first; i < last; ++i)
+					nb += normalZoneOf(bearing[i]) != NULL;
+				return nb;
+			},
+			[&](size_t nbNormalZones) { zones.resize(firstZone + nbBearing + nbNormalZones); },
+			[&](size_t first, size_t last, size_t before)
+			{
+				for (size_t i = first; i < last; ++i)
+				{
+					const size_t zone = firstZone + i;
+					const Zone* normalZone = normalZoneOf(bearing[i]);
+					const size_t normal = firstZone + nbBearing + before;
+					if (normalZone)
+					{
+						zones[normal] = makeZoneDesc(normalZone);
+						++before;
+					}
+					emitters[i] = makeEmitterDesc(bearing[i], (unsigned int)zone, normalZone ? (unsigned int)normal : 0xFFFFFFFFu);
+					if (i < firstPoint)
+						zones[zone] = makeZoneDesc(bearing[i]->getZone().get());
+					else
+					{
+						const Vector3D& p = points[i - firstPoint];
+						zones[zone] = GpuZoneDesc();
+						setV4(zones[zone].posType, p.x, p.y, p.z, (float)GPU_ZONE_POINT);
+						for (int c = 0; c < 3; ++c)
+							emitters[i].posFull[c] = zones[zone].posType[c];
+					}
+				}
+			});
 	}
 
 	bool GpuDescriptorSet::isSupportedEmitter(const Emitter* emitter)
@@ -276,6 +324,7 @@ namespace IRR
 			|| dynamic_cast<const Obstacle*>(modifier) != NULL
 			|| dynamic_cast<const Destroyer*>(modifier) != NULL
 			|| dynamic_cast<const RandomForce*>(modifier) != NULL
+			|| dynamic_cast<const DomainForce*>(modifier) != NULL
 			|| dynamic_cast<const Collider*>(modifier) != NULL;
 		// Neither Collider nor EmitterAttacher is a modifiers[] entry: the first compiles into
 		// collider (its own grid pass), the second into emissions[] via addAttacher().
@@ -374,6 +423,30 @@ namespace IRR
 			setV3(d.v0, rf->getTransformedMinVector(), 0.0f);
 			setV3(d.v1, rf->getTransformedMaxVector(), 0.0f);
 			setV4(d.v2, rf->getMinPeriod(), rf->getMaxPeriod(), 0.0f, 0.0f);
+		}
+		else if (const DomainForce* df = dynamic_cast<const DomainForce*>(modifier))
+		{
+			d.typeZoneTest[0] = (float)GPU_MODIFIER_DOMAIN_FORCE;
+			d.typeZoneTest[3] = (float)dataSlot;
+			setV4(d.v0, df->getGravity(), df->getDrag(), df->getLift(), 0.0f);
+			if (const DomainForceTable* table = df->getTable().get())
+			{
+				setV4(d.v1, (float)table->getNbHolding(), (float)table->getDomains().size(), (float)forceDomains.size(), 0.0f);
+				for (const DomainForceTable::Domain& from : table->getDomains())
+				{
+					GpuForceDomain g;
+					setV3(g.originRadiusSq, from.origin, from.radiusSq);
+					setV3(g.axisShape, from.axis, (float)from.shape);
+					setV3(g.radialRadius, from.radial, from.originRadius);
+					setV4(g.bandEdges, from.innerOffset, from.outerOffset, from.lowHeight, from.highHeight);
+					setV4(g.pullAir, from.strength, from.coreRadius, from.airDensity, from.airRadius);
+					setV4(g.air, from.polarRadius, from.scaleHeight, from.airTop, from.densityCap);
+					setV3(g.motionTag, from.motion, from.tag);
+					setV3(g.spin, from.spin, 0.0f);
+					setV3(g.turn, from.turn, 0.0f);
+					forceDomains.push_back(g);
+				}
+			}
 		}
 		else
 		{

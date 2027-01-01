@@ -42,6 +42,7 @@ namespace SPK
 	class System;
 	class Zone;
 	class ZonedModifier;
+	class ParticleField;
 	template<typename T> class Interpolator;
 	template<typename T> class Ref;
 
@@ -73,7 +74,8 @@ namespace SPK
 		TYPE_REF_RENDERER,				/**< @brief Correspond to SPK::Ref<SPK::Renderer> */
 		TYPE_REF_SYSTEM,				/**< @brief Correspond to SPK::Ref<SPK::System> */
 		TYPE_REF_ZONE,					/**< @brief Correspond to SPK::Ref<SPK::Zone> */
-		TYPE_REF_ZONED_MODIFIER			/**< @brief Correspond to SPK::Ref<SPK::ZonedModifier> */
+		TYPE_REF_ZONED_MODIFIER,		/**< @brief Correspond to SPK::Ref<SPK::ZonedModifier> */
+		TYPE_REF_PARTICLE_FIELD			/**< @brief Correspond to SPK::Ref<SPK::ParticleField> */
 	};
 
 	/**
@@ -320,6 +322,7 @@ namespace SPK
 			spk_basetype( Ref<System>,				TYPE_REF_SYSTEM,				meta::PassByRef );
 			spk_basetype( Ref<Zone>,				TYPE_REF_ZONE,					meta::PassByRef );
 			spk_basetype( Ref<ZonedModifier>,		TYPE_REF_ZONED_MODIFIER,		meta::PassByRef );
+			spk_basetype( Ref<ParticleField>,		TYPE_REF_PARTICLE_FIELD,		meta::PassByRef );
 		);
 	}
 }

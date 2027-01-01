@@ -663,6 +663,11 @@
     <ClInclude Include="..\..\..\..\include\Rendering\Irrlicht\SPK_IRR_PointRenderer.h" />
     <ClInclude Include="..\..\..\..\include\Rendering\Irrlicht\SPK_IRR_QuadRenderer.h" />
     <ClInclude Include="..\..\..\..\include\Rendering\Irrlicht\SPK_IRR_Renderer.h" />
+    <ClInclude Include="..\..\..\..\include\Rendering\Irrlicht\SPK_IRR_TrailData.h" />
+    <ClInclude Include="..\..\..\..\include\Rendering\Irrlicht\SPK_IRR_TrailRenderer.h" />
+    <None Include="..\..\..\..\include\Rendering\Irrlicht\SPK_IRR_TrailRules.hlsli" />
+    <ClInclude Include="..\..\..\..\include\Rendering\Irrlicht\SPK_IRR_GpuDraw.h" />
+    <ClInclude Include="..\..\..\..\include\Rendering\Irrlicht\SPK_IRR_GpuField.h" />
     <ClInclude Include="..\..\..\..\include\Rendering\Irrlicht\SPK_IRR_GpuDescriptors.h" />
     <ClInclude Include="..\..\..\..\include\Rendering\Irrlicht\SPK_IRR_GpuDescriptorCompiler.h" />
     <ClInclude Include="..\..\..\..\include\Rendering\Irrlicht\SPK_IRR_GpuGroupBackend.h" />
@@ -672,6 +677,8 @@
     <ClCompile Include="..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp" />
     <ClCompile Include="..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_QuadRenderer.cpp" />
     <ClCompile Include="..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_Renderer.cpp" />
+    <ClCompile Include="..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_TrailData.cpp" />
+    <ClCompile Include="..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_TrailRenderer.cpp" />
     <ClCompile Include="..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_GpuDescriptorCompiler.cpp" />
     <ClCompile Include="..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_GpuGroupBackend.cpp" />
   </ItemGroup>

@@ -29,7 +29,10 @@ namespace SPK
 		full(full),
 		zone(!zone ? SPK_DEFAULT_ZONE : zone),
 		flow(1.0f),
-		fraction(SPK_RANDOM(0.0f,1.0f))
+		fraction(SPK_RANDOM(0.0f,1.0f)),
+		birthSize(1.0f),
+		birthLife(1.0f),
+		birthStrength(1.0f)
 	{
 		setTank(tank);
 		setFlow(flow);
@@ -45,7 +48,10 @@ namespace SPK
 		maxTank(emitter.maxTank),
 		forceMin(emitter.forceMin),
 		forceMax(emitter.forceMax),
-		fraction(SPK_RANDOM(0.0f,1.0f))
+		fraction(SPK_RANDOM(0.0f,1.0f)),
+		birthSize(emitter.birthSize),
+		birthLife(emitter.birthLife),
+		birthStrength(emitter.birthStrength)
 	{
 		zone = emitter.copyChild(emitter.zone);
 		resetTank();

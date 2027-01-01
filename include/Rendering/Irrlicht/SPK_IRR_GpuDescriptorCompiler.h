@@ -25,6 +25,7 @@
 #define H_SPK_IRR_GPUDESCRIPTORCOMPILER
 
 #include <string>
+#include <unordered_map>
 #include <vector>
 #include "Rendering/Irrlicht/SPK_IRR_GpuDescriptors.h"
 
@@ -63,6 +64,16 @@ namespace SPK
 			/** @brief Adds an emitter (and its zone, and a NormalEmitter's normal zone). @return its index in emitters */
 			unsigned int addEmitter(const Emitter* emitter);
 
+			/** @brief Makes the first places of emitters those of an update's bearing ones, for setBearing to fill. Before any addEmitter */
+			void reserveBearing(size_t nb);
+
+			/**
+			* @brief Compiles the bearing emitters in parallel, each with a zone of its own. After everything else, so the indices a source tag packs stay small
+			* @param bearing : as many as were reserved
+			* @param points : per emitter of the last nbPoints, where its births take place instead of in its zone
+			*/
+			void setBearing(const Emitter* const* bearing, const std::vector<Vector3D>& points);
+
 			/** @brief Adds a modifier at the given dataSlot (0 or 1, for stateful modifiers; ~0u = none). @return false if the modifier type is unsupported */
 			bool addModifier(const Modifier* modifier, unsigned int dataSlot, const Group& group);
 
@@ -84,6 +95,7 @@ namespace SPK
 			std::vector<GpuEmitterDesc> emitters;
 			std::vector<GpuZoneDesc> zones;
 			std::vector<GpuModifierDesc> modifiers;
+			std::vector<GpuForceDomain> forceDomains;	/**< @brief the tables of the group's DomainForces, one after another */
 			std::vector<GpuInterpolatorDesc> interpolators; // fixed 6: [0]=color, [1..5]=PARAM_SCALE..PARAM_ROTATION_SPEED
 			std::vector<GpuGraphKey> graphKeys;
 			std::vector<GpuEmissionDesc> emissions;
@@ -122,8 +134,10 @@ namespace SPK
 		private :
 
 			// pointer -> already-assigned index, for addZone/addEmitter dedup
-			std::vector<const void*> zonePtrs;
-			std::vector<const void*> emitterPtrs;
+			std::unordered_map<const void*, unsigned int> zoneIndices;
+			std::unordered_map<const void*, unsigned int> emitterIndices;
+
+			size_t nbBearing;
 
 			/** @brief Shared body of addBirthAction/addDeathAction; kind is a GpuEmissionKind */
 			bool addAction(const Action* action, unsigned int kind);

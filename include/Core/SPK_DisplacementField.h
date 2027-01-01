@@ -28,6 +28,21 @@
 
 namespace SPK
 {
+	/** @brief The region of a domain : a sphere, or an annulus of a disc */
+	struct DomainRegion
+	{
+		Vector3D origin;	/**< @brief domain centre in absolute space; a band's reference point */
+		float radiusSq = 0.0f;	/**< @brief squared domain radius (sphere) */
+		int shape = 0;		/**< @brief a DisplacementField::Shape */
+		Vector3D axis;				/**< @brief band: the disc's unit axis */
+		Vector3D radial;			/**< @brief band: unit direction from the axis toward origin, normal to the axis */
+		float originRadius = 0.0f;	/**< @brief band: distance of origin from the axis */
+		float innerOffset = 0.0f;	/**< @brief band: inner edge radius minus originRadius */
+		float outerOffset = 0.0f;	/**< @brief band: outer edge radius minus originRadius */
+		float lowHeight = 0.0f;		/**< @brief band: lowest height along axis, from origin (exclusive) */
+		float highHeight = 0.0f;	/**< @brief band: highest height along axis, from origin (exclusive) */
+	};
+
 	/**
 	* @brief A uniform translation plus up to MAX_DOMAINS rigid corrections applied to every particle
 	*
@@ -45,19 +60,9 @@ namespace SPK
 			SHAPE_BAND = 1,		/**< @brief an annulus of a disc: a radius range from its axis and a height range along it */
 		};
 
-		struct Domain
+		struct Domain : public DomainRegion
 		{
-			Vector3D origin;	/**< @brief domain centre in absolute space; a band's reference point */
 			float rigid[12];	/**< @brief 3x4 row-major rigid delta: rows [r00 r01 r02 tx] [r10 r11 r12 ty] [r20 r21 r22 tz] */
-			float radiusSq;		/**< @brief squared domain radius (sphere) */
-			int shape = SHAPE_SPHERE;	/**< @brief SHAPE_SPHERE or SHAPE_BAND */
-			Vector3D axis;				/**< @brief band: the disc's unit axis */
-			Vector3D radial;			/**< @brief band: unit direction from the axis toward origin, normal to the axis */
-			float originRadius = 0.0f;	/**< @brief band: distance of origin from the axis */
-			float innerOffset = 0.0f;	/**< @brief band: inner edge radius minus originRadius */
-			float outerOffset = 0.0f;	/**< @brief band: outer edge radius minus originRadius */
-			float lowHeight = 0.0f;		/**< @brief band: lowest height along axis, from origin (exclusive) */
-			float highHeight = 0.0f;	/**< @brief band: highest height along axis, from origin (exclusive) */
 		};
 
 		Vector3D offset;			/**< @brief subtracted from every particle after the domain correction */

@@ -63,6 +63,14 @@ namespace IRR
 		return !worldSizeEnabled;
 	}
 
+	bool IRRPointRenderer::describeRecords(const Group&,GpuRecordDesc& desc,std::string&) const
+	{
+		desc.kind = GPU_RECORD_POINT;
+		desc.indicesPerRecord = NB_INDICES_PER_PARTICLE;
+		desc.primitive = getType() == POINT_TYPE_SPRITE ? irr::scene::EPT_POINT_SPRITES : irr::scene::EPT_POINTS;
+		return true;
+	}
+
 	RenderBuffer* IRRPointRenderer::attachRenderBuffer(const Group& group) const
 	{
 		// Creates the render buffer

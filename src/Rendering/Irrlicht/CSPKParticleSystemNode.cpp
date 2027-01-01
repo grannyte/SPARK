@@ -131,6 +131,15 @@ namespace scene
 
 			if (lastUpdatedTime == 0)
 				lastUpdatedTime = timeMs - 10;
+			if (!steppedByOwner)
+				step((timeMs - lastUpdatedTime) * 0.001f);
+
+			lastUpdatedTime = timeMs;
+		//});
+	}
+
+	void CSPKParticleSystemNode::step(float seconds)
+	{
 			if (worldTransformed)
 				updateAbsolutePosition();
 
@@ -161,11 +170,8 @@ namespace scene
 					SPKSystem->enableAABBComputation(true);
 				}
 
-				alive = SPKSystem->updateParticles((timeMs - lastUpdatedTime) * 0.001f);
+				alive = SPKSystem->updateParticles(seconds);
 			}
-
-			lastUpdatedTime = timeMs;
-		//});
 	}
 
 	bool CSPKParticleSystemNode::wantsGpuDriver() const
@@ -202,20 +208,37 @@ namespace scene
 
 	void CSPKParticleSystemNode::updateCameraPosition() const
 	{
+		bool needed = false;
 		for (size_t i = 0; i < SPKSystem->getNbGroups(); ++i)
+			needed |= SPKSystem->getGroup(i)->isDistanceComputationEnabled() || SPKSystem->getGroup(i)->getParticleField();
+		if (!needed)
+			return;
+
+		const auto camera = SceneManager.lock()->getActiveCamera();
+		core::vector3df pos = camera->getAbsolutePosition();
+		core::vector3df target = camera->getTarget();
+		if (!worldTransformed)
 		{
-			if (SPKSystem->getGroup(i)->isDistanceComputationEnabled())
-			{
-				core::vector3df pos = SceneManager.lock()->getActiveCamera()->getAbsolutePosition();
-				if (!worldTransformed)
-				{
-					core::matrix4 invTransform;
-					AbsoluteTransformation.getInversePrimitive(invTransform);
-					invTransform.transformVect(pos);
-				}
-				SPKSystem->setCameraPosition(SPK::IRR::irr2spk(pos));
-				break;
-			}
+			core::matrix4 invTransform;
+			AbsoluteTransformation.getInversePrimitive(invTransform);
+			invTransform.transformVect(pos);
+			invTransform.transformVect(target);
 		}
+		SPKSystem->setCameraPosition(SPK::IRR::irr2spk(pos));
+
+		// An owner that places its field elsewhere than its group gives the view itself
+		SPK::FieldView view;
+		const core::vector3df forward = (target - pos).normalize();
+		const double slope = std::tan(0.5 * camera->getFOV());
+		for (int a = 0; a < 3; ++a)
+		{
+			view.eye[a] = (&pos.X)[a];
+			view.forward[a] = (&forward.X)[a];
+		}
+		if (!camera->isOrthogonal() && forward.getLengthSQ() > 0.5f)
+			view.halfAngle = std::atan(slope * std::sqrt(1.0 + double(camera->getAspectRatio()) * camera->getAspectRatio()));
+		for (size_t i = 0; i < SPKSystem->getNbGroups(); ++i)
+			if (SPKSystem->getGroup(i)->getParticleField())
+				SPKSystem->getGroup(i)->getParticleField()->setCameraView(view);
 	}
 }}

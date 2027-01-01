@@ -53,6 +53,7 @@ namespace SPK
 		Gravity(const Gravity& gravity);
 
 		virtual void modify(Group& group,DataSet* dataSet,float deltaTime) const;
+		virtual bool applyFromBirth(Group& group,DataSet* dataSet) const;
 	};
 
 	class SPK_PREFIX Friction : public Modifier

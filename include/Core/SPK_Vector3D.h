@@ -928,10 +928,10 @@ namespace SPK
 	template<>
 	inline Vector3D SPKContext::generateRandom(const Vector3D& v0,const Vector3D& v1)
 	{
-		return Vector3D(
-			generateRandom(v0.x,v1.x),
-			generateRandom(v0.y,v1.y),
-			generateRandom(v0.z,v1.z));
+		const float x = generateRandom(v0.x,v1.x);
+		const float y = generateRandom(v0.y,v1.y);
+		const float z = generateRandom(v0.z,v1.z);
+		return Vector3D(x,y,z);
 	}
 
 

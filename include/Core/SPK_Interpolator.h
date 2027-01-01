@@ -86,6 +86,7 @@ namespace SPK
 		/**
 		* @brief Initializes the given data for the given particle
 		* This is a pure virtual method that must be overriden in inherited interpolators.<br>
+		* It may run for several particles at once and may write its own particle's data only.<br>
 		* @param data : the data to initialize
 		* @param particle : the particle holding the data that must be initialized
 		* @param dataset : the associated dataset of the pair interpolator/group. Will be NULL if NEEDS_DATASET is false 

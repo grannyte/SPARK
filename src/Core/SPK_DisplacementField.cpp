@@ -20,6 +20,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 #include <SPARK_Core.h>
+#include "Core/SPK_DomainRules.h"
 
 namespace SPK
 {
@@ -32,7 +33,6 @@ namespace SPK
 		{
 			setIdentity(domains[i]);
 			domains[i].origin.set(0.0f, 0.0f, 0.0f);
-			domains[i].radiusSq = 0.0f;
 		}
 	}
 
@@ -50,43 +50,20 @@ namespace SPK
 
 	float DisplacementField::bandRadialOffset(const Domain& d, const Vector3D& r)
 	{
-		const float y = dotProduct(r, d.axis);
-		const float x = dotProduct(r, d.radial);
-		const Vector3D w = r - d.axis * y - d.radial * x;
-		const float w2 = w.getSqrNorm();
-		const float s = d.originRadius + x;
-		// sqrt(s*s + w2) - originRadius, without the difference of two axis-sized terms when s > 0
-		return s > 0.0f ? x + w2 / (s + std::sqrt(s * s + w2)) : std::sqrt(s * s + w2) - d.originRadius;
+		return DomainRules(&d).domainBandOffset(0u, DomainRules::toFloat3(r));
 	}
 
 	bool DisplacementField::isInBand(const Domain& d, const Vector3D& r)
 	{
-		const float y = dotProduct(r, d.axis);
-		if (!(y > d.lowHeight && y < d.highHeight)) return false;
-		const float radial = bandRadialOffset(d, r);
-		return radial >= d.innerOffset && radial < d.outerOffset;
+		return DomainRules(&d).domainBandHolds(0u, DomainRules::toFloat3(r));
 	}
 
 	Vector3D DisplacementField::evaluate(const Vector3D& particlePos) const
 	{
+		static_assert(MAX_DOMAINS == DOMAINS_MOST, "the shared rules walk over as many domains as a field holds");
 		const Vector3D absPos = particlePos + previousOffset;
-		const Domain* chosen = NULL;
-		float bestRadiusSq = -1.0f;
-		for (size_t i = 0; i < nbDomains && i < MAX_DOMAINS; ++i)
-		{
-			const Domain& d = domains[i];
-			const Vector3D r = absPos - d.origin;
-			if (d.shape == SHAPE_BAND)
-			{
-				if (!isInBand(d, r)) continue;
-				chosen = &d;
-				break;
-			}
-			if (r.getSqrNorm() > d.radiusSq) continue;
-			if (bestRadiusSq >= 0.0f && d.radiusSq >= bestRadiusSq) continue;
-			bestRadiusSq = d.radiusSq;
-			chosen = &d;
-		}
+		const int holding = DomainRules(domains).domainHolding(DomainRules::toFloat3(absPos), static_cast<unsigned int>(nbDomains));
+		const Domain* chosen = holding < 0 ? NULL : &domains[holding];
 		Vector3D carrierDisplacement;
 		if (chosen)
 		{

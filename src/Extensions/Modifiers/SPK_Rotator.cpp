@@ -35,4 +35,13 @@ namespace SPK
 		else
 			SPK_LOG_WARNING("Rotator::modify(Group&,DataSet*,float) - PARAM_ANGLE and PARAM_ROTATION_SPEED must be enabled to use a rotator");
 	}
+
+	bool Rotator::applyFromBirth(Group& group,DataSet* dataSet) const
+	{
+		if (!group.isEnabled(PARAM_ANGLE) || !group.isEnabled(PARAM_ROTATION_SPEED))
+			return false;
+		for (GroupIterator particleIt(group); !particleIt.end(); ++particleIt)
+			particleIt->setParamNC(PARAM_ANGLE,particleIt->getParamNC(PARAM_ANGLE) + particleIt->getParamNC(PARAM_ROTATION_SPEED) * particleIt->getAge());
+		return true;
+	}
 }

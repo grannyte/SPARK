@@ -10,6 +10,12 @@
     <ClCompile Include="..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_LineRenderer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_TrailRenderer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_TrailData.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\..\..\src\Rendering\Irrlicht\SPK_IRR_PointRenderer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -43,6 +49,21 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\..\include\Rendering\Irrlicht\SPK_IRR_LineRenderer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Rendering\Irrlicht\SPK_IRR_TrailRenderer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <None Include="..\..\..\..\include\Rendering\Irrlicht\SPK_IRR_TrailRules.hlsli">
+      <Filter>Header Files</Filter>
+    </None>
+    <ClInclude Include="..\..\..\..\include\Rendering\Irrlicht\SPK_IRR_TrailData.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Rendering\Irrlicht\SPK_IRR_GpuDraw.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\Rendering\Irrlicht\SPK_IRR_GpuField.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\..\include\Rendering\Irrlicht\SPK_IRR_PointRenderer.h">

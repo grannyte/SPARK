@@ -19,8 +19,8 @@
 // 3. This notice may not be removed or altered from any source distribution.	//
 //////////////////////////////////////////////////////////////////////////////////
 
+#include <atomic>
 #include <ctime>
-#include <limits>
 
 #include <SPARK.h>
 #include "Extensions/Zones/SPK_Point.h" // for default zone
@@ -31,6 +31,66 @@ namespace SPK
 		SPK_DEFINE_ENUM(Factor, SPK_ENUM_FACTOR)
 		SPK_DEFINE_ENUM(InterpolationType, SPK_ENUM_INTERPOLATION_TYPE);
 		SPK_DEFINE_ENUM(ConnectionStatus, SPK_ENUM_CONNECTION_STATUS);
+
+	namespace
+	{
+		struct RandomState
+		{
+			unsigned int seed = 0;
+			bool keyed = false;
+			unsigned int key = 0;
+			unsigned int draw = 0;		// the module in the high half
+		};
+
+		RandomState& getRandomState()
+		{
+			static thread_local RandomState state;
+			if (state.seed == 0)
+			{
+				// The hash is one to one, so threads start apart; from 1 to 2^31 - 2, as the generator stays at 0.
+				static std::atomic<unsigned int> nbThreads(0);
+				state.seed = LatticeLaw::latticeHash(static_cast<unsigned int>(std::time(NULL)) + nbThreads++ * 0x9E3779B9u) % 2147483646u + 1u;
+			}
+			return state;
+		}
+	}
+
+	double SPKContext::drawRandom()
+	{
+		RandomState& state = getRandomState();
+		if (state.keyed)
+		{
+			SPK_ASSERT((state.draw + 1) % RandomScope::DRAWS_PER_MODULE != 0,"SPKContext::drawRandom() - A module drew so often for one particle that it reached the next one's numbers");
+			return LatticeLaw::latticeUnit(LatticeLaw::latticeDraw(state.key,state.draw++));
+		}
+		// standard minimal
+		state.seed = static_cast<unsigned int>(16807ull * state.seed % 2147483647ull);
+		return (state.seed - 1) / 2147483646.0;
+	}
+
+	RandomScope::RandomScope(std::uint64_t key)
+	{
+		RandomState& state = getRandomState();
+		keyed = state.keyed;
+		this->key = state.key;
+		draw = state.draw;
+		state.keyed = true;
+		state.key = LatticeLaw::latticeFold(static_cast<unsigned int>(key),static_cast<unsigned int>(key >> 32));
+		state.draw = 0;
+	}
+
+	RandomScope::~RandomScope()
+	{
+		RandomState& state = getRandomState();
+		state.keyed = keyed;
+		state.key = key;
+		state.draw = draw;
+	}
+
+	void RandomScope::setModule(unsigned int module)
+	{
+		getRandomState().draw = module * DRAWS_PER_MODULE;
+	}
 
 	SPKContext& SPKContext::get()
 	{
@@ -46,12 +106,6 @@ namespace SPK
 #ifdef SPK_TRACE_MEMORY
 		SPK::SPKMemoryTracer::get();
 #endif
-
-		// Inits the random seed
-		randomSeed = static_cast<unsigned int>(std::time(NULL));
-		// little tweak to ensure the randomSeed is uniformly distributed along all the range
-		for (size_t i = 0; i < 2; ++i)
-			randomSeed = generateRandom(static_cast<unsigned int>(1),std::numeric_limits<unsigned int>::max());
 	}
 
 	// This allows SPARK finalization at application exit

@@ -37,8 +37,11 @@
 #include "Rendering/Irrlicht/SPK_IRR_PointRenderer.h"
 #include "Rendering/Irrlicht/SPK_IRR_LineRenderer.h"
 #include "Rendering/Irrlicht/SPK_IRR_QuadRenderer.h"
+#include "Rendering/Irrlicht/SPK_IRR_TrailRenderer.h"
 
 // GPU simulation
+#include "Rendering/Irrlicht/SPK_IRR_GpuDraw.h"
+#include "Rendering/Irrlicht/SPK_IRR_GpuField.h"
 #include "Rendering/Irrlicht/SPK_IRR_GpuDescriptors.h"
 #include "Rendering/Irrlicht/SPK_IRR_GpuDescriptorCompiler.h"
 #include "Rendering/Irrlicht/SPK_IRR_GpuGroupBackend.h"

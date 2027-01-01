@@ -25,6 +25,8 @@
 #include "Rendering/Irrlicht/SPK_IRR_Buffer.h"
 #include <map>
 #include <mutex>
+#include <string>
+#include <utility>
 
 namespace SPK
 {
@@ -32,35 +34,41 @@ namespace SPK
 	{
 		namespace
 		{
-			// One fully built "stdpcloud" descriptor per driver. Groups update on parallel workers, so the
-			// build is serialised here; the driver's own reader/writer lock guards its descriptor table.
-			irr::video::IVertexDescriptor* pointCloudDescriptor(irr::video::IVideoDriver* driver)
+			void addPointCloudRecord(irr::video::IVertexDescriptor& descriptor)
 			{
-				static std::mutex section;
-				static std::map<irr::video::IVideoDriver*, irr::video::IVertexDescriptor*> cache;
-				std::lock_guard<std::mutex> guard(section);
-				irr::video::IVertexDescriptor* existing = driver->getVertexDescriptor("stdpcloud");
-				auto cached = cache.find(driver);
-				if (cached != cache.end() && cached->second == existing)
-					return existing;
-				if (!existing)
-				{
-					existing = driver->addVertexDescriptor("stdpcloud");
-					existing->addAttribute("inPosition", 3, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_POSITION, irr::video::EVAT_FLOAT, 0);
-					existing->addAttribute("inNormal", 3, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_NORMAL, irr::video::EVAT_FLOAT, 0);
-					existing->addAttribute("inTexCoord0", 2, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD0, irr::video::EVAT_FLOAT, 0);
-					existing->addAttribute("Center", 3, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD1, irr::video::EVAT_FLOAT, 1);
-					existing->addAttribute("scale", 2, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD2, irr::video::EVAT_FLOAT, 1);
-					existing->addAttribute("inColor", 4, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_COLOR, irr::video::EVAT_UBYTE, 1);
-					existing->addAttribute("inTexCoord1", 2, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD3, irr::video::EVAT_FLOAT, 1);
-					existing->setInstanceDataStepRate(irr::video::E_INSTANCE_DATA_STEP_RATE::EIDSR_PER_INSTANCE, 1, 1);
-				}
-				cache[driver] = existing;
-				return existing;
+				descriptor.addAttribute("Center", 3, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD1, irr::video::EVAT_FLOAT, 1);
+				descriptor.addAttribute("scale", 2, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD2, irr::video::EVAT_FLOAT, 1);
+				descriptor.addAttribute("inColor", 4, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_COLOR, irr::video::EVAT_UBYTE, 1);
+				descriptor.addAttribute("inTexCoord1", 2, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD3, irr::video::EVAT_FLOAT, 1);
 			}
 		}
 
-		IRRBuffer::IRRBuffer(irr::IrrlichtDevice* device, size_t nbParticles, size_t nbVerticesPerParticle, size_t nbIndicesPerParticle) :
+		// One fully built descriptor per driver and name. Groups update on parallel workers, so the
+		// build is serialised here; the driver's own reader/writer lock guards its descriptor table.
+		irr::video::IVertexDescriptor* recordDescriptor(irr::video::IVideoDriver* driver, const char* name, void (*addRecord)(irr::video::IVertexDescriptor&))
+		{
+			static std::mutex section;
+			static std::map<std::pair<irr::video::IVideoDriver*, std::string>, irr::video::IVertexDescriptor*> cache;
+			std::lock_guard<std::mutex> guard(section);
+			const std::pair<irr::video::IVideoDriver*, std::string> key(driver, name);
+			irr::video::IVertexDescriptor* existing = driver->getVertexDescriptor(name);
+			auto cached = cache.find(key);
+			if (cached != cache.end() && cached->second == existing)
+				return existing;
+			if (!existing)
+			{
+				existing = driver->addVertexDescriptor(name);
+				existing->addAttribute("inPosition", 3, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_POSITION, irr::video::EVAT_FLOAT, 0);
+				existing->addAttribute("inNormal", 3, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_NORMAL, irr::video::EVAT_FLOAT, 0);
+				existing->addAttribute("inTexCoord0", 2, irr::video::E_VERTEX_ATTRIBUTE_SEMANTIC::EVAS_TEXCOORD0, irr::video::EVAT_FLOAT, 0);
+				addRecord(*existing);
+				existing->setInstanceDataStepRate(irr::video::E_INSTANCE_DATA_STEP_RATE::EIDSR_PER_INSTANCE, 1, 1);
+			}
+			cache[key] = existing;
+			return existing;
+		}
+
+		IRRBuffer::IRRBuffer(irr::IrrlichtDevice* device, size_t nbParticles, size_t nbVerticesPerParticle, size_t nbIndicesPerParticle, irr::video::IVertexDescriptor* descriptor) :
 			RenderBuffer(),
 			device(device),
 			meshBuffer(NULL),
@@ -76,7 +84,7 @@ namespace SPK
 			SPK_ASSERT(nbVerticesPerParticle > 0, "IRRBuffer::IRRBuffer(irr::IrrlichtDevice*,irr::scene::E_PRIMITIVE_TYPE,size_t) - The number of vertices per particle cannot be 0");
 			SPK_ASSERT(nbIndicesPerParticle > 0, "IRRBuffer::IRRBuffer(irr::IrrlichtDevice*,irr::scene::E_PRIMITIVE_TYPE,size_t) - The number of indices per particle cannot be 0");
 
-			irr::video::IVertexDescriptor* Psizedesc = pointCloudDescriptor(device->getVideoDriver());
+			irr::video::IVertexDescriptor* Psizedesc = descriptor ? descriptor : recordDescriptor(device->getVideoDriver(), "stdpcloud", addPointCloudRecord);
 			meshBuffer = new irr::scene::CMeshBuffer<QuadVertice>(Psizedesc, getIndiceType());
 			vertexBuffer = (irr::scene::CVertexBuffer<QuadVertice>*)meshBuffer->getVertexBuffer();
 			ParticleBuffer = new irr::scene::CVertexBuffer<PartiCleVertice>();

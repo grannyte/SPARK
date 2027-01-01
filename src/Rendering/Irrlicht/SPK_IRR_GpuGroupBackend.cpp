@@ -21,12 +21,16 @@
 
 #include <SPARK.h>
 #include <algorithm>
+#include <cmath>
 #include <cstring>
+#include <memory>
 #include <sstream>
+#include <typeinfo>
 #include "Rendering/Irrlicht/SPK_IRR_GpuGroupBackend.h"
 #include "Rendering/Irrlicht/SPK_IRR_QuadRenderer.h"
 #include "Rendering/Irrlicht/SPK_IRR_PointRenderer.h"
 #include "Rendering/Irrlicht/SPK_IRR_LineRenderer.h"
+#include "Rendering/Irrlicht/SPK_IRR_TrailRenderer.h"
 
 namespace SPK
 {
@@ -34,6 +38,12 @@ namespace IRR
 {
 	namespace
 	{
+		/** @brief Whether a modifier keeps data per particle, and so takes one of modData's two places */
+		bool keepsParticleData(const Modifier* modifier)
+		{
+			return dynamic_cast<const RandomForce*>(modifier) != NULL || dynamic_cast<const DomainForce*>(modifier) != NULL;
+		}
+
 		struct Kernels
 		{
 			irr::s32 reset;
@@ -56,18 +66,21 @@ namespace IRR
 			irr::s32 gridPrefixFinal;
 			irr::s32 gridScatter;
 			irr::s32 collide;
+			irr::s32 fieldClear;
+			irr::s32 lattice;
 			irr::u32 rendererCount;	// material renderer count right after compiling; a lower count means a new driver at the same address
 			bool tried;
 			Kernels() : reset(-1), updatePre(-1), updatePost(-1), birth(-1), compactQuad(-1), compactPoint(-1), compactLine(-1), finalizeArgs(-1),
 				sortInit(-1), sortStep(-1), sortScatter(-1), recentre(-1), resetRequests(-1), emitRequests(-1),
-				gridClear(-1), gridCount(-1), gridPrefixBlock(-1), gridPrefixFinal(-1), gridScatter(-1), collide(-1),
+				gridClear(-1), gridCount(-1), gridPrefixBlock(-1), gridPrefixFinal(-1), gridScatter(-1), collide(-1), fieldClear(-1), lattice(-1),
 				rendererCount(0), tried(false) {}
 			bool ok() const
 			{
 				return reset >= 0 && updatePre >= 0 && updatePost >= 0 && birth >= 0 && compactQuad >= 0 && compactPoint >= 0 && compactLine >= 0
 					&& finalizeArgs >= 0 && sortInit >= 0 && sortStep >= 0 && sortScatter >= 0 && recentre >= 0
 					&& resetRequests >= 0 && emitRequests >= 0 && gridClear >= 0 && gridCount >= 0
-					&& gridPrefixBlock >= 0 && gridPrefixFinal >= 0 && gridScatter >= 0 && collide >= 0;
+					&& gridPrefixBlock >= 0 && gridPrefixFinal >= 0 && gridScatter >= 0 && collide >= 0
+					&& fieldClear >= 0 && lattice >= 0;
 			}
 		};
 
@@ -87,13 +100,8 @@ namespace IRR
 
 		const unsigned int UPDATE_THREADS = 256;
 		const unsigned int BIRTH_THREADS = 64;
-
-		inline unsigned int pcgHash(unsigned int s)
-		{
-			s = s * 747796405u + 2891336453u;
-			unsigned int w = ((s >> ((s >> 28u) + 4u)) ^ s) * 277803737u;
-			return (w >> 22u) ^ w;
-		}
+		const unsigned int LATTICE_THREADS = 64;
+		const unsigned int MAX_DISPATCH_GROUPS = 65535;
 
 		inline std::string className(const SPKObject* o)
 		{
@@ -331,6 +339,33 @@ namespace IRR
 			}
 		};
 
+		// csFieldClear (SparkLattice.hlsl)
+		class SparkFieldClearCallback : public SparkKernelCallback
+		{
+		public :
+			virtual void OnSetConstants(irr::video::IMaterialRendererServices* s, irr::s32)
+			{
+				const IRRGpuGroupBackend::TickConstants* c = g_currentConstants;
+				if (!c) return;
+				setU(s, "Capacity", &c->capacity, 1);
+			}
+		};
+
+		// csLattice (SparkLattice.hlsl)
+		class SparkLatticeCallback : public SparkKernelCallback
+		{
+		public :
+			virtual void OnSetConstants(irr::video::IMaterialRendererServices* s, irr::s32)
+			{
+				const IRRGpuGroupBackend::TickConstants* c = g_currentConstants;
+				if (!c) return;
+				setU(s, "Capacity", &c->capacity, 1);
+				setU(s, "Flags", &c->flags, 1);
+				setU(s, "EnabledParamMask", &c->enabledParamMask, 1);
+				setF(s, "CameraPosition", c->cameraPosition, 3);
+			}
+		};
+
 		// Fast kernels of setFastKernels (on by default), compiled per driver on first use; a failure only disables them.
 		struct FastKernels
 		{
@@ -367,6 +402,67 @@ namespace IRR
 				k.rendererCount = driver->getMaterialRendererCount();
 				if (!k.ok())
 					SPK_LOG_ERROR("IRRGpuGroupBackend - SparkSortFused.hlsl/SparkGridScan.hlsl failed to compile, fast kernels disabled for this driver");
+			}
+			return k.ok() ? &k : NULL;
+		}
+
+		// csTrailLink (SparkTrailLink.hlsl)
+		class SparkTrailLinkCallback : public SparkKernelCallback
+		{
+		public :
+			virtual void OnSetConstants(irr::video::IMaterialRendererServices* s, irr::s32)
+			{
+				const IRRGpuGroupBackend::TickConstants* c = g_currentConstants;
+				if (!c) return;
+				setU(s, "Capacity", &c->capacity, 1);
+				setU(s, "NbTrailEmitters", &c->nbTrailEmitters, 1);
+				setF(s, "TrailClock", &c->trailClock, 1);
+			}
+		};
+
+		// csCompactTrail (SparkTrail.hlsl)
+		class SparkCompactTrailCallback : public SparkKernelCallback
+		{
+		public :
+			virtual void OnSetConstants(irr::video::IMaterialRendererServices* s, irr::s32)
+			{
+				const IRRGpuGroupBackend::TickConstants* c = g_currentConstants;
+				if (!c) return;
+				setU(s, "Capacity", &c->capacity, 1);
+				setU(s, "EnabledParamMask", &c->enabledParamMask, 1);
+				setF(s, "Radii", c->radii, 2);
+				setF(s, "MaxPieceLength", &c->maxPieceLength, 1);
+			}
+		};
+
+		// Kernels of IRRTrailRenderer groups; a failure only disables those.
+		struct TrailKernels
+		{
+			irr::s32 link;
+			irr::s32 compact;
+			irr::u32 rendererCount;
+			bool tried;
+			TrailKernels() : link(-1), compact(-1), rendererCount(0), tried(false) {}
+			bool ok() const { return link >= 0 && compact >= 0; }
+		};
+
+		std::map<irr::video::IVideoDriver*, TrailKernels> g_trailKernels;
+
+		const TrailKernels* ensureTrailKernels(irr::video::IVideoDriver* driver)
+		{
+			TrailKernels& k = g_trailKernels[driver];
+			if (!k.tried || driver->getMaterialRendererCount() < k.rendererCount)
+			{
+				k = TrailKernels();
+				k.tried = true;
+				if (irr::video::IGPUProgrammingServices* gpu = driver->getGPUProgrammingServices())
+				{
+					k.link = gpu->addComputeShaderFromFile("media/shaders/SparkTrailLink.hlsl", "csTrailLink", irr::video::ECST_CS_5_0, new SparkTrailLinkCallback());
+					k.compact = gpu->addComputeShaderFromFile("media/shaders/SparkTrail.hlsl", "csCompactTrail", irr::video::ECST_CS_5_0, new SparkCompactTrailCallback());
+				}
+				k.rendererCount = driver->getMaterialRendererCount();
+				if (!k.ok())
+					SPK_LOG_ERROR("IRRGpuGroupBackend - SparkTrailLink.hlsl/SparkTrail.hlsl failed to compile, trails disabled for this driver");
 			}
 			return k.ok() ? &k : NULL;
 		}
@@ -450,6 +546,34 @@ namespace IRR
 		}
 	}
 
+	namespace
+	{
+		unsigned int latticeGroups(const LatticeField& lattice)
+		{
+			const unsigned int cells = lattice.getLatticeFrame().NbCells;
+			return cells / LATTICE_THREADS + (cells % LATTICE_THREADS != 0 ? 1 : 0);
+		}
+
+		// The stock lattice by its type: an heir may place its particles in another way.
+		bool describeFieldOf(const Group& group, GpuFieldDesc& desc, std::string& reason)
+		{
+			ParticleField* const field = group.getParticleField().get();
+			if (IGpuField* described = dynamic_cast<IGpuField*>(field))
+				return described->describeField(group, desc, reason);
+			reason = "particle field " + className(field);
+			if (typeid(*field) != typeid(LatticeField))
+				return false;
+			const LatticeField& lattice = static_cast<const LatticeField&>(*field);
+			if (latticeGroups(lattice) > MAX_DISPATCH_GROUPS)
+			{
+				reason += " with more cells than one dispatch takes";
+				return false;
+			}
+			IRRGpuGroupBackend::describeLattice(lattice, desc);
+			return true;
+		}
+	}
+
 	/////////////////////
 	// GpuEligibility  //
 	/////////////////////
@@ -457,16 +581,24 @@ namespace IRR
 	GpuEligibility::Result GpuEligibility::check(const Group& group, irr::video::IVideoDriver* driver)
 	{
 		Result r = { false, "" };
+		if (const ParticleField* field = group.getParticleField().get())
+		{
+			GpuFieldDesc fieldDesc;
+			if (!describeFieldOf(group, fieldDesc, r.reason)) return r;
+			if (group.getNbModifiers() > 0) { r.reason = "modifier " + className(group.getModifier(0).get()) + " on a particle field"; return r; }
+			if (field->hasBirths() && (group.getBirthAction() || group.getDeathAction())) { r.reason = "an action on a particle field"; return r; }
+		}
 		if (!driver || !driver->queryFeature(irr::video::EVDF_BOUND_COMPUTE_PIPELINE)) { r.reason = "driver has no bound compute pipeline"; return r; }
 
 		const Renderer* rend = group.getRenderer().get();
-		const IRRQuadRenderer* quad = dynamic_cast<const IRRQuadRenderer*>(rend);
-		const bool pointOrLine = dynamic_cast<const IRRPointRenderer*>(rend) != NULL || dynamic_cast<const IRRLineRenderer*>(rend) != NULL;
-		if (!quad && !pointOrLine) { r.reason = "renderer is not an IRRQuadRenderer, IRRPointRenderer or IRRLineRenderer"; return r; }
-		if (quad && quad->getTexturingMode() == TEXTURE_MODE_3D) { r.reason = "3D texturing"; return r; }
-		// A line emits two instance entries per particle, which the 1:1 sort key layout cannot express.
-		if (dynamic_cast<const IRRLineRenderer*>(rend) && group.isSortingEnabled()) { r.reason = "sorted IRRLineRenderer"; return r; }
-
+		const IGpuRecordRenderer* recordRenderer = dynamic_cast<const IGpuRecordRenderer*>(rend);
+		if (!recordRenderer) { r.reason = "renderer " + className(rend) + " is not an IGpuRecordRenderer"; return r; }
+		GpuRecordDesc desc;
+		if (!recordRenderer->describeRecords(group, desc, r.reason)) return r;
+		if (!desc.sortable && group.isSortingEnabled()) { r.reason = "sorted " + className(rend); return r; }
+		if (desc.compactKernel < 0 && desc.kind > GPU_RECORD_TRAIL) { r.reason = className(rend) + " names neither a known record kind nor a compaction kernel"; return r; }
+		if (desc.kind == GPU_RECORD_TRAIL && group.getParticleField()) { r.reason = "trails on a particle field"; return r; }
+		if (desc.kind == GPU_RECORD_TRAIL && !ensureTrailKernels(driver)) { r.reason = "the trail kernels did not compile"; return r; }
 
 		if (!GpuDescriptorSet::isSupportedAction(group.getBirthAction().get())) { r.reason = "birth action " + className(group.getBirthAction().get()); return r; }
 		if (!GpuDescriptorSet::isSupportedAction(group.getDeathAction().get())) { r.reason = "death action " + className(group.getDeathAction().get()); return r; }
@@ -497,7 +629,7 @@ namespace IRR
 				continue;
 			}
 			if (!GpuDescriptorSet::isSupportedModifier(m)) { r.reason = "modifier " + className(m); return r; }
-			if (dynamic_cast<const RandomForce*>(m) && ++datasetModifiers > 2) { r.reason = "more than 2 RandomForce"; return r; }
+			if (keepsParticleData(m) && ++datasetModifiers > 2) { r.reason = "more than 2 RandomForce or DomainForce"; return r; }
 			const ZonedModifier* zm = dynamic_cast<const ZonedModifier*>(m);
 			if (zm && zm->getZone() && !GpuDescriptorSet::isSupportedZone(zm->getZone().get())) { r.reason = "zone " + className(zm->getZone().get()); return r; }
 		}
@@ -522,9 +654,6 @@ namespace IRR
 		renderLock(renderLock),
 		attached(NULL),
 		discarding(false),
-		rendererKind(RENDERER_QUAD),
-		instancesPerParticle(1),
-		indicesPerInstance(6),
 		capacity(0),
 		tick(0),
 		lastStructureRevision(0),
@@ -535,11 +664,12 @@ namespace IRR
 		countReadbackPending(false),
 		shadowReadbackPending(false),
 		particles(NULL), interp(NULL), modData(NULL), deadStack(NULL), counters(NULL), instances(NULL), indirectArgs(NULL),
-		sortKeys(NULL), instancesSorted(NULL), domainBuffer(NULL), sortSize(0),
+		sortKeys(NULL), instancesSorted(NULL), domainBuffer(NULL), forceDomainBuffer(NULL), sortSize(0),
 		emitterBuffer(NULL), zoneBuffer(NULL), modifierBuffer(NULL), interpolatorBuffer(NULL),
 		graphKeyBuffer(NULL), bornPrefixBuffer(NULL), manualBirthBuffer(NULL),
 		emissionBuffer(NULL), emissionRequests(NULL), emissionCounter(NULL),
 		cellCounts(NULL), cellStarts(NULL), cellList(NULL), gridBlockSums(NULL),
+		trailLinks(NULL), trailNext(NULL), trailHeads(NULL), trailRowBuffer(NULL), trailEmitterBuffer(NULL),
 		emissionCapacity(0), emissionReadbackPending(false), emissionShadowReady(false), hostCopiesReleased(false), aabbValid(false), countStaleTicks(0)
 	{
 		std::memset(countShadow, 0, sizeof(countShadow));
@@ -556,17 +686,31 @@ namespace IRR
 		releaseBuffers();
 	}
 
-	bool IRRGpuGroupBackend::debugReadInstances(std::vector<PartiCleVertice>& out) const
+	const IRRGpuGroupBackend::TickConstants* IRRGpuGroupBackend::getCurrentTick()
+	{
+		return g_currentConstants;
+	}
+
+	bool IRRGpuGroupBackend::debugReadRecords(std::vector<unsigned char>& out) const
 	{
 		if (!attached || !instances || !counters) return false;
 		LockScope scope(renderLock);
 		counters->downloadFromGPU();
 		const unsigned int count = ((const unsigned int*)counters->getBufferPointer())[0];
-		irr::scene::ComputeBuffer<PartiCleVertice>* stream = attached->isSortingEnabled() ? instancesSorted : instances;
+		irr::scene::ComputeBuffer<unsigned int>* stream = attached->isSortingEnabled() ? instancesSorted : instances;
 		stream->downloadFromGPU();
-		const unsigned int maxInstances = capacity * instancesPerParticle;
-		const unsigned int n = count < maxInstances ? count : maxInstances;
-		out.assign((const PartiCleVertice*)stream->getBufferPointer(), (const PartiCleVertice*)stream->getBufferPointer() + n);
+		const unsigned int maxRecords = capacity * records.recordsPerParticle;
+		const size_t bytes = (size_t)(count < maxRecords ? count : maxRecords) * records.stride;
+		out.assign((const unsigned char*)stream->getBufferPointer(), (const unsigned char*)stream->getBufferPointer() + bytes);
+		return true;
+	}
+
+	bool IRRGpuGroupBackend::debugReadInstances(std::vector<PartiCleVertice>& out) const
+	{
+		std::vector<unsigned char> bytes;
+		if (records.stride != sizeof(PartiCleVertice) || !debugReadRecords(bytes)) return false;
+		const PartiCleVertice* first = (const PartiCleVertice*)bytes.data();
+		out.assign(first, first + bytes.size() / sizeof(PartiCleVertice));
 		return true;
 	}
 
@@ -663,11 +807,16 @@ namespace IRR
 		k.gridPrefixFinal = gpu->addComputeShaderFromFile(collideFile, "csGridPrefixFinal", irr::video::ECST_CS_5_0, NULL); // reads no SparkCollideTick member
 		k.gridScatter = gpu->addComputeShaderFromFile(collideFile, "csGridScatter", irr::video::ECST_CS_5_0, new SparkGridSlotCallback());
 		k.collide = gpu->addComputeShaderFromFile(collideFile, "csCollide", irr::video::ECST_CS_5_0, new SparkCollideCallback());
+		const irr::io::path fieldFile = "media/shaders/SparkLattice.hlsl";
+		k.fieldClear = gpu->addComputeShaderFromFile(fieldFile, "csFieldClear", irr::video::ECST_CS_5_0, new SparkFieldClearCallback());
+		k.lattice = gpu->addComputeShaderFromFile(fieldFile, "csLattice", irr::video::ECST_CS_5_0, new SparkLatticeCallback());
 		k.rendererCount = driver->getMaterialRendererCount();
 		if (!k.ok())
 			SPK_LOG_ERROR("IRRGpuGroupBackend - SparkParticles.hlsl failed to compile, GPU simulation disabled for this driver");
 		if (k.ok() && g_fastKernelsEnabled)
 			ensureFastKernels(driver); // now, not at the first dispatch
+		if (k.ok())
+			ensureTrailKernels(driver);
 		return k.ok();
 	}
 
@@ -675,30 +824,88 @@ namespace IRR
 	{
 		dropBuffer(particles); dropBuffer(interp); dropBuffer(modData); dropBuffer(deadStack); dropBuffer(counters);
 		dropBuffer(instances); dropBuffer(indirectArgs);
-		dropBuffer(sortKeys); dropBuffer(instancesSorted); dropBuffer(domainBuffer);
+		dropBuffer(sortKeys); dropBuffer(instancesSorted); dropBuffer(domainBuffer); dropBuffer(forceDomainBuffer);
 		dropBuffer(emitterBuffer); dropBuffer(zoneBuffer); dropBuffer(modifierBuffer); dropBuffer(interpolatorBuffer);
 		dropBuffer(graphKeyBuffer); dropBuffer(bornPrefixBuffer); dropBuffer(manualBirthBuffer);
 		dropBuffer(emissionBuffer); dropBuffer(emissionRequests); dropBuffer(emissionCounter);
 		dropBuffer(cellCounts); dropBuffer(cellStarts); dropBuffer(cellList); dropBuffer(gridBlockSums);
+		dropBuffer(trailLinks); dropBuffer(trailNext); dropBuffer(trailHeads); dropBuffer(trailRowBuffer); dropBuffer(trailEmitterBuffer);
 		emissionCapacity = 0;
 		emissionTargets.clear();
+		fieldDesc = GpuFieldDesc();
 		countReadbackPending = shadowReadbackPending = emissionReadbackPending = emissionShadowReady = false;
 	}
 
 	template<typename T>
 	void IRRGpuGroupBackend::setBufferData(irr::scene::ComputeBuffer<T>* buffer, const std::vector<T>& data)
 	{
-		const size_t n = data.empty() ? 1 : data.size();
+		setBufferData(buffer, data.data(), data.size());
+	}
+
+	template<typename T>
+	void IRRGpuGroupBackend::setBufferData(irr::scene::ComputeBuffer<T>* buffer, const T* data, size_t nb)
+	{
+		const size_t n = nb == 0 ? 1 : nb;
 		if (buffer->getStructureCount() != n)
 			buffer->set_used((irr::u32)n);
-		if (data.empty())
+		if (nb == 0)
 		{
 			T zero; std::memset(&zero, 0, sizeof(T));
 			buffer->SetElement(0, zero);
 		}
 		else
-			std::memcpy(buffer->getBufferPointer(), &data[0], data.size() * sizeof(T));
+			std::memcpy(buffer->getBufferPointer(), data, nb * sizeof(T));
 		buffer->setDirty();
+	}
+
+	void IRRGpuGroupBackend::describeLattice(const LatticeField& field, GpuFieldDesc& desc)
+	{
+		struct Buffers
+		{
+			irr::scene::ComputeBuffer<LatticeLaw::LatticeFrame>* frame = NULL;
+			irr::scene::ComputeBuffer<LatticeLaw::LatticeBox>* boxes = NULL;
+			~Buffers() { dropBuffer(frame); dropBuffer(boxes); }
+		};
+		const std::shared_ptr<Buffers> buffers = std::make_shared<Buffers>();
+		const LatticeField* const lattice = &field;
+		desc.kernel = -1;
+		desc.bind = [buffers, lattice](irr::video::IVideoDriver* driver) -> irr::s32
+		{
+			if (!buffers->frame)
+			{
+				buffers->frame = makeBuffer<LatticeLaw::LatticeFrame>(1, irr::video::EHBF_COMPUTE_STRUCTURED);
+				buffers->boxes = makeBuffer<LatticeLaw::LatticeBox>(1, irr::video::EHBF_COMPUTE_STRUCTURED);
+			}
+			const unsigned int groups = latticeGroups(*lattice);
+			if (groups > MAX_DISPATCH_GROUPS)
+				return -1;
+			setBufferData(buffers->frame, std::vector<LatticeLaw::LatticeFrame>(1, lattice->getLatticeFrame()));
+			setBufferData(buffers->boxes, lattice->getLatticeBoxes());
+			driver->bindComputeBuffer(7, buffers->frame, irr::video::EHBT_SHADER_RESOURCE);
+			driver->bindComputeBuffer(8, buffers->boxes, irr::video::EHBT_SHADER_RESOURCE);
+			return (irr::s32)groups;
+		};
+	}
+
+	bool IRRGpuGroupBackend::dispatchField()
+	{
+		const Kernels& k = g_kernels[driver];
+		irr::video::SMaterial mat;
+		mat.MaterialType = (irr::video::E_MATERIAL_TYPE)k.fieldClear;
+		driver->setMaterial(mat);
+		driver->dispatchComputeShaderBound(irr::core::vector3d<irr::u32>((capacity + UPDATE_THREADS - 1) / UPDATE_THREADS, 1, 1));
+		driver->computeBarrierAll();
+		bindCommon(driver);
+		const irr::s32 groups = fieldDesc.bind ? fieldDesc.bind(driver) : -1;
+		if (groups > 0)
+		{
+			mat.MaterialType = (irr::video::E_MATERIAL_TYPE)(fieldDesc.kernel >= 0 ? fieldDesc.kernel : k.lattice);
+			driver->setMaterial(mat);
+			driver->dispatchComputeShaderBound(irr::core::vector3d<irr::u32>((irr::u32)groups, 1, 1));
+			driver->computeBarrierAll();
+			bindCommon(driver);
+		}
+		return groups >= 0;
 	}
 
 	bool IRRGpuGroupBackend::datasetModifierSlot(Group& group, const Modifier* modifier, unsigned int& slot) const
@@ -707,7 +914,7 @@ namespace IRR
 		for (size_t i = 0; i < group.getNbSortedModifiers(); ++i)
 		{
 			const Modifier* m = group.getSortedModifier(i);
-			if (!dynamic_cast<const RandomForce*>(m)) continue;
+			if (!keepsParticleData(m)) continue;
 			if (m == modifier) { slot = next; return true; }
 			++next;
 		}
@@ -720,26 +927,12 @@ namespace IRR
 		capacity = (unsigned int)group.getCapacity();
 		if (capacity == 0) return false;
 
-		// Matches the CPU renderers' NB_VERTICES/INDICES_PER_PARTICLE and primitive type.
-		const Renderer* rend = group.getRenderer().get();
-		if (dynamic_cast<const IRRLineRenderer*>(rend))
-		{
-			rendererKind = RENDERER_LINE;
-			instancesPerParticle = 2;
-			indicesPerInstance = 1;
-		}
-		else if (dynamic_cast<const IRRPointRenderer*>(rend))
-		{
-			rendererKind = RENDERER_POINT;
-			instancesPerParticle = 1;
-			indicesPerInstance = 1;
-		}
-		else
-		{
-			rendererKind = RENDERER_QUAD;
-			instancesPerParticle = 1;
-			indicesPerInstance = 6;
-		}
+		records = GpuRecordDesc();
+		const IGpuRecordRenderer* recordRenderer = dynamic_cast<const IGpuRecordRenderer*>(group.getRenderer().get());
+		std::string reason;
+		if (!recordRenderer || !recordRenderer->describeRecords(group, records, reason)) return false;
+		if (group.getParticleField() && !describeFieldOf(group, fieldDesc, reason)) return false;
+		const size_t recordWords = (size_t)capacity * records.recordsPerParticle * (records.stride / 4);
 
 		hasInterpData = false;
 		if (dynamic_cast<const ColorRandomInterpolator*>(group.getColorInterpolator().get()) || dynamic_cast<const ColorGraphInterpolator*>(group.getColorInterpolator().get()))
@@ -752,7 +945,7 @@ namespace IRR
 		}
 		hasModData = false;
 		for (size_t i = 0; i < group.getNbModifiers(); ++i)
-			if (dynamic_cast<const RandomForce*>(group.getModifier(i).get()))
+			if (keepsParticleData(group.getModifier(i).get()))
 				hasModData = true;
 
 		const irr::u32 structured = irr::video::EHBF_COMPUTE_STRUCTURED;
@@ -761,17 +954,17 @@ namespace IRR
 		modData = makeBuffer<GpuModifierData>(hasModData ? capacity : 1, structured);
 		deadStack = makeBuffer<unsigned int>(capacity + 1, structured);
 		counters = makeBuffer<unsigned int>(8, structured);
-		instances = makeBuffer<PartiCleVertice>(capacity * instancesPerParticle, irr::video::EHBF_VERTEX_ADDITIONAL_BIND);
+		instances = makeBuffer<unsigned int>(recordWords, irr::video::EHBF_VERTEX_ADDITIONAL_BIND);
 		indirectArgs = makeBuffer<unsigned int>(5, irr::video::EHBF_DRAW_INDIRECT_ARGS);
 		{
 			std::vector<unsigned int> args(5, 0);
-			args[0] = indicesPerInstance;
+			args[0] = records.indicesPerRecord;
 			setBufferData(indirectArgs, args);
 		}
 		// enableSorting bumps the structure revision, which reallocates; no sort pass, no sort buffers.
 		sortSize = nextPow2(capacity);
 		sortKeys = makeBuffer<GpuSortKey>(group.isSortingEnabled() ? sortSize : 1, structured);
-		instancesSorted = makeBuffer<PartiCleVertice>(group.isSortingEnabled() ? capacity * instancesPerParticle : 1, irr::video::EHBF_VERTEX_ADDITIONAL_BIND);
+		instancesSorted = makeBuffer<unsigned int>(group.isSortingEnabled() ? recordWords : records.stride / 4, irr::video::EHBF_VERTEX_ADDITIONAL_BIND);
 		domainBuffer = makeBuffer<GpuDomain>(DisplacementField::MAX_DOMAINS, structured);
 		emitterBuffer = makeBuffer<GpuEmitterDesc>(1, structured);
 		zoneBuffer = makeBuffer<GpuZoneDesc>(1, structured);
@@ -787,6 +980,14 @@ namespace IRR
 			cellStarts = makeBuffer<unsigned int>(GPU_GRID_CELLS, structured);
 			cellList = makeBuffer<unsigned int>(capacity, structured);
 			gridBlockSums = makeBuffer<unsigned int>(GPU_GRID_BLOCKS, structured);
+		}
+		if (records.kind == GPU_RECORD_TRAIL)
+		{
+			trailLinks = makeBuffer<GpuTrailLink>(capacity, structured);
+			trailNext = makeBuffer<unsigned int>(capacity, structured);
+			trailHeads = makeBuffer<unsigned int>(capacity, structured);
+			trailRowBuffer = makeBuffer<GpuTrailRow>(1, structured);
+			trailEmitterBuffer = makeBuffer<unsigned int>(1, structured);
 		}
 		emissionCapacity = 0;
 		if (groupHasEmissions(group))
@@ -828,6 +1029,9 @@ namespace IRR
 		if (instancesSorted) instancesSorted->releaseHostCopy();
 		if (sortKeys) sortKeys->releaseHostCopy();
 		if (cellList) cellList->releaseHostCopy();
+		if (trailLinks) trailLinks->releaseHostCopy();
+		if (trailNext) trailNext->releaseHostCopy();
+		if (trailHeads) trailHeads->releaseHostCopy();
 		hostCopiesReleased = true;
 	}
 
@@ -905,13 +1109,17 @@ namespace IRR
 		std::memset(&data, 0, sizeof(data));
 		for (size_t m = 0; m < group.getNbModifiers(); ++m)
 		{
-			const RandomForce* rf = dynamic_cast<const RandomForce*>(group.getModifier(m).get());
-			if (!rf) continue;
+			const Modifier* modifier = group.getModifier(m).get();
 			unsigned int slot = 0;
-			if (!datasetModifierSlot(group, rf, slot) || slot > 1) continue;
+			if (!datasetModifierSlot(group, modifier, slot) || slot > 1) continue;
 			DataSet* ds = group.getModifierDataSet(group.getModifier(m));
 			if (!ds || !ds->isInitialized()) continue;
 			float* dst = slot == 0 ? data.a : data.b;
+			if (dynamic_cast<const DomainForce*>(modifier))
+			{
+				dst[0] = SPK_GET_DATA(FloatArrayData, ds, 0)[i];
+				continue;
+			}
 			const Vector3D& f = SPK_GET_DATA(Vector3DArrayData, ds, 0)[i];
 			dst[0] = f.x; dst[1] = f.y; dst[2] = f.z;
 			dst[3] = SPK_GET_DATA(FloatArrayData, ds, 1)[i];
@@ -922,13 +1130,17 @@ namespace IRR
 	{
 		for (size_t m = 0; m < group.getNbModifiers(); ++m)
 		{
-			const RandomForce* rf = dynamic_cast<const RandomForce*>(group.getModifier(m).get());
-			if (!rf) continue;
+			const Modifier* modifier = group.getModifier(m).get();
 			unsigned int slot = 0;
-			if (!datasetModifierSlot(group, rf, slot) || slot > 1) continue;
+			if (!datasetModifierSlot(group, modifier, slot) || slot > 1) continue;
 			DataSet* ds = group.getModifierDataSet(group.getModifier(m));
 			if (!ds || !ds->isInitialized()) continue;
 			const float* src = slot == 0 ? data.a : data.b;
+			if (dynamic_cast<const DomainForce*>(modifier))
+			{
+				SPK_GET_DATA(FloatArrayData, ds, 0)[i] = src[0];
+				continue;
+			}
 			SPK_GET_DATA(Vector3DArrayData, ds, 0)[i].set(src[0], src[1], src[2]);
 			SPK_GET_DATA(FloatArrayData, ds, 1)[i] = src[3];
 		}
@@ -992,6 +1204,7 @@ namespace IRR
 				if (i < nb) packModData(group, i, m[i]); else std::memset(&m[i], 0, sizeof(GpuModifierData));
 			modData->setDirty();
 		}
+		uploadTrails(group);
 		std::vector<unsigned int> zero(8, 0);
 		zero[1] = (unsigned int)nb;
 		setBufferData(counters, zero);
@@ -1002,7 +1215,7 @@ namespace IRR
 		return true;
 	}
 
-	void IRRGpuGroupBackend::unpackToGroup(Group& group, const GpuParticle* p, size_t np, const GpuInterpSlots* s, size_t ns, const GpuModifierData* m, size_t nm)
+	void IRRGpuGroupBackend::unpackToGroup(Group& group, const GpuParticle* p, size_t np, const GpuInterpSlots* s, size_t ns, const GpuModifierData* m, size_t nm, std::vector<unsigned int>* moved)
 	{
 		GroupParticleView v = group.acquireParticleView();
 		size_t j = 0;
@@ -1023,6 +1236,7 @@ namespace IRR
 			if (hasInterpData && i < ns) unpackInterpSlot(group, j, s[i]);
 			if (hasModData && i < nm) unpackModData(group, j, m[i]);
 			++j;
+			if (moved) (*moved)[i] = (unsigned int)j;
 		}
 		group.setNbParticles(j);
 	}
@@ -1037,7 +1251,19 @@ namespace IRR
 		const GpuParticle* p = (const GpuParticle*)particles->getBufferPointer();
 		const GpuInterpSlots* s = hasInterpData ? (const GpuInterpSlots*)interp->getBufferPointer() : NULL;
 		const GpuModifierData* m = hasModData ? (const GpuModifierData*)modData->getBufferPointer() : NULL;
-		unpackToGroup(group, p, p ? particles->getStructureCount() : 0, s, s ? interp->getStructureCount() : 0, m, m ? modData->getStructureCount() : 0);
+		std::vector<unsigned int> moved(trailLinks ? capacity : 0, 0);
+		unpackToGroup(group, p, p ? particles->getStructureCount() : 0, s, s ? interp->getStructureCount() : 0, m, m ? modData->getStructureCount() : 0, trailLinks ? &moved : NULL);
+		if (TrailData* trails = trailsOf(group))
+		{
+			trailLinks->downloadFromGPU();
+			trailNext->downloadFromGPU();
+			trailHeads->downloadFromGPU();
+			const GpuTrailLink* links = (const GpuTrailLink*)trailLinks->getBufferPointer();
+			const unsigned int* next = (const unsigned int*)trailNext->getBufferPointer();
+			const unsigned int* heads = (const unsigned int*)trailHeads->getBufferPointer();
+			if (p && links && next && heads)
+				trails->takeLinks(group, links, next, heads, moved);
+		}
 		countReadbackPending = shadowReadbackPending = false;
 		if (hostCopiesReleased)
 			releaseHostCopies();
@@ -1053,6 +1279,7 @@ namespace IRR
 		if (!allocateBuffers(group)) return false;
 		attached = &group;
 		tick = 0;
+		refusal.clear();
 		lastStructureRevision = group.getStructureRevision();
 		lastEmitterRevision = group.getEmitterRevision();
 		pendingBirths.clear();
@@ -1099,15 +1326,53 @@ namespace IRR
 		}
 	}
 
+	TrailData* IRRGpuGroupBackend::trailsOf(Group& group) const
+	{
+		return trailLinks && dynamic_cast<IRRTrailRenderer*>(group.getRenderer().get()) ? IRRTrailRenderer::getTrails(group.getRendererDataSet()) : NULL;
+	}
+
+	void IRRGpuGroupBackend::uploadTrails(Group& group)
+	{
+		if (!trailLinks) return;
+		TrailData* trails = trailsOf(group);
+		// Links of particles in another order would join strangers.
+		if (trails && !trails->linksMatch)
+			trails->dropLinks();
+		const TrailData none(trails ? 0 : capacity);
+		const TrailData& from = trails ? *trails : none;
+		setBufferData(trailLinks, from.links);
+		setBufferData(trailNext, from.nextOf);
+		setBufferData(trailHeads, from.heads);
+	}
+
+	void IRRGpuGroupBackend::compileTrailBirths(Group& group, std::vector<Vector3D>& lastPoints)
+	{
+		TrailData* trails = trailsOf(group);
+		if (!trails)
+			return;
+		// From now on only a download knows which slot is whose.
+		trails->linksMatch = false;
+		const size_t firstStopped = trails->getFirstStopped();
+		lastPoints.resize(trails->birthRows.size() - firstStopped);
+		forEachRange(lastPoints.size(), [&](size_t, size_t first, size_t last)
+		{
+			for (size_t i = first; i < last; ++i)
+			{
+				const float* p = trails->rows[trails->birthRows[firstStopped + i] - 1].position;
+				lastPoints[i] = Vector3D(p[0], p[1], p[2]);
+			}
+		});
+		setBufferData(trailRowBuffer, trails->rows);
+		setBufferData(trailEmitterBuffer, trails->birthRows);
+	}
+
 	bool IRRGpuGroupBackend::compileDescriptors(Group& group, const GroupBirthPlan& births, unsigned int& nbManual)
 	{
 		descriptors.clear();
-		std::vector<unsigned int> prefix(births.nbEmitters + 1, 0);
-		for (size_t i = 0; i < births.nbEmitters; ++i)
-		{
-			descriptors.addEmitter(births.emitters[i]);
-			prefix[i + 1] = prefix[i] + (unsigned int)births.nbBorn[i];
-		}
+		descriptors.reserveBearing(births.nbEmitters);
+		std::vector<Vector3D> lastPoints;
+		if (records.kind == GPU_RECORD_TRAIL)
+			compileTrailBirths(group, lastPoints);
 
 		for (size_t i = 0; i < group.getNbSortedModifiers(); ++i)
 		{
@@ -1151,13 +1416,19 @@ namespace IRR
 		}
 		pendingBirths.clear();
 		nbManual = (unsigned int)requests.size();
+		descriptors.setBearing(births.emitters, lastPoints);
 
 		setBufferData(emitterBuffer, descriptors.emitters);
 		setBufferData(zoneBuffer, descriptors.zones);
 		setBufferData(modifierBuffer, descriptors.modifiers);
+		if (!descriptors.forceDomains.empty() && !forceDomainBuffer)
+			forceDomainBuffer = makeBuffer<GpuForceDomain>(1, irr::video::EHBF_COMPUTE_STRUCTURED);
+		if (forceDomainBuffer)
+			setBufferData(forceDomainBuffer, descriptors.forceDomains);
 		setBufferData(interpolatorBuffer, descriptors.interpolators);
 		setBufferData(graphKeyBuffer, descriptors.graphKeys);
-		setBufferData(bornPrefixBuffer, prefix);
+		const unsigned int none = 0;
+		setBufferData(bornPrefixBuffer, births.nbEmitters ? births.firstBirth : &none, births.nbEmitters + 1);
 		setBufferData(manualBirthBuffer, requests);
 		setBufferData(emissionBuffer, descriptors.emissions);
 		return true;
@@ -1170,7 +1441,7 @@ namespace IRR
 		c.deltaTime = deltaTime;
 		c.capacity = capacity;
 		c.tick = tick;
-		c.nbBorn = (unsigned int)births.nbAutoBorn;
+		c.nbBorn = births.nbEmitters ? births.firstBirth[births.nbEmitters] : 0;
 		c.nbEmitters = (unsigned int)births.nbEmitters;
 		c.nbModifiers = (unsigned int)descriptors.modifiers.size();
 		c.flags = 0;
@@ -1193,7 +1464,12 @@ namespace IRR
 		c.enabledParamMask = 0;
 		for (size_t p = 0; p < 5; ++p) if (group.isEnabled((Param)p)) c.enabledParamMask |= 1u << p;
 		c.nbManualBirths = nbManual;
-		c.indicesPerInstance = indicesPerInstance;
+		c.indicesPerInstance = records.indicesPerRecord;
+		const IRRTrailRenderer* trail = dynamic_cast<const IRRTrailRenderer*>(group.getRenderer().get());
+		const TrailData* trails = trailsOf(group);
+		c.trailClock = trails ? trails->getClock() : 0.0f;
+		c.maxPieceLength = trail ? trail->getMaxPieceLength() : 0.0f;
+		c.nbTrailEmitters = trail ? c.nbEmitters : 0;
 		const IRRLineRenderer* line = dynamic_cast<const IRRLineRenderer*>(group.getRenderer().get());
 		c.lineLength = line ? line->getLength() : 1.0f;
 		c.sortSize = sortSize;
@@ -1258,6 +1534,16 @@ namespace IRR
 		driver->bindComputeBuffer(4, graphKeyBuffer, irr::video::EHBT_SHADER_RESOURCE);
 		driver->bindComputeBuffer(5, bornPrefixBuffer, irr::video::EHBT_SHADER_RESOURCE);
 		driver->bindComputeBuffer(6, manualBirthBuffer, irr::video::EHBT_SHADER_RESOURCE);
+		if (forceDomainBuffer)
+			driver->bindComputeBuffer(11, forceDomainBuffer, irr::video::EHBT_SHADER_RESOURCE);
+	}
+
+	void IRRGpuGroupBackend::bindTrails()
+	{
+		driver->bindComputeBuffer(7, trailLinks, irr::video::EHBT_SHADER_RESOURCE);
+		driver->bindComputeBuffer(8, trailNext, irr::video::EHBT_SHADER_RESOURCE);
+		driver->bindComputeBuffer(9, trailHeads, irr::video::EHBT_SHADER_RESOURCE);
+		driver->bindComputeBuffer(10, trailRowBuffer, irr::video::EHBT_SHADER_RESOURCE);
 	}
 
 	void IRRGpuGroupBackend::dispatchEmissions(irr::s32 resetKernel, irr::s32 emitKernel)
@@ -1364,6 +1650,7 @@ namespace IRR
 			GpuEligibility::Result r = GpuEligibility::check(group, driver);
 			if (!r.ok)
 			{
+				refusal = r.reason;
 				SPK_LOG_WARNING("IRRGpuGroupBackend - group no longer GPU eligible: " << r.reason);
 				return false;
 			}
@@ -1381,6 +1668,7 @@ namespace IRR
 				GpuEligibility::Result r = GpuEligibility::check(group, driver);
 				if (!r.ok)
 				{
+					refusal = r.reason;
 					SPK_LOG_WARNING("IRRGpuGroupBackend - group no longer GPU eligible: " << r.reason);
 					return false;
 				}
@@ -1398,6 +1686,8 @@ namespace IRR
 			emissionShadowReady = false;
 		}
 
+		const TrailKernels* trails = records.kind == GPU_RECORD_TRAIL ? ensureTrailKernels(driver) : NULL;
+		if (records.kind == GPU_RECORD_TRAIL && !trails) return false;
 		unsigned int nbManual = 0;
 		if (!compileDescriptors(group, births, nbManual))
 			return false;
@@ -1424,45 +1714,80 @@ namespace IRR
 		driver->computeBarrierAll();
 		bindCommon(driver);
 
-		mat.MaterialType = (irr::video::E_MATERIAL_TYPE)k.updatePre;
-		driver->setMaterial(mat);
-		driver->dispatchComputeShaderBound(perSlot);
-		driver->computeBarrierAll();
-
 		const FastKernels* fast = g_fastKernelsEnabled ? ensureFastKernels(driver) : NULL;
-		if (descriptors.hasCollider)
+		if (group.getParticleField())
 		{
-			if (fast)
-				dispatchCollide(k.gridClear, k.gridCount, fast->gridPrefixBlock, fast->gridPrefixFinal, k.gridScatter, k.collide, true);
-			else
-				dispatchCollide(k.gridClear, k.gridCount, k.gridPrefixBlock, k.gridPrefixFinal, k.gridScatter, k.collide);
+			if (!dispatchField())
+			{
+				driver->unbindComputeResources();
+				g_currentConstants = NULL;
+				return false;
+			}
 		}
-
-		bindCommon(driver);
-		mat.MaterialType = (irr::video::E_MATERIAL_TYPE)k.updatePost;
-		driver->setMaterial(mat);
-		driver->dispatchComputeShaderBound(perSlot);
-		driver->computeBarrierAll();
-		bindCommon(driver);
-
-		// Before csBirth recycles a dead slot: it would zero the event marker the post pass just set.
-		if (emissionCapacity > 0 && !descriptors.emissions.empty())
+		else
 		{
-			dispatchEmissions(k.resetRequests, k.emitRequests);
-			bindCommon(driver);
-		}
-
-		if (nbBirths > 0)
-		{
-			mat.MaterialType = (irr::video::E_MATERIAL_TYPE)k.birth;
+			mat.MaterialType = (irr::video::E_MATERIAL_TYPE)k.updatePre;
 			driver->setMaterial(mat);
-			driver->dispatchComputeShaderBound(irr::core::vector3d<irr::u32>((nbBirths + BIRTH_THREADS - 1) / BIRTH_THREADS, 1, 1));
+			driver->dispatchComputeShaderBound(perSlot);
+			driver->computeBarrierAll();
+
+			if (descriptors.hasCollider)
+			{
+				if (fast)
+					dispatchCollide(k.gridClear, k.gridCount, fast->gridPrefixBlock, fast->gridPrefixFinal, k.gridScatter, k.collide, true);
+				else
+					dispatchCollide(k.gridClear, k.gridCount, k.gridPrefixBlock, k.gridPrefixFinal, k.gridScatter, k.collide);
+			}
+
+			bindCommon(driver);
+			mat.MaterialType = (irr::video::E_MATERIAL_TYPE)k.updatePost;
+			driver->setMaterial(mat);
+			driver->dispatchComputeShaderBound(perSlot);
 			driver->computeBarrierAll();
 			bindCommon(driver);
+
+			// Before csBirth recycles a dead slot: it would zero the event marker the post pass just set.
+			if (emissionCapacity > 0 && !descriptors.emissions.empty())
+			{
+				dispatchEmissions(k.resetRequests, k.emitRequests);
+				bindCommon(driver);
+			}
+
+			if (nbBirths > 0)
+			{
+				mat.MaterialType = (irr::video::E_MATERIAL_TYPE)k.birth;
+				driver->setMaterial(mat);
+				driver->dispatchComputeShaderBound(irr::core::vector3d<irr::u32>((nbBirths + BIRTH_THREADS - 1) / BIRTH_THREADS, 1, 1));
+				driver->computeBarrierAll();
+				bindCommon(driver);
+			}
 		}
 
-		const irr::s32 compact = rendererKind == RENDERER_LINE ? k.compactLine
-			: rendererKind == RENDERER_POINT ? k.compactPoint : k.compactQuad;
+		if (trails)
+		{
+			if (nbBirths > 0)
+			{
+				// Own register layout (u0-u3, t0-t1), so the tick's 8 UAV slots are not exceeded.
+				driver->unbindComputeResources();
+				driver->bindComputeBuffer(0, particles, irr::video::EHBT_COMPUTE);
+				driver->bindComputeBuffer(1, trailLinks, irr::video::EHBT_COMPUTE);
+				driver->bindComputeBuffer(2, trailNext, irr::video::EHBT_COMPUTE);
+				driver->bindComputeBuffer(3, trailHeads, irr::video::EHBT_COMPUTE);
+				driver->bindComputeBuffer(0, trailRowBuffer, irr::video::EHBT_SHADER_RESOURCE);
+				driver->bindComputeBuffer(1, trailEmitterBuffer, irr::video::EHBT_SHADER_RESOURCE);
+				mat.MaterialType = (irr::video::E_MATERIAL_TYPE)trails->link;
+				driver->setMaterial(mat);
+				driver->dispatchComputeShaderBound(perSlot);
+				driver->computeBarrierAll();
+				driver->unbindComputeResources();
+				bindCommon(driver);
+			}
+			bindTrails();
+		}
+
+		const irr::s32 compact = records.compactKernel >= 0 ? records.compactKernel : trails ? trails->compact
+			: records.kind == GPU_RECORD_LINE ? k.compactLine
+			: records.kind == GPU_RECORD_POINT ? k.compactPoint : k.compactQuad;
 		mat.MaterialType = (irr::video::E_MATERIAL_TYPE)compact;
 		driver->setMaterial(mat);
 		driver->dispatchComputeShaderBound(perSlot);
@@ -1564,6 +1889,7 @@ namespace IRR
 				bool got = driver->tryReadComputeBuffer(particles, prevSlot, &shadowParticles[0], capacity * sizeof(GpuParticle), false);
 				if (got && hasInterpData) driver->tryReadComputeBuffer(interp, prevSlot, &shadowInterp[0], capacity * sizeof(GpuInterpSlots), false);
 				if (got && hasModData) driver->tryReadComputeBuffer(modData, prevSlot, &shadowModData[0], capacity * sizeof(GpuModifierData), false);
+				if (TrailData* trails = got ? trailsOf(group) : NULL) trails->linksMatch = false;
 				if (got) unpackToGroup(group, &shadowParticles[0], shadowParticles.size(), &shadowInterp[0], shadowInterp.size(), &shadowModData[0], shadowModData.size());
 			}
 			shadowReadbackPending = driver->beginComputeReadback(particles, slot);
@@ -1576,7 +1902,7 @@ namespace IRR
 		unsigned int count = countShadow[1];
 		if (count < nbBirths) count = nbBirths;
 		if (!shadow) group.setNbParticles(count);
-		alive = count > 0;
+		alive = group.getParticleField() ? group.getParticleField()->isAlive() : count > 0;
 		++tick;
 		return true;
 	}
@@ -1588,20 +1914,20 @@ namespace IRR
 		IRRBuffer* buffer = static_cast<IRRBuffer*>(group.getRenderBuffer());
 		if (!rend || !buffer) return;
 
+		// Asked again: a point's topology and a trail's shader can be set after the attachment.
+		const IGpuRecordRenderer* recordRenderer = dynamic_cast<const IGpuRecordRenderer*>(rend);
+		GpuRecordDesc desc;
+		std::string reason;
+		if (!recordRenderer || !recordRenderer->describeRecords(group, desc, reason) || !desc.drawable) return;
+		buffer->getMeshBuffer().setPrimitiveType(desc.primitive);
 		IRRQuadRenderer* quad = dynamic_cast<IRRQuadRenderer*>(rend);
-		IRRPointRenderer* point = dynamic_cast<IRRPointRenderer*>(rend);
-		// Same topology the CPU renderers set before their own draw.
-		if (point)
-			buffer->getMeshBuffer().setPrimitiveType(point->getType() == POINT_TYPE_SPRITE ? irr::scene::EPT_POINT_SPRITES : irr::scene::EPT_POINTS);
-		else if (rendererKind == RENDERER_LINE)
-			buffer->getMeshBuffer().setPrimitiveType(irr::scene::EPT_LINES);
 
 		irr::video::ITexture* savedTexture = rend->material.TextureLayer[0].Texture;
 		if (quad && quad->getTexturingMode() == TEXTURE_MODE_NONE)
 			rend->material.TextureLayer[0].Texture = NULL;
 		driver->setMaterial(rend->material);
 		irr::scene::IComputeBuffer* stream = group.isSortingEnabled() ? instancesSorted : instances;
-		driver->drawMeshBufferInstancedIndirect(&buffer->getMeshBuffer(), stream, sizeof(PartiCleVertice), indirectArgs, 0);
+		driver->drawMeshBufferInstancedIndirect(&buffer->getMeshBuffer(), stream, records.stride, indirectArgs, 0);
 		rend->material.TextureLayer[0].Texture = savedTexture;
 	}
 
@@ -1747,7 +2073,9 @@ namespace IRR
 					&& std::find(warnedIneligible.begin(), warnedIneligible.end(), g) == warnedIneligible.end())
 				{
 					warnedIneligible.push_back(g);
-					SPK_LOG_WARNING("GpuResidencyDriver - group forced to GPU but not eligible: " << r.reason << " (logged once per group)");
+					const IRRGpuGroupBackend* const refused = backendFor(g);
+					if (!refused || refused->getRefusal() != r.reason)
+						SPK_LOG_WARNING("GpuResidencyDriver - group forced to GPU but not eligible: " << r.reason << " (logged once per group)");
 				}
 				continue;
 			}

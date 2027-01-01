@@ -52,6 +52,8 @@ namespace SPK
 		nbBufferedParticles(0),
 		birthAction(),
 		deathAction(),
+		fieldKeys(NULL),
+		fieldWarned(false),
 		octree(NULL),
 		gpuBackend(NULL),
 		gpuResidencyMode(GPU_RESIDENCY_AUTO),
@@ -59,6 +61,7 @@ namespace SPK
 		gpuDirtyFromCpu(false),
 		structureRevision(0),
 		emitterRevision(0),
+		nbEmitterGaps(0),
 		framesSinceResidencySwitch(0)
 	{
 		reallocate(capacity);
@@ -79,6 +82,8 @@ namespace SPK
 		graphicalRadius(group.graphicalRadius),
 		physicalRadius(group.physicalRadius),
 		nbBufferedParticles(0),
+		fieldKeys(NULL),
+		fieldWarned(false),
 		octree(NULL),
 		gpuBackend(NULL),
 		gpuResidencyMode(group.gpuResidencyMode),
@@ -86,6 +91,7 @@ namespace SPK
 		gpuDirtyFromCpu(false),
 		structureRevision(0),
 		emitterRevision(0),
+		nbEmitterGaps(0),
 		framesSinceResidencySwitch(0)
 	{
 		reallocate(group.getCapacity());
@@ -97,8 +103,9 @@ namespace SPK
 		for (size_t i = 0; i < NB_PARAMETERS; ++i)
 			setParamInterpolator(static_cast<Param>(i),group.copyChild(group.paramInterpolators[i].obj));
 
+		group.closeEmitterGaps();
 		for (std::vector<Ref<Emitter> >::const_iterator it = group.emitters.begin(); it != group.emitters.end(); ++it)
-			emitters.push_back(group.copyChild(*it));
+			insertEmitter(group.copyChild(*it));
 
 		for (std::vector<ModifierDef>::const_iterator it = group.modifiers.begin(); it != group.modifiers.end(); ++it)
 		{
@@ -109,6 +116,7 @@ namespace SPK
 
 		birthAction = group.copyChild(group.birthAction);
 		deathAction = group.copyChild(group.deathAction);
+		particleField = group.copyChild(group.particleField);
 	}
 
 	Group::~Group()
@@ -169,47 +177,81 @@ namespace SPK
 		}
 	}
 
+	bool Group::planBirths(float deltaTime)
+	{
+		closeEmitterGaps();
+		struct Total
+		{
+			size_t emitters;
+			unsigned int births;
+			bool alive;
+			void operator+=(const Total& other) { emitters += other.emitters; births += other.births; alive |= other.alive; }
+		};
+
+		const bool planned = renderer.obj && renderer.dataSet != NULL && renderer.obj->plansBirths();
+		const size_t nbEmitters = emitters.size();
+		emitterBirths.resize(nbEmitters);
+		const Total total = forEachRangeCounted<Total>(nbEmitters,
+			[&](size_t first,size_t last)
+			{
+				Total own = Total();
+				for (size_t i = first; i < last; ++i)
+				{
+					Emitter& emitter = *emitters[i];
+					const bool active = emitter.isActive();
+					emitterBirths[i] = active ? static_cast<unsigned int>(emitter.updateTankFromTime(deltaTime)) : 0;
+					own.emitters += emitterBirths[i] > 0;
+					own.births += emitterBirths[i];
+					own.alive |= active && emitter.getCurrentTank() != 0; // An emitter with some particles in its tank is still potentially alive
+				}
+				return own;
+			},
+			[&](const Total& all)
+			{
+				bearing.resize(planned ? 0 : all.emitters);
+				firstBirth.resize(bearing.size() + 1);
+				firstBirth[bearing.size()] = all.births;
+			},
+			[&](size_t first,size_t last,Total before)
+			{
+				if (!planned)
+					for (size_t i = first; i < last; ++i)
+						if (emitterBirths[i] > 0)
+						{
+							bearing[before.emitters] = emitters[i].get();
+							firstBirth[before.emitters++] = before.births;
+							before.births += emitterBirths[i];
+						}
+			});
+
+		if (planned)
+			renderer.obj->planBirths(deltaTime,renderer.dataSet,emitters,emitterBirths,emitterMarks,bearing,firstBirth);
+		nbAutoBorn = firstBirth[bearing.size()];
+		return total.alive;
+	}
+
 	bool Group::updateParticles(float deltaTime)
 	{
+		// A step only moves the field's clock; System fills the group once after all of them
+		if (particleField)
+		{
+			particleField->advance(deltaTime);
+			return particleField->isAlive();
+		}
+
 		// Prepares the additionnal data
 		prepareAdditionnalData();
 
-		nbAutoBorn = 0;
 		nbManualBorn = nbBufferedParticles;
-
-		// Checks the number of born particles
-		bool hasAliveEmitters = false;
-		activeEmitters.clear();
-
-		for (std::vector<Ref<Emitter> >::const_iterator it = emitters.begin(); it != emitters.end(); ++it)
-			if ((*it)->isActive())
-			{
-				int nb = (*it)->updateTankFromTime(deltaTime);
-				if (nb > 0)
-				{
-					activeEmitters.push_back(WeakEmitterPair(*it, nb));
-					nbAutoBorn += nb;
-				}
-
-				hasAliveEmitters |= ((*it)->getCurrentTank() != 0); // An emitter with some particles in its tank is still potentially alive
-			}
-
-		size_t emitterIndex = 0;
+		const bool hasAliveEmitters = planBirths(deltaTime);
 		size_t nbBorn = nbAutoBorn + nbManualBorn;
 
 		if (gpuBackend)
 		{
-			planEmitters.resize(activeEmitters.size());
-			planNbBorn.resize(activeEmitters.size());
-			for (size_t i = 0; i < activeEmitters.size(); ++i)
-			{
-				planEmitters[i] = activeEmitters[i].obj;
-				planNbBorn[i] = activeEmitters[i].nbBorn;
-			}
 			GroupBirthPlan plan;
-			plan.emitters = planEmitters.empty() ? NULL : &planEmitters[0];
-			plan.nbBorn = planNbBorn.empty() ? NULL : &planNbBorn[0];
-			plan.nbEmitters = activeEmitters.size();
+			plan.emitters = bearing.data();
+			plan.firstBirth = firstBirth.data();
+			plan.nbEmitters = bearing.size();
 			plan.nbAutoBorn = nbAutoBorn;
 			plan.nbManualBorn = nbManualBorn;
 
@@ -217,6 +259,8 @@ namespace SPK
 			if (gpuBackend->update(*this,deltaTime,plan,gpuAlive))
 			{
 				emptyBufferedParticles();
+				bearing.clear();
+				removedWhileBearing.clear();
 				return hasAliveEmitters || gpuAlive;
 			}
 			SPK_LOG_WARNING("Group::updateParticles(float) - GPU backend failed to step, falling back to the CPU path");
@@ -229,7 +273,7 @@ namespace SPK
 			//std::cout << "nbBorn : " << nbBorn << " still : " << still << std::endl;
 
 
-			if (getNbParticles() > 5000)
+			if (getNbParticles() > NB_PARTICLES_FOR_PARALLEL)
 			{
 				memcpy(particleData.oldPositions, particleData.positions, sizeof(Vector3D)*getNbParticles());
 				Concurrency::parallel_for((size_t)0, getNbParticles(), [&](size_t i){
@@ -257,14 +301,7 @@ namespace SPK
 				}
 			}
 
-			// Interpolates the parameters
-			if (colorInterpolator.obj)
-				colorInterpolator.obj->interpolate(particleData.colors, *this, colorInterpolator.dataSet);
-			for (size_t i = 0; i < nbEnabledParameters; ++i)
-			{
-				FloatInterpolatorDef& interpolator = paramInterpolators[enabledParamIndices[i]];
-				interpolator.obj->interpolate(particleData.parameters[enabledParamIndices[i]], *this, interpolator.dataSet);
-			}
+			interpolateParameters();
 
 			// Updates the octree if one
 			if (octree != NULL)
@@ -276,59 +313,131 @@ namespace SPK
 
 
 
-			// Checks dead particles and reinits or swaps
-			for (size_t i = 0; i < getNbParticles(); ++i)
-				if (particleData.energies[i] <= 0.0f)
+			finishUpdate(nbBorn);
+		}
+		bearing.clear();
+		removedWhileBearing.clear();
+		return hasAliveEmitters || particleData.nbParticles > 0;
+	}
+
+	void Group::interpolateParameters()
+	{
+		if (colorInterpolator.obj)
+			colorInterpolator.obj->interpolate(particleData.colors, *this, colorInterpolator.dataSet);
+		for (size_t i = 0; i < nbEnabledParameters; ++i)
+		{
+			FloatInterpolatorDef& interpolator = paramInterpolators[enabledParamIndices[i]];
+			interpolator.obj->interpolate(particleData.parameters[enabledParamIndices[i]], *this, interpolator.dataSet);
+		}
+	}
+
+	bool Group::makeBirthsInParallel(size_t nbBorn,size_t& firstDead)
+	{
+		// An action may reach other groups, and a birth a modifier kills hands its place to the next one
+		if (nbBorn - nbManualBorn < 2 * PARALLEL_RANGE || birthAction || deathAction || !initModifiers.empty() || particleField)
+			return false;
+
+		const size_t nbDead = forEachRangeCounted<size_t>(particleData.nbParticles,
+			[&](size_t first,size_t last)
+			{
+				size_t nb = 0;
+				for (size_t i = first; i < last; ++i)
+					nb += particleData.energies[i] <= 0.0f;
+				return nb;
+			},
+			[&](size_t nb) { deadParticles.resize(nb); },
+			[&](size_t first,size_t last,size_t before)
+			{
+				for (size_t i = first; i < last; ++i)
+					if (particleData.energies[i] <= 0.0f)
+						deadParticles[before++] = static_cast<unsigned int>(i);
+			});
+
+		// The dead make room first, in their order, then the births go behind the living
+		const size_t end = particleData.nbParticles;
+		const size_t nbMade = std::min(nbBorn,nbDead + particleData.maxParticles - end);
+		if (nbMade > nbDead)
+			particleData.nbParticles += nbMade - nbDead;
+		const auto placeOf = [&](size_t birth) { return birth < nbDead ? deadParticles[birth] : end + birth - nbDead; };
+
+		size_t nbManual = nbManualBorn;
+		BirthCursor none = {0,0};
+		size_t made = 0;
+		while (nbManual > 0 && made < nbMade)
+			initParticle(placeOf(made++),none,nbManual);
+
+		forEachRange(nbMade - made,[&](size_t,size_t first,size_t last)
+		{
+			size_t noManual = 0;
+			BirthCursor next;
+			next.birth = static_cast<unsigned int>(first);
+			next.emitter = std::upper_bound(firstBirth.begin(),firstBirth.end(),next.birth) - firstBirth.begin() - 1;
+			for (size_t i = first; i < last; ++i)
+				initParticle(placeOf(made + i),next,noManual);
+		});
+		nbManualBorn = nbManual;
+		firstDead = nbMade < nbDead ? deadParticles[nbMade] : particleData.nbParticles;
+		return true;
+	}
+
+	void Group::finishUpdate(size_t nbBorn)
+	{
+		BirthCursor next = {0,0};
+		size_t firstDead = 0;
+		if (makeBirthsInParallel(nbBorn,firstDead))
+			nbBorn = 0;
+
+		// Checks dead particles and reinits or swaps
+		for (size_t i = firstDead; i < getNbParticles(); ++i)
+			if (particleData.energies[i] <= 0.0f)
+			{
+				// Death action
+				if (deathAction && !particleField && deathAction->isActive())
 				{
-					// Death action
-					if (deathAction && deathAction->isActive())
-					{
-						Particle particle = getParticle(i); // fix for gcc
-						deathAction->apply(particle);
-					}
-
-					bool replaceDeadParticle = false;
-					while (!replaceDeadParticle && nbBorn > 0)
-					{
-						if (initParticle(i, emitterIndex, nbManualBorn))
-							replaceDeadParticle = true;
-						--nbBorn;
-					}
-
-					if (!replaceDeadParticle)
-					{
-						swapParticles(i, particleData.nbParticles - 1);
-						--particleData.nbParticles;
-						--i; // As we need to test the swapped particle
-					}
+					Particle particle = getParticle(i); // fix for gcc
+					deathAction->apply(particle);
 				}
 
-			// Emits new particles if some left
-			while (nbBorn > 0 && particleData.maxParticles - particleData.nbParticles > 0)
-			{
-				if (!initParticle(particleData.nbParticles++, emitterIndex, nbManualBorn))
+				bool replaceDeadParticle = false;
+				while (!replaceDeadParticle && nbBorn > 0)
+				{
+					if (initParticle(i, next, nbManualBorn))
+						replaceDeadParticle = true;
+					--nbBorn;
+				}
+
+				if (!replaceDeadParticle)
+				{
+					swapParticles(i, particleData.nbParticles - 1);
 					--particleData.nbParticles;
-				--nbBorn;
+					--i; // As we need to test the swapped particle
+				}
 			}
 
-			// Computes the distance of particles from the camera
-			if (distanceComputationEnabled)
-			{
-				for (size_t i = 0; i < particleData.nbParticles; ++i)
-					particleData.sqrDists[i] = getSqrDist(particleData.positions[i], system->getCameraPosition());
-			}
-
-			emptyBufferedParticles();
-
-
-
-			if (renderer.renderBuffer == NULL && renderer.obj)
-				renderer.renderBuffer = renderer.obj->attachRenderBuffer(*this);
-			// Updates the renderer data
-			if (renderer.obj && isStill() != true)
-				renderer.obj->update(*this, renderer.dataSet);
+		// Emits new particles if some left
+		while (nbBorn > 0 && particleData.maxParticles - particleData.nbParticles > 0)
+		{
+			if (!initParticle(particleData.nbParticles++, next, nbManualBorn))
+				--particleData.nbParticles;
+			--nbBorn;
 		}
-		return hasAliveEmitters || particleData.nbParticles > 0;
+
+		// Computes the distance of particles from the camera
+		if (distanceComputationEnabled)
+		{
+			for (size_t i = 0; i < particleData.nbParticles; ++i)
+				particleData.sqrDists[i] = getSqrDist(particleData.positions[i], system->getCameraPosition());
+		}
+
+		emptyBufferedParticles();
+
+
+
+		if (renderer.renderBuffer == NULL && renderer.obj)
+			renderer.renderBuffer = renderer.obj->attachRenderBuffer(*this);
+		// Updates the renderer data
+		if (renderer.obj && isStill() != true)
+			renderer.obj->update(*this, renderer.dataSet);
 	}
 
 	void Group::renderParticles()
@@ -379,6 +488,8 @@ namespace SPK
 
 		if (backend)
 		{
+			if (particleField && !backend->fillsFields())
+				return false;
 			if (!backend->onAttach(*this))
 				return false;
 			gpuBackend = backend;
@@ -416,6 +527,8 @@ namespace SPK
 	{
 		if (field.isIdentity())
 			return;
+		if (particleField)
+			return; // each frame is already whole
 
 		// Buffered positioned births (cross-group spawns) are in the space the field leaves; zone births are live.
 		for (std::deque<CreationData>::iterator it = creationBuffer.begin(); it != creationBuffer.end(); ++it)
@@ -423,6 +536,8 @@ namespace SPK
 				it->position += field.evaluate(it->position);
 		if (gpuBackend)
 			gpuBackend->displacePendingBirths(*this,field);
+		if (renderer.obj)
+			renderer.obj->displace(field,renderer.dataSet);
 
 		if (gpuBackend && !gpuDirtyFromCpu)
 		{
@@ -462,7 +577,7 @@ namespace SPK
 			if (particleData.initialized && capacity < particleData.nbParticles)
 			{
 				const size_t oldNbParticles = particleData.nbParticles;
-				if (deathAction && deathAction->isActive())
+				if (deathAction && !particleField && deathAction->isActive())
 					for (size_t i = capacity; i < oldNbParticles; ++i)
 					{
 						Particle particle = getParticle(i);
@@ -551,31 +666,84 @@ namespace SPK
 			return;
 		}
 
-		std::vector<Ref<Emitter> >::const_iterator it = std::find(emitters.begin(),emitters.end(),emitter);
-		if (it != emitters.end())
+		if (!insertEmitter(emitter))
 		{
 			SPK_LOG_WARNING("Group::addEmitter(const Ref<Emitter>&) - The emitter is already in the group and cannot be added");
 			return;
 		}
-
-		emitters.push_back(emitter);
 		++emitterRevision;
+	}
+
+	bool Group::insertEmitter(const Ref<Emitter>& emitter)
+	{
+		const unsigned int slot = freeEmitterSlots.empty() ? static_cast<unsigned int>(emitterPlaces.size()) : freeEmitterSlots.back();
+		if (!emitterSlotOf.emplace(emitter.get(),slot).second)
+			return false;
+		if (freeEmitterSlots.empty())
+			emitterPlaces.push_back(0);
+		else
+			freeEmitterSlots.pop_back();
+		emitterPlaces[slot] = static_cast<unsigned int>(emitters.size());
+		emitters.push_back(emitter);
+		emitterSlots.push_back(slot);
+		emitterMarks.push_back(0);
+		return true;
+	}
+
+	void Group::closeEmitterGaps() const
+	{
+		if (nbEmitterGaps == 0)
+			return;
+		std::vector<Ref<Emitter> > closed;
+		std::vector<unsigned int> slots,marks;
+		forEachRangeCounted<size_t>(emitters.size(),
+			[&](size_t first,size_t last)
+			{
+				size_t nb = 0;
+				for (size_t i = first; i < last; ++i)
+					nb += emitters[i].get() != NULL;
+				return nb;
+			},
+			[&](size_t nb)
+			{
+				closed.resize(nb);
+				slots.resize(nb);
+				marks.resize(nb);
+			},
+			[&](size_t first,size_t last,size_t place)
+			{
+				for (size_t i = first; i < last; ++i)
+					if (emitters[i])
+					{
+						closed[place] = emitters[i];
+						emitters[i] = Ref<Emitter>();
+						slots[place] = emitterSlots[i];
+						marks[place] = emitterMarks[i];
+						emitterPlaces[slots[place]] = static_cast<unsigned int>(place);
+						++place;
+					}
+			});
+		emitters.swap(closed);
+		emitterSlots.swap(slots);
+		emitterMarks.swap(marks);
+		nbEmitterGaps = 0;
 	}
 
 	void Group::removeEmitter(const Ref<Emitter>& emitter)
 	{
-		std::vector<Ref<Emitter> >::iterator it = std::find(emitters.begin(),emitters.end(),emitter);
-		if(it != emitters.end())
+		const std::unordered_map<const Emitter*,unsigned int>::iterator found = emitterSlotOf.find(emitter.get());
+		if (found != emitterSlotOf.end())
 		{
-			emitters.erase(it);
+			const unsigned int slot = found->second;
+			emitterSlotOf.erase(found);
+			freeEmitterSlots.push_back(slot);
+			// Moved out first : the argument may be the one the list holds
+			Ref<Emitter> removed;
+			std::swap(removed,emitters[emitterPlaces[slot]]);
+			++nbEmitterGaps;
+			if (!bearing.empty()) // an action removed it in the middle of the births
+				removedWhileBearing.push_back(removed);
 			++emitterRevision;
-			/// TODO: remove this by optimizing the data structure.
-			for(size_t e = 0; e < activeEmitters.size(); e++)
-				if(activeEmitters[e].obj == emitter.get())
-				{
-					activeEmitters.erase(activeEmitters.begin() + e);
-					break;
-				}
 		}
 		else
 			SPK_LOG_WARNING("Group::removeEmitter(const Ref<Emitter>&) - The emitter was not found in the group and cannot be removed");
@@ -664,14 +832,11 @@ namespace SPK
 				enabledParamIndices[nbEnabledParameters++] = i;
 	}
 
-	bool Group::initParticle(size_t index,size_t& emitterIndex,size_t& nbManualBorn)
+	void Group::initParameters(Particle& particle,RandomScope* random)
 	{
-		Particle particle(getParticle(index));
-
-		particleData.ages[index] = 0.0f;
-		particleData.energies[index] = 1.0f;
-		particleData.lifeTimes[index] = SPK_RANDOM(minLifeTime,maxLifeTime);
-
+		const size_t index = particle.getIndex();
+		if (random != NULL)
+			random->setModule(RandomScope::MODULE_COLOR);
 		if (colorInterpolator.obj)
 			colorInterpolator.obj->init(particleData.colors[index],particle,colorInterpolator.dataSet);
 		else
@@ -679,15 +844,29 @@ namespace SPK
 
 		for (size_t i = 0; i < nbEnabledParameters; ++i)
 		{
+			if (random != NULL)
+				random->setModule(RandomScope::MODULE_PARAM + static_cast<unsigned int>(enabledParamIndices[i]));
 			FloatInterpolatorDef& interpolator = paramInterpolators[enabledParamIndices[i]];
 			interpolator.obj->init(particleData.parameters[enabledParamIndices[i]][index],particle,interpolator.dataSet);
 		}
+	}
 
+	bool Group::initParticle(size_t index,BirthCursor& next,size_t& nbManualBorn)
+	{
+		Particle particle(getParticle(index));
+
+		particleData.ages[index] = 0.0f;
+		particleData.energies[index] = 1.0f;
+		particleData.lifeTimes[index] = SPK_RANDOM(minLifeTime,maxLifeTime);
+
+		initParameters(particle);
+
+		const size_t bornOf = nbManualBorn == 0 ? next.emitter : ~size_t(0);
 		if (nbManualBorn == 0)
 		{
-			activeEmitters[emitterIndex].obj->emit(particle);
-			if (--activeEmitters[emitterIndex].nbBorn == 0)
-				++emitterIndex;
+			bearing[next.emitter]->emit(particle);
+			if (++next.birth == firstBirth[next.emitter + 1])
+				++next.emitter;
 		}
 		else
 		{
@@ -712,6 +891,9 @@ namespace SPK
 			if (creationBuffer.front().nb <= 0)
 				creationBuffer.pop_front();
 		}
+
+		if (renderer.obj)
+			renderer.obj->born(particle,bornOf,renderer.dataSet);
 
 		particleData.oldPositions[index] = particleData.positions[index];
 
@@ -828,7 +1010,7 @@ namespace SPK
 
 	void Group::computeAABB()
 	{
-		if (((nbAutoBorn + nbManualBorn) > 0) || !still)
+		if (((nbAutoBorn + nbManualBorn) > 0) || !still || particleField)
 		{
 			const float maxFloat = FLT_MAX;
 			AABBMin.set(maxFloat, maxFloat, maxFloat);
@@ -878,30 +1060,19 @@ namespace SPK
 	{
 		// One reference for the whole walk : a temporary per emitter makes every worker contend for the group's counter
 		const Ref<Transformable> self(this);
-		const size_t nbEmitters = emitters.size();
-		const size_t rangeSize = 256;
-
 		// An inactive emitter is skipped : its first update once active again recomputes its transform
-		if (nbEmitters < 2 * rangeSize)
+		closeEmitterGaps();
+		forEachRange(emitters.size(),[&](size_t,size_t first,size_t last)
 		{
-			for (auto& it : emitters)
-				if (it->isActive() && !it->isShared())
-					it->updateTransform(self);
-		}
-		else
-		{
-			concurrency::parallel_for(size_t(0), (nbEmitters + rangeSize - 1) / rangeSize, [this, &self, nbEmitters, rangeSize](size_t range) {
-				const size_t last = (range + 1) * rangeSize < nbEmitters ? (range + 1) * rangeSize : nbEmitters;
-				for (size_t i = range * rangeSize; i < last; ++i)
-					if (emitters[i]->isActive() && !emitters[i]->isShared())
-						emitters[i]->updateTransform(self);
-				});
-		}
+			for (size_t i = first; i < last; ++i)
+				if (emitters[i]->isActive() && !emitters[i]->isShared())
+					emitters[i]->updateTransform(self);
+		});
 
 		// A buffered manual birth may name an inactive emitter of this group
 		for (auto& data : creationBuffer)
 			if (data.emitter && !data.emitter->isActive() && !data.emitter->isShared()
-				&& std::find(emitters.begin(), emitters.end(), data.emitter) != emitters.end())
+				&& emitterSlotOf.count(data.emitter.get()) != 0)
 				data.emitter->updateTransform(self);
 
 		for(auto& it : modifiers)
@@ -1007,7 +1178,7 @@ namespace SPK
 
 	void Group::flushBufferedParticles()
 	{
-		if (nbBufferedParticles == 0)
+		if (nbBufferedParticles == 0 || particleField) // a field's group drops them at its next frame
 			return;
 
 		prepareAdditionnalData();
@@ -1021,9 +1192,9 @@ namespace SPK
 
 		size_t nbManualBorn = nbBufferedParticles;
 
-		size_t dummy;
+		BirthCursor none = {0,0};
 		while (nbManualBorn > 0 && particleData.maxParticles - particleData.nbParticles > 0)
-			if (!initParticle(particleData.nbParticles++,dummy,nbManualBorn))
+			if (!initParticle(particleData.nbParticles++,none,nbManualBorn))
 				--particleData.nbParticles;
 
 		emptyBufferedParticles();
@@ -1163,6 +1334,7 @@ namespace SPK
 				if (object) return object;
 			}
 
+		closeEmitterGaps();
 		for (std::vector<Ref<Emitter> >::const_iterator it = emitters.begin(); it != emitters.end(); ++it)
 		{
 			object = (*it)->findByName(name);
@@ -1184,6 +1356,12 @@ namespace SPK
 		if (deathAction)
 		{
 			object = deathAction->findByName(name);
+			if (object) return object;
+		}
+
+		if (particleField)
+		{
+			object = particleField->findByName(name);
 			if (object) return object;
 		}
 

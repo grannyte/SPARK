@@ -25,6 +25,7 @@
 #define H_SPK_IRR_POINTRENDERER
 
 #include "Rendering/Irrlicht/SPK_IRR_Renderer.h"
+#include "Rendering/Irrlicht/SPK_IRR_GpuDraw.h"
 #include "Extensions/Renderers/SPK_PointRenderBehavior.h"
 
 namespace SPK
@@ -49,7 +50,8 @@ namespace IRR
 	* In that case, this renderer will become very useful.
 	*/
 	class SPK_IRR_PREFIX IRRPointRenderer :	public IRRRenderer,
-											public PointRenderBehavior
+											public PointRenderBehavior,
+											public IGpuRecordRenderer
 	{
 	public :
 
@@ -96,6 +98,8 @@ namespace IRR
 		* @return the material texture layer
 		*/
 		const irr::video::SMaterialLayer& getMaterialLayer() const;
+
+		virtual bool describeRecords(const Group& group,GpuRecordDesc& desc,std::string& reason) const;
 
 	public :
 		spark_description(IRRPointRenderer, IRRRenderer)

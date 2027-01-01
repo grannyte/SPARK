@@ -83,6 +83,7 @@ namespace SPK
 		registerType<PointMass>();
 		registerType<RandomForce>();
 		registerType<LinearForce>();
+		registerType<DomainForce>();
 
 		// Actions
 		registerType<ActionSet>();
@@ -92,6 +93,9 @@ namespace SPK
 		registerType<LinearFunctionController>();
 		registerType<PeriodicLinearFunctionController>();
 		registerType<SineController>();
+
+		// Fields
+		registerType<LatticeField>();
 	}
 
 	Ref<SPKObject> Factory::createObject(const std::string& className) const
